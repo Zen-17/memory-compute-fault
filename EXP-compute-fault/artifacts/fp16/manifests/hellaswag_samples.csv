@@ -1,0 +1,51 @@
+sample_id,subject,label_index,n_candidates,prompt_chars
+hellaswag-491,Cutting the grass,2,4,73
+hellaswag-1200,Sharpening knives,1,4,128
+hellaswag-3890,Playing polo,1,4,60
+hellaswag-4010,Layup drill in basketball,0,4,236
+hellaswag-5291,Running a marathon,1,4,123
+hellaswag-9895,Sharpening knives,1,4,131
+hellaswag-10749,Scuba diving,1,4,122
+hellaswag-12861,Wrapping presents,1,4,126
+hellaswag-18723,Sharpening knives,2,4,65
+hellaswag-21828,High jump,1,4,100
+hellaswag-21851,Making a lemonade,2,4,113
+hellaswag-23584,Running a marathon,0,4,156
+hellaswag-26033,Decorating the Christmas tree,2,4,103
+hellaswag-31337,Polishing shoes,2,4,162
+hellaswag-37527,Capoeira,2,4,68
+hellaswag-2120,Personal Care and Style,3,4,254
+hellaswag-2298,Personal Care and Style,2,4,349
+hellaswag-3227,Personal Care and Style,1,4,192
+hellaswag-5513,Sports and Fitness,3,4,213
+hellaswag-5547,Personal Care and Style,2,4,282
+hellaswag-5835,Family Life,2,4,229
+hellaswag-7390,Computers and Electronics,2,4,311
+hellaswag-7591,Food and Entertaining,2,4,193
+hellaswag-8539,Family Life,2,4,372
+hellaswag-9241,Pets and Animals,0,4,252
+hellaswag-10224,Computers and Electronics,1,4,259
+hellaswag-10519,Personal Care and Style,1,4,238
+hellaswag-14226,Education and Communications,3,4,264
+hellaswag-16200,Health,1,4,315
+hellaswag-16883,Personal Care and Style,3,4,229
+hellaswag-17190,Personal Care and Style,1,4,309
+hellaswag-17320,Personal Care and Style,2,4,358
+hellaswag-18232,Youth,1,4,274
+hellaswag-18342,Youth,2,4,260
+hellaswag-18879,Personal Care and Style,0,4,253
+hellaswag-19960,Personal Care and Style,1,4,260
+hellaswag-21397,Personal Care and Style,1,4,256
+hellaswag-23453,Food and Entertaining,2,4,280
+hellaswag-24252,Personal Care and Style,3,4,196
+hellaswag-24479,Personal Care and Style,3,4,338
+hellaswag-25370,Education and Communications,3,4,235
+hellaswag-26240,Health,1,4,263
+hellaswag-26746,Family Life,0,4,360
+hellaswag-27598,Youth,2,4,304
+hellaswag-28658,Personal Care and Style,0,4,322
+hellaswag-34898,Personal Care and Style,0,4,375
+hellaswag-35863,Home and Garden,1,4,217
+hellaswag-40733,Education and Communications,0,4,273
+hellaswag-43218,Food and Entertaining,0,4,145
+hellaswag-48697,Education and Communications,1,4,295

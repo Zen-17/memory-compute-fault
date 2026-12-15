@@ -1,0 +1,3 @@
+sample_id,subject,label_index,n_candidates,prompt_chars
+hellaswag-31218,Health,2,4,315
+hellaswag-38658,Home and Garden,1,4,280

@@ -1,0 +1,36 @@
+% Suggested captions (IEEE-style). Compile with the PDF figures in this folder.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_joint_accuracy.pdf}
+  \caption{Impact of simultaneous KV-storage and decode-compute bit flips on unprotected Qwen3-8B.
+    Each panel is one benchmark ($n{=}50$). Within $10^{-7}$ and $10^{-6}$, the three bars are
+    compute-only (C; $BER_S{=}0$), storage-only (S; $BER_C{=}0$), and joint (J; same rate on both),
+    using matched fault locations. Solid = remaining accuracy; hatched = drop versus Clean.
+    Open circles mark the additive prediction $\max(0, Acc_{\mathrm{clean}}-D_S-D_C)$.
+    Joint tracks the worse single fault on CommonsenseQA and MMLU (storage-dominated) and is
+    near-additive on HellaSwag at $10^{-7}$ ($I{=}-0.02$). Independent Wilson 95\% CIs are in
+    Table~\ref{tab:joint-ber}; C/S/J bars are matched on the same items, so those CIs should not
+    be used to test C vs.\ J. Dashed/dotted lines: 4-way (25\%) / 5-way (20\%) chance.}
+  \label{fig:joint-accuracy}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_joint_outcomes.pdf}
+  \caption{Outcome accounting for the trials in Fig.~\ref{fig:joint-accuracy}.
+    Harmful SDC denotes a Clean-correct item that remains finite but becomes wrong.
+    Numerical failure (non-finite logits) is counted as incorrect and retained in the denominator.
+    At $10^{-6}$ the accuracy collapse is driven by numerical failure rather than silent corruption,
+    so a storage ECC that only restores finite-but-wrong KV would not recover these items.}
+  \label{fig:joint-outcomes}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_joint_grid.pdf}
+  \caption{Full $BER_S\times BER_C$ accuracy grid corresponding to Fig.~\ref{fig:joint-accuracy}
+    (off-diagonal cells included). Intended as a supplement; pairwise C/S/J comparisons and
+    additive predictions are in Fig.~\ref{fig:joint-accuracy}.}
+  \label{fig:joint-grid}
+\end{figure*}

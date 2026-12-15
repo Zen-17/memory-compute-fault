@@ -1,0 +1,12 @@
+{
+  "flips_exponent": 9,
+  "flips_fraction": 11,
+  "flips_sign": 0,
+  "mean_ber_obs": 0.0007233796296296296,
+  "n": 9,
+  "tinj_histogram": {
+    "1": 9
+  },
+  "total_faults": 20,
+  "total_valid_bits": 27648
+}

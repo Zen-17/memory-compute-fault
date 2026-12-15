@@ -1,0 +1,5 @@
+sample_id,subject,label_index,n_candidates,prompt_chars
+hellaswag-15447,Blow-drying hair,2,4,70
+hellaswag-24501,Applying sunscreen,3,4,136
+hellaswag-31202,Personal Care and Style,0,4,275
+hellaswag-38654,Personal Care and Style,3,4,274

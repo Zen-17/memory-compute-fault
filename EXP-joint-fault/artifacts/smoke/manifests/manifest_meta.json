@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "commonsense_qa": 2,
+    "hellaswag": 2,
+    "mmlu": 2
+  },
+  "created_at": "2026-09-16T09:06:36.118252+00:00",
+  "n_per_bench": 2,
+  "reuse_manifests": "/opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-memory-fault/artifacts/full/manifests",
+  "smoke": true
+}

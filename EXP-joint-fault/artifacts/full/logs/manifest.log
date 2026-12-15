@@ -1,0 +1,12 @@
+2026-09-16 09:16:19,662 INFO reusing commonsense_qa manifest (1221) from /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-memory-fault/artifacts/full/manifests
+2026-09-16 09:16:19,723 INFO   commonsense_qa: 50 samples
+2026-09-16 09:16:19,754 INFO reusing hellaswag manifest (1000) from /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-memory-fault/artifacts/full/manifests
+2026-09-16 09:16:19,756 INFO   hellaswag: 50 samples
+2026-09-16 09:16:19,791 INFO reusing mmlu manifest (1140) from /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-memory-fault/artifacts/full/manifests
+2026-09-16 09:16:19,792 INFO   mmlu: 50 samples
+2026-09-16 09:16:56,073 INFO reusing commonsense_qa manifest (1221) from /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-memory-fault/artifacts/full/manifests
+2026-09-16 09:16:56,142 INFO   commonsense_qa: 50 samples
+2026-09-16 09:16:56,168 INFO reusing hellaswag manifest (1000) from /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-memory-fault/artifacts/full/manifests
+2026-09-16 09:16:56,169 INFO   hellaswag: 50 samples
+2026-09-16 09:16:56,203 INFO reusing mmlu manifest (1140) from /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-memory-fault/artifacts/full/manifests
+2026-09-16 09:16:56,204 INFO   mmlu: 50 samples

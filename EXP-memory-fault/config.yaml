@@ -1,0 +1,74 @@
+experiment: kv_cache_snapshot_storage_fault
+model_name: ber_constrained_persistent_snapshot_bit_flip
+master_seed: 17
+
+model:
+  name: Qwen/Qwen3-8B
+  name_or_path: /opt/data/data/CXY/PIM-ABFT-paper/data/models/Qwen3-8B
+  dtype: float16
+  attn_implementation: eager
+  use_cache: true
+  local_files_only: true
+
+# PDF §9 final configuration
+fault_model:
+  intensity: ber
+  ber_meaning: fraction_of_bad_bits_in_kv_cache_at_tinj
+  target: current_valid_kv_cache
+  operation: single_bit_xor_flip
+  spatial: uniform_over_all_valid_kv_bits
+  prefill: clean
+  checksum: from_clean_kv
+  injection: one_shot_at_tinj
+  persistence: until_repair_overwrite_or_request_end
+  new_kv_after_tinj: clean
+  gqa: one_physical_fault_shared_by_q_heads
+  tinj_mode: first_decode
+  keep_locations: false
+  ber: [0.0, 1.0e-7, 1.0e-6, 1.0e-5]
+  realizations: 5
+  realizations_ids: [1, 2, 3, 4, 5]
+
+schemes: [unprotected, abft]
+
+decode:
+  t_decode: 16
+
+data:
+  hf_home: /opt/data/data/CXY/PIM-ABFT-paper/data/hf-home
+
+benchmarks:
+  commonsense_qa:
+    split: validation
+    shots: 0
+    samples: all
+    smoke_samples: 8
+  hellaswag:
+    split: validation
+    shots: 0
+    samples: 1000
+    smoke_samples: 8
+  mmlu:
+    split: test
+    shots: 5
+    samples_per_subject: 20
+    smoke_samples_per_subject: 1
+
+requests:
+  prompts:
+    - "Give a one-sentence summary of attention in transformers."
+    - "What is a KV cache and why does decode reuse it?"
+
+synthetic:
+  n_layers: 2
+  n_kv_heads: 2
+  head_dim: 4
+  n_prompt_tokens: 8
+  n_requests: 4
+
+output:
+  root: artifacts/full
+
+runtime:
+  gpus: [0, 1]
+  n_gpus: 2

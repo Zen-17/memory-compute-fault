@@ -1,0 +1,1001 @@
+sample_id,subject,label_index,n_candidates,prompt_chars
+hellaswag-24,Roof shingle removal,3,4,34
+hellaswag-117,High jump,1,4,89
+hellaswag-186,Sharpening knives,3,4,122
+hellaswag-192,Playing bagpipes,0,4,106
+hellaswag-385,Washing face,0,4,120
+hellaswag-398,Gargling mouthwash,3,4,95
+hellaswag-491,Cutting the grass,2,4,73
+hellaswag-503,Surfing,3,4,150
+hellaswag-529,Washing face,2,4,127
+hellaswag-560,Plastering,1,4,118
+hellaswag-888,Cleaning windows,2,4,186
+hellaswag-950,Hitting a pinata,0,4,103
+hellaswag-1005,Making a lemonade,1,4,61
+hellaswag-1067,Baton twirling,1,4,214
+hellaswag-1200,Sharpening knives,1,4,128
+hellaswag-1321,Clean and jerk,3,4,105
+hellaswag-1493,Paintball,2,4,113
+hellaswag-1517,Scuba diving,3,4,110
+hellaswag-1708,Playing violin,2,4,59
+hellaswag-2215,Playing violin,0,4,152
+hellaswag-2306,Having an ice cream,1,4,90
+hellaswag-2363,Putting in contact lenses,0,4,58
+hellaswag-2364,Putting in contact lenses,1,4,121
+hellaswag-2478,Rollerblading,3,4,242
+hellaswag-2497,Ice fishing,2,4,94
+hellaswag-2583,Hand washing clothes,0,4,159
+hellaswag-2611,Cutting the grass,2,4,51
+hellaswag-2623,Disc dog,1,4,70
+hellaswag-2722,Washing face,2,4,145
+hellaswag-2760,Cutting the grass,1,4,138
+hellaswag-2970,Washing face,1,4,112
+hellaswag-3079,Doing motocross,3,4,135
+hellaswag-3147,Playing drums,2,4,90
+hellaswag-3193,Camel ride,3,4,96
+hellaswag-3890,Playing polo,1,4,60
+hellaswag-4009,Layup drill in basketball,1,4,168
+hellaswag-4010,Layup drill in basketball,0,4,236
+hellaswag-4122,Waterskiing,2,4,42
+hellaswag-4481,Clean and jerk,0,4,44
+hellaswag-4517,Running a marathon,1,4,104
+hellaswag-4881,Playing harmonica,3,4,126
+hellaswag-4990,Playing beach volleyball,3,4,81
+hellaswag-5059,Playing badminton,3,4,62
+hellaswag-5120,Arm wrestling,3,4,191
+hellaswag-5145,Cutting the grass,3,4,44
+hellaswag-5150,Washing face,3,4,103
+hellaswag-5230,Ice fishing,3,4,96
+hellaswag-5231,Ice fishing,3,4,182
+hellaswag-5291,Running a marathon,1,4,123
+hellaswag-5404,Doing karate,1,4,148
+hellaswag-5461,Playing harmonica,3,4,122
+hellaswag-5507,Running a marathon,2,4,244
+hellaswag-5529,Windsurfing,3,4,85
+hellaswag-6036,Running a marathon,2,4,218
+hellaswag-6139,Skateboarding,0,4,84
+hellaswag-6302,Camel ride,1,4,112
+hellaswag-6324,Kneeling,1,4,47
+hellaswag-6374,Using parallel bars,1,4,72
+hellaswag-6451,Polishing forniture,2,4,141
+hellaswag-6500,Canoeing,2,4,104
+hellaswag-6706,Cheerleading,1,4,97
+hellaswag-6708,Layup drill in basketball,0,4,83
+hellaswag-6840,Playing violin,2,4,96
+hellaswag-6841,Playing violin,3,4,122
+hellaswag-6947,Sharpening knives,3,4,121
+hellaswag-7012,Cutting the grass,3,4,43
+hellaswag-7028,Ice fishing,1,4,77
+hellaswag-7452,Having an ice cream,3,4,53
+hellaswag-7650,Baking cookies,2,4,142
+hellaswag-7784,Cutting the grass,2,4,74
+hellaswag-7816,Sharpening knives,0,4,133
+hellaswag-7922,Clean and jerk,2,4,100
+hellaswag-7924,Clean and jerk,3,4,180
+hellaswag-8230,Making a lemonade,2,4,116
+hellaswag-8298,Playing beach volleyball,0,4,59
+hellaswag-8520,Futsal,3,4,195
+hellaswag-8650,Camel ride,1,4,195
+hellaswag-8742,Raking leaves,0,4,118
+hellaswag-8942,Roof shingle removal,1,4,231
+hellaswag-9208,Camel ride,2,4,134
+hellaswag-9390,Ice fishing,3,4,139
+hellaswag-9895,Sharpening knives,1,4,131
+hellaswag-9921,Running a marathon,3,4,88
+hellaswag-10141,Using the rowing machine,2,4,119
+hellaswag-10150,Playing harmonica,1,4,80
+hellaswag-10314,Grooming dog,2,4,127
+hellaswag-10666,Ice fishing,2,4,159
+hellaswag-10668,Ice fishing,3,4,203
+hellaswag-10749,Scuba diving,1,4,122
+hellaswag-10827,Washing face,3,4,69
+hellaswag-11025,Playing violin,0,4,87
+hellaswag-11043,Arm wrestling,2,4,107
+hellaswag-11199,Doing karate,3,4,163
+hellaswag-11312,Spread mulch,3,4,104
+hellaswag-11421,Having an ice cream,1,4,88
+hellaswag-11507,Washing face,2,4,127
+hellaswag-11545,Laying tile,3,4,95
+hellaswag-11948,Cutting the grass,1,4,110
+hellaswag-12146,Baton twirling,2,4,153
+hellaswag-12216,Making a cake,3,4,229
+hellaswag-12598,Snow tubing,2,4,207
+hellaswag-12836,Hurling,3,4,104
+hellaswag-12861,Wrapping presents,1,4,126
+hellaswag-13435,Braiding hair,0,4,78
+hellaswag-13460,Layup drill in basketball,1,4,151
+hellaswag-13511,Sharpening knives,0,4,127
+hellaswag-13560,Baton twirling,0,4,78
+hellaswag-14093,Discus throw,1,4,228
+hellaswag-14401,Scuba diving,2,4,92
+hellaswag-14442,Rollerblading,2,4,132
+hellaswag-14445,Using uneven bars,1,4,109
+hellaswag-14551,Hitting a pinata,1,4,101
+hellaswag-14553,Hitting a pinata,3,4,111
+hellaswag-14590,Shoveling snow,3,4,123
+hellaswag-14709,Hand washing clothes,2,4,57
+hellaswag-14803,Washing face,3,4,178
+hellaswag-15043,Shaving legs,0,4,113
+hellaswag-15159,Cutting the grass,1,4,102
+hellaswag-15311,Washing face,2,4,93
+hellaswag-15374,Layup drill in basketball,3,4,52
+hellaswag-15447,Blow-drying hair,2,4,70
+hellaswag-15751,Putting in contact lenses,2,4,138
+hellaswag-15781,Cleaning windows,2,4,114
+hellaswag-15817,Playing congas,1,4,116
+hellaswag-15825,Having an ice cream,2,4,72
+hellaswag-15924,Playing harmonica,0,4,69
+hellaswag-16174,Hanging wallpaper,1,4,161
+hellaswag-16203,Hanging wallpaper,1,4,67
+hellaswag-16204,Hanging wallpaper,3,4,106
+hellaswag-16506,Cutting the grass,2,4,79
+hellaswag-16620,High jump,0,4,211
+hellaswag-16784,Running a marathon,1,4,46
+hellaswag-17028,Sharpening knives,3,4,60
+hellaswag-17351,Gargling mouthwash,1,4,108
+hellaswag-17560,Cricket,1,4,82
+hellaswag-17571,Playing violin,2,4,72
+hellaswag-18100,Starting a campfire,2,4,116
+hellaswag-18102,Doing crunches,3,4,87
+hellaswag-18150,Washing face,2,4,124
+hellaswag-18173,Running a marathon,1,4,56
+hellaswag-18723,Sharpening knives,2,4,65
+hellaswag-18822,Polishing shoes,0,4,137
+hellaswag-18945,Washing face,1,4,148
+hellaswag-19063,Ping-pong,3,4,67
+hellaswag-19480,Getting a tattoo,0,4,178
+hellaswag-19689,Kayaking,1,4,110
+hellaswag-20235,Washing face,3,4,119
+hellaswag-20438,Gargling mouthwash,2,4,123
+hellaswag-20899,Horseback riding,0,4,136
+hellaswag-20924,Carving jack-o-lanterns,1,4,76
+hellaswag-20926,Carving jack-o-lanterns,2,4,160
+hellaswag-21287,Swimming,1,4,180
+hellaswag-21828,High jump,1,4,100
+hellaswag-21851,Making a lemonade,2,4,113
+hellaswag-22816,High jump,0,4,76
+hellaswag-22879,Canoeing,1,4,143
+hellaswag-22912,Sharpening knives,0,4,97
+hellaswag-22971,Snow tubing,0,4,144
+hellaswag-22974,Snow tubing,1,4,121
+hellaswag-23105,Sharpening knives,3,4,135
+hellaswag-23359,Playing harmonica,1,4,290
+hellaswag-23360,Playing harmonica,1,4,318
+hellaswag-23466,Playing harmonica,2,4,110
+hellaswag-23584,Running a marathon,0,4,156
+hellaswag-23624,Hula hoop,3,4,174
+hellaswag-23670,Washing face,3,4,87
+hellaswag-23836,Playing guitarra,1,4,114
+hellaswag-23837,Playing guitarra,2,4,179
+hellaswag-24493,Applying sunscreen,3,4,170
+hellaswag-24501,Applying sunscreen,3,4,136
+hellaswag-24838,Cutting the grass,2,4,108
+hellaswag-25073,Cleaning shoes,2,4,128
+hellaswag-25238,Clean and jerk,0,4,185
+hellaswag-25262,High jump,2,4,42
+hellaswag-25281,Windsurfing,2,4,140
+hellaswag-25630,Knitting,0,4,101
+hellaswag-25641,Cutting the grass,1,4,156
+hellaswag-26033,Decorating the Christmas tree,2,4,103
+hellaswag-26043,Ice fishing,0,4,91
+hellaswag-26249,Welding,0,4,83
+hellaswag-26251,Futsal,3,4,77
+hellaswag-26252,Futsal,2,4,142
+hellaswag-26515,Archery,2,4,178
+hellaswag-26759,Playing pool,1,4,149
+hellaswag-27354,Washing face,2,4,102
+hellaswag-27525,Making a cake,2,4,147
+hellaswag-27594,Clipping cat claws,2,4,163
+hellaswag-27993,Having an ice cream,1,4,123
+hellaswag-28565,Playing beach volleyball,3,4,91
+hellaswag-28965,Welding,3,4,159
+hellaswag-29196,Having an ice cream,1,4,68
+hellaswag-29414,Clean and jerk,1,4,132
+hellaswag-29527,Running a marathon,3,4,162
+hellaswag-29718,Running a marathon,3,4,152
+hellaswag-29814,Cutting the grass,1,4,169
+hellaswag-29818,Sharpening knives,3,4,191
+hellaswag-29986,Making a cake,1,4,111
+hellaswag-30315,Clean and jerk,3,4,100
+hellaswag-30473,Cutting the grass,3,4,123
+hellaswag-30621,Clean and jerk,0,4,86
+hellaswag-31149,Baking cookies,2,4,55
+hellaswag-31150,Baking cookies,1,4,96
+hellaswag-31154,Baking cookies,2,4,144
+hellaswag-31252,Clean and jerk,2,4,145
+hellaswag-31253,Clean and jerk,2,4,141
+hellaswag-31285,Having an ice cream,2,4,52
+hellaswag-31337,Polishing shoes,2,4,162
+hellaswag-31543,Playing violin,1,4,119
+hellaswag-31654,Cutting the grass,1,4,82
+hellaswag-31706,Kayaking,3,4,206
+hellaswag-31854,Ping-pong,1,4,171
+hellaswag-31884,Plataform diving,3,4,164
+hellaswag-31964,Running a marathon,2,4,117
+hellaswag-32099,High jump,0,4,124
+hellaswag-32471,Surfing,1,4,110
+hellaswag-32512,Washing face,2,4,54
+hellaswag-32529,Cleaning sink,2,4,133
+hellaswag-32560,Roof shingle removal,0,4,157
+hellaswag-32673,Ping-pong,0,4,127
+hellaswag-32701,Layup drill in basketball,2,4,53
+hellaswag-32821,Playing violin,1,4,80
+hellaswag-32968,Ice fishing,2,4,168
+hellaswag-32971,Zumba,3,4,117
+hellaswag-33226,Having an ice cream,3,4,115
+hellaswag-33261,Beer pong,0,4,115
+hellaswag-33262,Beer pong,0,4,157
+hellaswag-33439,Playing pool,0,4,121
+hellaswag-33440,Playing pool,0,4,134
+hellaswag-33548,Sharpening knives,2,4,104
+hellaswag-33614,Cutting the grass,0,4,60
+hellaswag-33725,Sharpening knives,2,4,101
+hellaswag-33878,Braiding hair,0,4,82
+hellaswag-34074,Layup drill in basketball,3,4,130
+hellaswag-34669,Smoking hookah,3,4,137
+hellaswag-34670,Smoking hookah,1,4,119
+hellaswag-34677,Calf roping,3,4,48
+hellaswag-35240,Ice fishing,2,4,190
+hellaswag-35403,Throwing darts,3,4,84
+hellaswag-36196,Camel ride,1,4,156
+hellaswag-36433,Chopping wood,0,4,127
+hellaswag-36803,Playing violin,2,4,92
+hellaswag-37028,Waterskiing,1,4,184
+hellaswag-37150,Playing harmonica,1,4,74
+hellaswag-37364,Sharpening knives,3,4,125
+hellaswag-37395,Cutting the grass,0,4,82
+hellaswag-37509,Fixing bicycle,2,4,156
+hellaswag-37527,Capoeira,2,4,68
+hellaswag-37606,Washing face,2,4,58
+hellaswag-37661,Cleaning windows,1,4,115
+hellaswag-37695,BMX,3,4,87
+hellaswag-37716,Clean and jerk,3,4,85
+hellaswag-37742,Having an ice cream,3,4,131
+hellaswag-37829,Sharpening knives,2,4,172
+hellaswag-37841,Beer pong,2,4,93
+hellaswag-37957,Hopscotch,1,4,87
+hellaswag-38188,Having an ice cream,2,4,145
+hellaswag-38246,Doing crunches,3,4,79
+hellaswag-38267,Using the rowing machine,2,4,173
+hellaswag-38848,Throwing darts,3,4,133
+hellaswag-38864,Making a sandwich,3,4,99
+hellaswag-39030,Using parallel bars,1,4,147
+hellaswag-39102,Doing crunches,3,4,154
+hellaswag-39191,Ballet,0,4,60
+hellaswag-39360,Paintball,0,4,82
+hellaswag-39372,Washing face,3,4,182
+hellaswag-39408,Calf roping,0,4,122
+hellaswag-39435,Washing face,2,4,59
+hellaswag-39446,Playing violin,1,4,78
+hellaswag-39680,Running a marathon,2,4,123
+hellaswag-39682,Spinning,3,4,97
+hellaswag-39692,Sharpening knives,0,4,180
+hellaswag-39798,Playing violin,3,4,90
+hellaswag-39973,Building sandcastles,1,4,139
+hellaswag-40011,High jump,1,4,113
+hellaswag-40020,BMX,2,4,108
+hellaswag-40393,Doing kickboxing,3,4,135
+hellaswag-40443,Playing harmonica,3,4,104
+hellaswag-40788,High jump,3,4,220
+hellaswag-40868,Playing violin,1,4,221
+hellaswag-41063,Raking leaves,2,4,152
+hellaswag-41179,Running a marathon,1,4,125
+hellaswag-41392,Playing violin,3,4,71
+hellaswag-41664,Shoveling snow,1,4,123
+hellaswag-41772,Running a marathon,1,4,208
+hellaswag-41886,Wakeboarding,3,4,144
+hellaswag-41975,Layup drill in basketball,2,4,139
+hellaswag-42235,Running a marathon,1,4,141
+hellaswag-42442,Cutting the grass,2,4,62
+hellaswag-42443,Cutting the grass,2,4,77
+hellaswag-43845,Capoeira,3,4,138
+hellaswag-44027,Drum corps,3,4,118
+hellaswag-44302,Playing harmonica,2,4,163
+hellaswag-44419,Clean and jerk,0,4,40
+hellaswag-44435,Clean and jerk,1,4,84
+hellaswag-44523,Futsal,3,4,109
+hellaswag-44593,Making a lemonade,2,4,147
+hellaswag-44594,Making a lemonade,3,4,137
+hellaswag-44596,Making a lemonade,0,4,195
+hellaswag-44612,Gargling mouthwash,0,4,102
+hellaswag-44856,Playing badminton,0,4,104
+hellaswag-45047,Cutting the grass,1,4,48
+hellaswag-45122,Playing harmonica,2,4,80
+hellaswag-45178,Playing polo,1,4,163
+hellaswag-45316,Sharpening knives,1,4,261
+hellaswag-45511,Playing harmonica,1,4,118
+hellaswag-45629,Cutting the grass,1,4,75
+hellaswag-45673,High jump,2,4,131
+hellaswag-45869,Triple jump,0,4,65
+hellaswag-46260,Doing karate,3,4,92
+hellaswag-46960,Sharpening knives,0,4,112
+hellaswag-47598,Doing a powerbomb,3,4,123
+hellaswag-47651,High jump,3,4,142
+hellaswag-47782,Playing violin,1,4,134
+hellaswag-47923,Running a marathon,1,4,204
+hellaswag-47951,Washing face,0,4,75
+hellaswag-47995,Snow tubing,3,4,111
+hellaswag-47998,High jump,1,4,104
+hellaswag-48046,Clean and jerk,1,4,170
+hellaswag-48193,Rope skipping,2,4,145
+hellaswag-48396,Gargling mouthwash,0,4,124
+hellaswag-48653,Ice fishing,2,4,108
+hellaswag-48713,Playing harmonica,1,4,165
+hellaswag-49064,Arm wrestling,2,4,57
+hellaswag-49227,Making a lemonade,1,4,55
+hellaswag-49424,Having an ice cream,1,4,119
+hellaswag-49518,Playing harmonica,2,4,128
+hellaswag-49583,Shot put,2,4,108
+hellaswag-49837,Cutting the grass,2,4,112
+hellaswag-49975,Doing a powerbomb,2,4,113
+hellaswag-50024,High jump,0,4,144
+hellaswag-50117,River tubing,3,4,122
+hellaswag-538,Personal Care and Style,1,4,251
+hellaswag-648,Personal Care and Style,2,4,239
+hellaswag-674,Computers and Electronics,3,4,287
+hellaswag-833,Personal Care and Style,0,4,153
+hellaswag-885,Computers and Electronics,1,4,214
+hellaswag-887,Family Life,1,4,341
+hellaswag-954,Personal Care and Style,1,4,295
+hellaswag-1103,Food and Entertaining,0,4,169
+hellaswag-1155,Family Life,3,4,172
+hellaswag-1278,Personal Care and Style,2,4,227
+hellaswag-1371,Home and Garden,2,4,265
+hellaswag-1407,Pets and Animals,2,4,381
+hellaswag-1485,Family Life,1,4,295
+hellaswag-1591,Home and Garden,3,4,282
+hellaswag-1753,Personal Care and Style,2,4,197
+hellaswag-1782,Food and Entertaining,0,4,169
+hellaswag-1791,Sports and Fitness,1,4,249
+hellaswag-1809,Personal Care and Style,0,4,220
+hellaswag-1839,Personal Care and Style,2,4,201
+hellaswag-1860,Food and Entertaining,2,4,274
+hellaswag-2001,Food and Entertaining,2,4,255
+hellaswag-2120,Personal Care and Style,3,4,254
+hellaswag-2123,Pets and Animals,2,4,280
+hellaswag-2195,Family Life,2,4,282
+hellaswag-2211,Personal Care and Style,0,4,245
+hellaswag-2298,Personal Care and Style,2,4,349
+hellaswag-2370,Family Life,1,4,362
+hellaswag-2446,Pets and Animals,0,4,296
+hellaswag-2451,Personal Care and Style,0,4,371
+hellaswag-2469,Personal Care and Style,2,4,229
+hellaswag-2578,Personal Care and Style,0,4,254
+hellaswag-2596,Computers and Electronics,0,4,213
+hellaswag-2597,Home and Garden,3,4,259
+hellaswag-2634,Personal Care and Style,3,4,284
+hellaswag-2678,Family Life,2,4,359
+hellaswag-2737,Personal Care and Style,0,4,347
+hellaswag-2777,Youth,0,4,281
+hellaswag-2958,Personal Care and Style,3,4,274
+hellaswag-2985,Food and Entertaining,2,4,219
+hellaswag-3160,Personal Care and Style,0,4,229
+hellaswag-3227,Personal Care and Style,1,4,192
+hellaswag-3244,Family Life,0,4,304
+hellaswag-3439,Home and Garden,3,4,265
+hellaswag-3461,Personal Care and Style,0,4,314
+hellaswag-3546,Personal Care and Style,3,4,171
+hellaswag-3566,Home and Garden,3,4,248
+hellaswag-3653,Personal Care and Style,2,4,259
+hellaswag-3691,Personal Care and Style,2,4,223
+hellaswag-3694,Family Life,2,4,145
+hellaswag-3715,Health,3,4,215
+hellaswag-3751,Personal Care and Style,2,4,250
+hellaswag-3775,Finance and Business,1,4,298
+hellaswag-3902,Pets and Animals,3,4,288
+hellaswag-3957,Computers and Electronics,1,4,351
+hellaswag-3973,Home and Garden,3,4,197
+hellaswag-4004,Personal Care and Style,0,4,223
+hellaswag-4046,Personal Care and Style,2,4,201
+hellaswag-4304,Personal Care and Style,1,4,283
+hellaswag-4384,Personal Care and Style,1,4,305
+hellaswag-4410,Personal Care and Style,2,4,337
+hellaswag-4419,Finance and Business,3,4,294
+hellaswag-4420,Personal Care and Style,1,4,191
+hellaswag-4584,Family Life,1,4,258
+hellaswag-4688,Personal Care and Style,3,4,232
+hellaswag-4739,Home and Garden,1,4,231
+hellaswag-4859,Family Life,1,4,266
+hellaswag-4914,Personal Care and Style,2,4,207
+hellaswag-4936,Home and Garden,2,4,270
+hellaswag-4986,Personal Care and Style,1,4,287
+hellaswag-5045,Holidays and Traditions,2,4,344
+hellaswag-5175,Home and Garden,1,4,368
+hellaswag-5301,Personal Care and Style,2,4,214
+hellaswag-5374,Family Life,0,4,366
+hellaswag-5424,Health,1,4,295
+hellaswag-5484,Personal Care and Style,0,4,246
+hellaswag-5513,Sports and Fitness,3,4,213
+hellaswag-5547,Personal Care and Style,2,4,282
+hellaswag-5574,Health,0,4,285
+hellaswag-5669,Family Life,3,4,314
+hellaswag-5670,Pets and Animals,0,4,216
+hellaswag-5682,Family Life,2,4,304
+hellaswag-5835,Family Life,2,4,229
+hellaswag-5842,Relationships,0,4,207
+hellaswag-6025,Finance and Business,2,4,349
+hellaswag-6128,Computers and Electronics,2,4,244
+hellaswag-6166,Computers and Electronics,1,4,311
+hellaswag-6223,Home and Garden,0,4,204
+hellaswag-6359,Family Life,0,4,295
+hellaswag-6369,Personal Care and Style,1,4,292
+hellaswag-6435,Family Life,2,4,242
+hellaswag-6436,Personal Care and Style,2,4,247
+hellaswag-6441,Health,1,4,240
+hellaswag-6492,Health,2,4,288
+hellaswag-6516,Health,0,4,240
+hellaswag-6556,Family Life,0,4,283
+hellaswag-6626,Food and Entertaining,2,4,223
+hellaswag-6640,Food and Entertaining,3,4,213
+hellaswag-6642,Personal Care and Style,1,4,386
+hellaswag-6793,Home and Garden,1,4,316
+hellaswag-6805,Family Life,1,4,420
+hellaswag-6808,Food and Entertaining,0,4,248
+hellaswag-6821,Family Life,0,4,283
+hellaswag-6980,Personal Care and Style,1,4,355
+hellaswag-7029,Pets and Animals,1,4,301
+hellaswag-7057,Pets and Animals,2,4,252
+hellaswag-7234,Family Life,0,4,280
+hellaswag-7390,Computers and Electronics,2,4,311
+hellaswag-7591,Food and Entertaining,2,4,193
+hellaswag-7652,Personal Care and Style,2,4,349
+hellaswag-7657,Personal Care and Style,3,4,220
+hellaswag-7714,Finance and Business,0,4,211
+hellaswag-7920,Relationships,2,4,281
+hellaswag-7989,Computers and Electronics,3,4,219
+hellaswag-8091,Family Life,3,4,310
+hellaswag-8106,Family Life,1,4,244
+hellaswag-8123,Personal Care and Style,3,4,232
+hellaswag-8207,Health,0,4,294
+hellaswag-8387,Personal Care and Style,1,4,342
+hellaswag-8430,Family Life,1,4,224
+hellaswag-8517,Personal Care and Style,1,4,358
+hellaswag-8539,Family Life,2,4,372
+hellaswag-8608,Personal Care and Style,2,4,269
+hellaswag-8721,Personal Care and Style,2,4,264
+hellaswag-8770,Home and Garden,2,4,208
+hellaswag-8772,Food and Entertaining,1,4,286
+hellaswag-8794,Personal Care and Style,2,4,333
+hellaswag-8803,Personal Care and Style,2,4,288
+hellaswag-8828,Personal Care and Style,2,4,328
+hellaswag-9241,Pets and Animals,0,4,252
+hellaswag-9296,Family Life,2,4,234
+hellaswag-9450,Personal Care and Style,0,4,256
+hellaswag-9492,Personal Care and Style,0,4,382
+hellaswag-9505,Finance and Business,3,4,219
+hellaswag-9515,Finance and Business,0,4,219
+hellaswag-9563,Family Life,3,4,363
+hellaswag-9577,Pets and Animals,3,4,270
+hellaswag-9665,Personal Care and Style,0,4,377
+hellaswag-9679,Personal Care and Style,1,4,281
+hellaswag-9748,Personal Care and Style,3,4,324
+hellaswag-9771,Computers and Electronics,2,4,297
+hellaswag-9810,Personal Care and Style,0,4,348
+hellaswag-10002,Personal Care and Style,1,4,274
+hellaswag-10071,Personal Care and Style,2,4,243
+hellaswag-10148,Personal Care and Style,2,4,324
+hellaswag-10224,Computers and Electronics,1,4,259
+hellaswag-10328,Personal Care and Style,0,4,245
+hellaswag-10359,Finance and Business,2,4,328
+hellaswag-10414,Food and Entertaining,2,4,214
+hellaswag-10464,Work World,0,4,423
+hellaswag-10519,Personal Care and Style,1,4,238
+hellaswag-10627,Health,0,4,297
+hellaswag-10830,Computers and Electronics,1,4,210
+hellaswag-10938,Personal Care and Style,3,4,298
+hellaswag-11101,Relationships,2,4,333
+hellaswag-11159,Personal Care and Style,2,4,287
+hellaswag-11197,Food and Entertaining,0,4,316
+hellaswag-11274,Personal Care and Style,3,4,208
+hellaswag-11307,Personal Care and Style,0,4,364
+hellaswag-11377,Personal Care and Style,3,4,210
+hellaswag-11391,Food and Entertaining,2,4,315
+hellaswag-11583,Computers and Electronics,0,4,288
+hellaswag-11585,Personal Care and Style,0,4,213
+hellaswag-11663,Pets and Animals,3,4,240
+hellaswag-11729,Personal Care and Style,1,4,220
+hellaswag-11848,Family Life,2,4,309
+hellaswag-11896,Personal Care and Style,3,4,288
+hellaswag-11933,Personal Care and Style,3,4,274
+hellaswag-11944,Computers and Electronics,0,4,238
+hellaswag-12021,Personal Care and Style,0,4,322
+hellaswag-12037,Finance and Business,2,4,204
+hellaswag-12310,Personal Care and Style,3,4,325
+hellaswag-12347,Computers and Electronics,3,4,328
+hellaswag-12365,Education and Communications,2,4,288
+hellaswag-12379,Health,3,4,232
+hellaswag-12400,Personal Care and Style,1,4,296
+hellaswag-12619,Family Life,2,4,321
+hellaswag-12674,Relationships,3,4,310
+hellaswag-12852,Home and Garden,2,4,206
+hellaswag-12862,Personal Care and Style,2,4,254
+hellaswag-12878,Family Life,3,4,274
+hellaswag-12914,Education and Communications,2,4,250
+hellaswag-13038,Food and Entertaining,2,4,213
+hellaswag-13082,Pets and Animals,1,4,239
+hellaswag-13174,Personal Care and Style,0,4,327
+hellaswag-13315,Health,0,4,252
+hellaswag-13316,Youth,2,4,325
+hellaswag-13318,Home and Garden,0,4,240
+hellaswag-13466,Personal Care and Style,0,4,332
+hellaswag-13545,Personal Care and Style,2,4,357
+hellaswag-13548,Personal Care and Style,0,4,200
+hellaswag-13563,Personal Care and Style,0,4,250
+hellaswag-13649,Food and Entertaining,1,4,183
+hellaswag-13679,Family Life,1,4,296
+hellaswag-13712,Health,1,4,250
+hellaswag-13823,Family Life,3,4,353
+hellaswag-13844,Personal Care and Style,2,4,288
+hellaswag-13961,Sports and Fitness,2,4,270
+hellaswag-13985,Work World,1,4,330
+hellaswag-14018,Sports and Fitness,2,4,269
+hellaswag-14032,Computers and Electronics,3,4,242
+hellaswag-14072,Computers and Electronics,1,4,334
+hellaswag-14163,Education and Communications,3,4,295
+hellaswag-14226,Education and Communications,3,4,264
+hellaswag-14227,Health,1,4,346
+hellaswag-14242,Computers and Electronics,2,4,338
+hellaswag-14395,Personal Care and Style,1,4,320
+hellaswag-14440,Personal Care and Style,2,4,188
+hellaswag-14527,Family Life,2,4,238
+hellaswag-14530,Home and Garden,0,4,298
+hellaswag-14544,Personal Care and Style,2,4,201
+hellaswag-14731,Computers and Electronics,3,4,265
+hellaswag-14734,Personal Care and Style,1,4,338
+hellaswag-14750,Personal Care and Style,2,4,340
+hellaswag-14858,Food and Entertaining,0,4,237
+hellaswag-14870,Computers and Electronics,1,4,135
+hellaswag-15065,Personal Care and Style,2,4,231
+hellaswag-15207,Pets and Animals,2,4,311
+hellaswag-15610,Personal Care and Style,0,4,186
+hellaswag-15620,Health,2,4,334
+hellaswag-15645,Cars & Other Vehicles,2,4,262
+hellaswag-15646,Family Life,3,4,204
+hellaswag-15675,Personal Care and Style,3,4,180
+hellaswag-15859,Home and Garden,2,4,249
+hellaswag-15873,Personal Care and Style,1,4,177
+hellaswag-16088,Pets and Animals,3,4,313
+hellaswag-16094,Family Life,0,4,319
+hellaswag-16124,Home and Garden,0,4,271
+hellaswag-16200,Health,1,4,315
+hellaswag-16357,Personal Care and Style,3,4,275
+hellaswag-16449,Computers and Electronics,3,4,269
+hellaswag-16498,Pets and Animals,2,4,203
+hellaswag-16717,Personal Care and Style,0,4,267
+hellaswag-16773,Home and Garden,3,4,298
+hellaswag-16883,Personal Care and Style,3,4,229
+hellaswag-16894,Personal Care and Style,0,4,283
+hellaswag-16945,Personal Care and Style,3,4,303
+hellaswag-17102,Health,1,4,214
+hellaswag-17190,Personal Care and Style,1,4,309
+hellaswag-17197,Personal Care and Style,2,4,225
+hellaswag-17227,Family Life,1,4,277
+hellaswag-17234,Personal Care and Style,0,4,189
+hellaswag-17320,Personal Care and Style,2,4,358
+hellaswag-17345,Family Life,2,4,195
+hellaswag-17368,Personal Care and Style,2,4,281
+hellaswag-17458,Personal Care and Style,3,4,310
+hellaswag-17568,Personal Care and Style,2,4,237
+hellaswag-17573,Food and Entertaining,3,4,278
+hellaswag-17581,Family Life,1,4,345
+hellaswag-17645,Personal Care and Style,1,4,253
+hellaswag-17734,Family Life,0,4,268
+hellaswag-17842,Personal Care and Style,1,4,312
+hellaswag-17852,Family Life,0,4,254
+hellaswag-17858,Family Life,2,4,264
+hellaswag-17987,Family Life,0,4,383
+hellaswag-18047,Personal Care and Style,1,4,264
+hellaswag-18101,Sports and Fitness,3,4,301
+hellaswag-18141,Food and Entertaining,3,4,193
+hellaswag-18232,Youth,1,4,274
+hellaswag-18304,Personal Care and Style,3,4,256
+hellaswag-18342,Youth,2,4,260
+hellaswag-18401,Health,2,4,357
+hellaswag-18434,Personal Care and Style,1,4,228
+hellaswag-18519,Work World,2,4,314
+hellaswag-18580,Personal Care and Style,1,4,240
+hellaswag-18590,Personal Care and Style,1,4,315
+hellaswag-18637,Food and Entertaining,3,4,264
+hellaswag-18791,Personal Care and Style,1,4,233
+hellaswag-18876,Home and Garden,2,4,288
+hellaswag-18878,Education and Communications,3,4,251
+hellaswag-18879,Personal Care and Style,0,4,253
+hellaswag-18901,Youth,3,4,305
+hellaswag-18978,Personal Care and Style,3,4,175
+hellaswag-19021,Personal Care and Style,0,4,254
+hellaswag-19253,Family Life,0,4,270
+hellaswag-19288,Home and Garden,3,4,316
+hellaswag-19390,Cars & Other Vehicles,3,4,292
+hellaswag-19516,Personal Care and Style,1,4,233
+hellaswag-19577,Family Life,3,4,342
+hellaswag-19662,Personal Care and Style,3,4,254
+hellaswag-19730,Personal Care and Style,2,4,262
+hellaswag-19799,Personal Care and Style,2,4,353
+hellaswag-19911,Finance and Business,3,4,318
+hellaswag-19940,Home and Garden,1,4,307
+hellaswag-19955,Personal Care and Style,2,4,211
+hellaswag-19960,Personal Care and Style,1,4,260
+hellaswag-20050,Family Life,2,4,191
+hellaswag-20087,Health,0,4,237
+hellaswag-20103,Family Life,3,4,231
+hellaswag-20199,Family Life,1,4,264
+hellaswag-20214,Personal Care and Style,0,4,366
+hellaswag-20272,Relationships,3,4,309
+hellaswag-20298,Family Life,2,4,239
+hellaswag-20552,Computers and Electronics,2,4,286
+hellaswag-20625,Personal Care and Style,1,4,214
+hellaswag-20642,Finance and Business,3,4,290
+hellaswag-20671,Personal Care and Style,2,4,276
+hellaswag-20682,Personal Care and Style,3,4,213
+hellaswag-20782,Family Life,3,4,449
+hellaswag-20788,Family Life,3,4,294
+hellaswag-20884,Personal Care and Style,0,4,170
+hellaswag-20911,Work World,3,4,274
+hellaswag-20945,Personal Care and Style,1,4,386
+hellaswag-21194,Work World,2,4,204
+hellaswag-21252,Personal Care and Style,0,4,266
+hellaswag-21295,Family Life,2,4,331
+hellaswag-21364,Personal Care and Style,3,4,334
+hellaswag-21368,Finance and Business,3,4,216
+hellaswag-21389,Computers and Electronics,2,4,227
+hellaswag-21397,Personal Care and Style,1,4,256
+hellaswag-21426,Family Life,0,4,229
+hellaswag-21470,Family Life,0,4,240
+hellaswag-21483,Health,1,4,334
+hellaswag-21695,Personal Care and Style,1,4,253
+hellaswag-21823,Personal Care and Style,1,4,309
+hellaswag-21937,Personal Care and Style,1,4,311
+hellaswag-22043,Computers and Electronics,2,4,180
+hellaswag-22046,Personal Care and Style,3,4,268
+hellaswag-22112,Personal Care and Style,3,4,290
+hellaswag-22183,Food and Entertaining,2,4,393
+hellaswag-22334,Personal Care and Style,2,4,295
+hellaswag-22345,Computers and Electronics,1,4,249
+hellaswag-22392,Education and Communications,1,4,226
+hellaswag-22399,Computers and Electronics,1,4,264
+hellaswag-22430,Youth,1,4,240
+hellaswag-22488,Home and Garden,3,4,181
+hellaswag-22874,Personal Care and Style,0,4,336
+hellaswag-22902,Home and Garden,1,4,255
+hellaswag-22951,Personal Care and Style,0,4,331
+hellaswag-23030,Finance and Business,3,4,326
+hellaswag-23079,Personal Care and Style,0,4,182
+hellaswag-23119,Family Life,2,4,399
+hellaswag-23163,Personal Care and Style,1,4,260
+hellaswag-23164,Personal Care and Style,2,4,348
+hellaswag-23177,Holidays and Traditions,3,4,207
+hellaswag-23178,Personal Care and Style,3,4,190
+hellaswag-23329,Health,1,4,238
+hellaswag-23380,Family Life,3,4,310
+hellaswag-23453,Food and Entertaining,2,4,280
+hellaswag-23497,Family Life,0,4,253
+hellaswag-23543,Personal Care and Style,3,4,274
+hellaswag-23654,Food and Entertaining,3,4,377
+hellaswag-23699,Personal Care and Style,2,4,278
+hellaswag-23721,Personal Care and Style,0,4,254
+hellaswag-23733,Personal Care and Style,2,4,217
+hellaswag-23846,Pets and Animals,1,4,366
+hellaswag-23943,Family Life,1,4,331
+hellaswag-23979,Personal Care and Style,2,4,343
+hellaswag-24041,Relationships,1,4,385
+hellaswag-24081,Personal Care and Style,3,4,352
+hellaswag-24117,Personal Care and Style,0,4,287
+hellaswag-24129,Food and Entertaining,3,4,178
+hellaswag-24154,Personal Care and Style,0,4,299
+hellaswag-24164,Personal Care and Style,3,4,290
+hellaswag-24252,Personal Care and Style,3,4,196
+hellaswag-24295,Personal Care and Style,1,4,279
+hellaswag-24333,Personal Care and Style,2,4,349
+hellaswag-24400,Personal Care and Style,3,4,202
+hellaswag-24455,Health,3,4,192
+hellaswag-24475,Personal Care and Style,3,4,282
+hellaswag-24479,Personal Care and Style,3,4,338
+hellaswag-24544,Personal Care and Style,2,4,262
+hellaswag-24563,Personal Care and Style,1,4,291
+hellaswag-24595,Sports and Fitness,1,4,331
+hellaswag-24633,Family Life,1,4,262
+hellaswag-24692,Family Life,3,4,275
+hellaswag-24754,Family Life,3,4,220
+hellaswag-24760,Personal Care and Style,2,4,289
+hellaswag-25088,Personal Care and Style,0,4,386
+hellaswag-25118,Personal Care and Style,2,4,313
+hellaswag-25137,Education and Communications,2,4,317
+hellaswag-25180,Personal Care and Style,0,4,251
+hellaswag-25321,Personal Care and Style,3,4,171
+hellaswag-25349,Personal Care and Style,2,4,252
+hellaswag-25370,Education and Communications,3,4,235
+hellaswag-25662,Education and Communications,0,4,355
+hellaswag-25678,Personal Care and Style,3,4,346
+hellaswag-25818,Personal Care and Style,3,4,268
+hellaswag-25867,Health,1,4,425
+hellaswag-25930,Personal Care and Style,0,4,274
+hellaswag-26181,Personal Care and Style,1,4,337
+hellaswag-26208,Finance and Business,3,4,314
+hellaswag-26240,Health,1,4,263
+hellaswag-26360,Computers and Electronics,3,4,220
+hellaswag-26369,Home and Garden,0,4,277
+hellaswag-26392,Personal Care and Style,1,4,219
+hellaswag-26528,Personal Care and Style,3,4,302
+hellaswag-26560,Personal Care and Style,1,4,333
+hellaswag-26574,Computers and Electronics,0,4,204
+hellaswag-26630,Cars & Other Vehicles,1,4,251
+hellaswag-26746,Family Life,0,4,360
+hellaswag-26749,Personal Care and Style,0,4,302
+hellaswag-26898,Computers and Electronics,3,4,309
+hellaswag-26971,Home and Garden,2,4,405
+hellaswag-27003,Personal Care and Style,1,4,277
+hellaswag-27180,Food and Entertaining,3,4,300
+hellaswag-27247,Finance and Business,0,4,336
+hellaswag-27285,Finance and Business,0,4,238
+hellaswag-27598,Youth,2,4,304
+hellaswag-27761,Personal Care and Style,1,4,335
+hellaswag-27938,Finance and Business,1,4,301
+hellaswag-27973,Personal Care and Style,2,4,267
+hellaswag-28006,Relationships,3,4,242
+hellaswag-28047,Personal Care and Style,3,4,202
+hellaswag-28147,Family Life,2,4,310
+hellaswag-28335,Personal Care and Style,2,4,213
+hellaswag-28552,Personal Care and Style,2,4,292
+hellaswag-28658,Personal Care and Style,0,4,322
+hellaswag-28681,Finance and Business,1,4,337
+hellaswag-28775,Personal Care and Style,2,4,236
+hellaswag-28877,Personal Care and Style,0,4,397
+hellaswag-28983,Travel,2,4,256
+hellaswag-29286,Youth,2,4,214
+hellaswag-29288,Pets and Animals,2,4,325
+hellaswag-29327,Food and Entertaining,0,4,205
+hellaswag-29419,Personal Care and Style,0,4,302
+hellaswag-29420,Health,0,4,320
+hellaswag-29426,Computers and Electronics,3,4,262
+hellaswag-29544,Home and Garden,3,4,268
+hellaswag-29681,Family Life,1,4,320
+hellaswag-29683,Home and Garden,3,4,303
+hellaswag-29905,Personal Care and Style,2,4,243
+hellaswag-30117,Personal Care and Style,2,4,356
+hellaswag-30544,Personal Care and Style,3,4,271
+hellaswag-30657,Family Life,0,4,424
+hellaswag-30658,Food and Entertaining,1,4,287
+hellaswag-30760,Personal Care and Style,2,4,306
+hellaswag-30803,Family Life,0,4,248
+hellaswag-30814,Personal Care and Style,2,4,269
+hellaswag-30851,Computers and Electronics,0,4,222
+hellaswag-31160,Work World,1,4,271
+hellaswag-31192,Computers and Electronics,3,4,328
+hellaswag-31218,Health,2,4,315
+hellaswag-31348,Personal Care and Style,1,4,313
+hellaswag-31410,Personal Care and Style,1,4,258
+hellaswag-31548,Health,1,4,312
+hellaswag-31597,Personal Care and Style,1,4,254
+hellaswag-31736,Finance and Business,1,4,413
+hellaswag-31817,Personal Care and Style,3,4,291
+hellaswag-31819,Personal Care and Style,1,4,336
+hellaswag-31862,Personal Care and Style,3,4,277
+hellaswag-32406,Health,0,4,337
+hellaswag-32536,Education and Communications,3,4,310
+hellaswag-32544,Family Life,2,4,288
+hellaswag-32571,Pets and Animals,2,4,229
+hellaswag-32579,Personal Care and Style,1,4,304
+hellaswag-32757,Health,2,4,432
+hellaswag-32832,Family Life,3,4,251
+hellaswag-32845,Family Life,2,4,298
+hellaswag-32893,Personal Care and Style,2,4,209
+hellaswag-32926,Personal Care and Style,0,4,388
+hellaswag-33028,Personal Care and Style,1,4,365
+hellaswag-33060,Personal Care and Style,1,4,253
+hellaswag-33246,Personal Care and Style,2,4,214
+hellaswag-33396,Home and Garden,2,4,242
+hellaswag-33429,Personal Care and Style,0,4,172
+hellaswag-33438,Education and Communications,1,4,274
+hellaswag-33555,Food and Entertaining,2,4,308
+hellaswag-33638,Family Life,2,4,295
+hellaswag-33673,Food and Entertaining,0,4,189
+hellaswag-33742,Home and Garden,2,4,423
+hellaswag-33761,Personal Care and Style,3,4,360
+hellaswag-33822,Personal Care and Style,0,4,361
+hellaswag-33900,Personal Care and Style,3,4,264
+hellaswag-34049,Personal Care and Style,1,4,353
+hellaswag-34092,Personal Care and Style,3,4,329
+hellaswag-34138,Family Life,3,4,347
+hellaswag-34261,Computers and Electronics,1,4,326
+hellaswag-34572,Family Life,1,4,238
+hellaswag-34597,Home and Garden,1,4,269
+hellaswag-34679,Sports and Fitness,3,4,271
+hellaswag-34699,Personal Care and Style,2,4,208
+hellaswag-34803,Family Life,2,4,396
+hellaswag-34849,Youth,1,4,325
+hellaswag-34898,Personal Care and Style,0,4,375
+hellaswag-34936,Finance and Business,2,4,326
+hellaswag-34963,Family Life,1,4,237
+hellaswag-35010,Home and Garden,0,4,242
+hellaswag-35059,Education and Communications,3,4,156
+hellaswag-35163,Family Life,3,4,286
+hellaswag-35503,Personal Care and Style,3,4,263
+hellaswag-35691,Personal Care and Style,0,4,222
+hellaswag-35705,Relationships,3,4,244
+hellaswag-35707,Family Life,1,4,370
+hellaswag-35833,Computers and Electronics,2,4,301
+hellaswag-35863,Home and Garden,1,4,217
+hellaswag-36046,Food and Entertaining,1,4,228
+hellaswag-36087,Personal Care and Style,0,4,253
+hellaswag-36089,Personal Care and Style,3,4,237
+hellaswag-36115,Personal Care and Style,1,4,190
+hellaswag-36145,Family Life,3,4,244
+hellaswag-36166,Health,0,4,239
+hellaswag-36275,Health,2,4,358
+hellaswag-36374,Personal Care and Style,2,4,277
+hellaswag-36400,Computers and Electronics,0,4,264
+hellaswag-36616,Computers and Electronics,0,4,293
+hellaswag-36628,Education and Communications,1,4,248
+hellaswag-36821,Personal Care and Style,3,4,191
+hellaswag-36935,Sports and Fitness,2,4,242
+hellaswag-37003,Computers and Electronics,3,4,278
+hellaswag-37309,Personal Care and Style,1,4,263
+hellaswag-37358,Family Life,2,4,166
+hellaswag-37375,Cars & Other Vehicles,3,4,344
+hellaswag-37528,Finance and Business,0,4,211
+hellaswag-37533,Finance and Business,1,4,309
+hellaswag-37690,Family Life,0,4,257
+hellaswag-37716,Family Life,1,4,266
+hellaswag-37721,Cars & Other Vehicles,1,4,312
+hellaswag-37860,Health,0,4,267
+hellaswag-38018,Relationships,1,4,298
+hellaswag-38061,Home and Garden,2,4,282
+hellaswag-38085,Personal Care and Style,3,4,318
+hellaswag-38088,Finance and Business,0,4,340
+hellaswag-38205,Finance and Business,0,4,273
+hellaswag-38302,Youth,3,4,321
+hellaswag-38325,Personal Care and Style,2,4,257
+hellaswag-38350,Home and Garden,2,4,390
+hellaswag-38439,Personal Care and Style,1,4,233
+hellaswag-38443,Personal Care and Style,2,4,229
+hellaswag-38604,Computers and Electronics,3,4,330
+hellaswag-38656,Family Life,0,4,261
+hellaswag-38737,Education and Communications,2,4,378
+hellaswag-38912,Personal Care and Style,0,4,305
+hellaswag-38927,Personal Care and Style,2,4,256
+hellaswag-39041,Home and Garden,3,4,184
+hellaswag-39097,Relationships,3,4,405
+hellaswag-39299,Pets and Animals,1,4,379
+hellaswag-39317,Personal Care and Style,1,4,186
+hellaswag-39373,Personal Care and Style,1,4,238
+hellaswag-39406,Cars & Other Vehicles,3,4,290
+hellaswag-39420,Work World,1,4,248
+hellaswag-39436,Family Life,2,4,228
+hellaswag-39438,Personal Care and Style,0,4,274
+hellaswag-39572,Computers and Electronics,3,4,289
+hellaswag-39607,Food and Entertaining,1,4,320
+hellaswag-39609,Food and Entertaining,3,4,370
+hellaswag-39617,Philosophy and Religion,0,4,132
+hellaswag-39631,Finance and Business,2,4,302
+hellaswag-39726,Personal Care and Style,3,4,307
+hellaswag-39803,Personal Care and Style,3,4,253
+hellaswag-39961,Personal Care and Style,3,4,308
+hellaswag-40176,Personal Care and Style,3,4,283
+hellaswag-40271,Relationships,1,4,252
+hellaswag-40282,Pets and Animals,1,4,284
+hellaswag-40283,Computers and Electronics,2,4,332
+hellaswag-40302,Personal Care and Style,1,4,342
+hellaswag-40417,Family Life,3,4,322
+hellaswag-40470,Family Life,2,4,294
+hellaswag-40515,Personal Care and Style,1,4,367
+hellaswag-40690,Personal Care and Style,0,4,277
+hellaswag-40709,Personal Care and Style,3,4,222
+hellaswag-40733,Education and Communications,0,4,273
+hellaswag-40748,Family Life,3,4,252
+hellaswag-40793,Personal Care and Style,2,4,216
+hellaswag-40833,Family Life,2,4,252
+hellaswag-40842,Health,1,4,300
+hellaswag-41009,Home and Garden,2,4,286
+hellaswag-41037,Personal Care and Style,3,4,267
+hellaswag-41094,Pets and Animals,0,4,371
+hellaswag-41097,Personal Care and Style,0,4,275
+hellaswag-41099,Health,1,4,291
+hellaswag-41143,Food and Entertaining,0,4,272
+hellaswag-41181,Finance and Business,0,4,265
+hellaswag-41427,Family Life,2,4,231
+hellaswag-41445,Personal Care and Style,1,4,369
+hellaswag-41518,Personal Care and Style,3,4,248
+hellaswag-41734,Personal Care and Style,1,4,256
+hellaswag-41760,Personal Care and Style,3,4,333
+hellaswag-41908,Pets and Animals,2,4,299
+hellaswag-41919,Food and Entertaining,2,4,249
+hellaswag-42045,Personal Care and Style,1,4,248
+hellaswag-42047,Personal Care and Style,1,4,316
+hellaswag-42188,Pets and Animals,2,4,291
+hellaswag-42211,Computers and Electronics,1,4,308
+hellaswag-42297,Family Life,3,4,315
+hellaswag-42392,Health,3,4,308
+hellaswag-42397,Food and Entertaining,1,4,270
+hellaswag-42455,Personal Care and Style,0,4,221
+hellaswag-42518,Health,0,4,257
+hellaswag-42525,Food and Entertaining,0,4,249
+hellaswag-42532,Personal Care and Style,0,4,298
+hellaswag-42654,Health,0,4,201
+hellaswag-42663,Food and Entertaining,1,4,312
+hellaswag-42852,Personal Care and Style,2,4,337
+hellaswag-42906,Computers and Electronics,2,4,283
+hellaswag-42923,Personal Care and Style,1,4,229
+hellaswag-43095,Food and Entertaining,3,4,340
+hellaswag-43204,Family Life,3,4,363
+hellaswag-43207,Computers and Electronics,0,4,274
+hellaswag-43218,Food and Entertaining,0,4,145
+hellaswag-43269,Food and Entertaining,3,4,320
+hellaswag-43354,Family Life,1,4,332
+hellaswag-43437,Food and Entertaining,1,4,321
+hellaswag-43457,Family Life,0,4,310
+hellaswag-43705,Pets and Animals,0,4,239
+hellaswag-43845,Family Life,2,4,318
+hellaswag-43957,Health,0,4,271
+hellaswag-44041,Personal Care and Style,0,4,315
+hellaswag-44090,Education and Communications,1,4,381
+hellaswag-44095,Computers and Electronics,3,4,284
+hellaswag-44143,Food and Entertaining,2,4,337
+hellaswag-44236,Personal Care and Style,2,4,268
+hellaswag-44248,Personal Care and Style,0,4,344
+hellaswag-44265,Computers and Electronics,3,4,258
+hellaswag-44428,Relationships,1,4,148
+hellaswag-44448,Personal Care and Style,1,4,229
+hellaswag-44552,Youth,2,4,291
+hellaswag-44709,Food and Entertaining,0,4,307
+hellaswag-44754,Home and Garden,2,4,225
+hellaswag-44843,Pets and Animals,1,4,314
+hellaswag-44927,Personal Care and Style,1,4,277
+hellaswag-44944,Computers and Electronics,0,4,237
+hellaswag-44966,Pets and Animals,0,4,253
+hellaswag-44996,Personal Care and Style,0,4,253
+hellaswag-45063,Personal Care and Style,3,4,329
+hellaswag-45066,Computers and Electronics,1,4,210
+hellaswag-45100,Youth,0,4,271
+hellaswag-45237,Personal Care and Style,3,4,281
+hellaswag-45366,Personal Care and Style,1,4,227
+hellaswag-45467,Personal Care and Style,2,4,335
+hellaswag-45596,Personal Care and Style,3,4,276
+hellaswag-45813,Personal Care and Style,2,4,283
+hellaswag-45976,Family Life,3,4,254
+hellaswag-46081,Sports and Fitness,0,4,193
+hellaswag-46083,Personal Care and Style,0,4,197
+hellaswag-46089,Computers and Electronics,0,4,265
+hellaswag-46330,Family Life,2,4,300
+hellaswag-46359,Computers and Electronics,0,4,184
+hellaswag-46471,Family Life,1,4,176
+hellaswag-46533,Family Life,3,4,236
+hellaswag-46655,Health,0,4,248
+hellaswag-46686,Personal Care and Style,0,4,297
+hellaswag-46693,Food and Entertaining,2,4,353
+hellaswag-47060,Home and Garden,3,4,235
+hellaswag-47165,Personal Care and Style,1,4,189
+hellaswag-47177,Travel,1,4,396
+hellaswag-47241,Health,2,4,262
+hellaswag-47807,Work World,2,4,238
+hellaswag-47839,Food and Entertaining,2,4,290
+hellaswag-48031,Personal Care and Style,1,4,228
+hellaswag-48146,Computers and Electronics,2,4,203
+hellaswag-48390,Family Life,1,4,222
+hellaswag-48516,Family Life,2,4,173
+hellaswag-48580,Health,2,4,264
+hellaswag-48686,Personal Care and Style,3,4,375
+hellaswag-48697,Education and Communications,1,4,295
+hellaswag-48712,Family Life,3,4,275
+hellaswag-48724,Youth,1,4,317
+hellaswag-48759,Personal Care and Style,1,4,349
+hellaswag-48797,Food and Entertaining,3,4,270
+hellaswag-48801,Computers and Electronics,2,4,247
+hellaswag-48885,Food and Entertaining,2,4,296
+hellaswag-48928,Family Life,1,4,201
+hellaswag-48945,Family Life,3,4,263
+hellaswag-49068,Personal Care and Style,2,4,318
+hellaswag-49074,Cars & Other Vehicles,0,4,165
+hellaswag-49083,Travel,2,4,355
+hellaswag-49278,Health,3,4,293
+hellaswag-49336,Family Life,2,4,346
+hellaswag-49407,Personal Care and Style,2,4,237
+hellaswag-49660,Family Life,2,4,328
+hellaswag-49812,Home and Garden,3,4,435
+hellaswag-50141,Computers and Electronics,2,4,296
+hellaswag-50178,Food and Entertaining,1,4,172
+hellaswag-50209,Travel,1,4,375
+hellaswag-50272,Family Life,1,4,248
+hellaswag-50320,Personal Care and Style,1,4,203
+hellaswag-50351,Food and Entertaining,1,4,295
+hellaswag-50390,Personal Care and Style,3,4,194
+hellaswag-50423,Food and Entertaining,1,4,348

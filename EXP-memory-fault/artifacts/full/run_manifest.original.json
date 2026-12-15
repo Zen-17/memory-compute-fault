@@ -1,0 +1,123 @@
+{
+  "benchmarks": [
+    "commonsense_qa",
+    "hellaswag",
+    "mmlu"
+  ],
+  "bers": [
+    0.0,
+    1e-06,
+    1e-05
+  ],
+  "config": {
+    "benchmarks": {
+      "commonsense_qa": {
+        "samples": "all",
+        "shots": 0,
+        "smoke_samples": 8,
+        "split": "validation"
+      },
+      "hellaswag": {
+        "samples": 1000,
+        "shots": 0,
+        "smoke_samples": 8,
+        "split": "validation"
+      },
+      "mmlu": {
+        "samples_per_subject": 20,
+        "shots": 5,
+        "smoke_samples_per_subject": 1,
+        "split": "test"
+      }
+    },
+    "data": {
+      "hf_home": "/opt/data/data/CXY/PIM-ABFT-paper/data/hf-home"
+    },
+    "decode": {
+      "t_decode": 16
+    },
+    "experiment": "kv_cache_snapshot_storage_fault",
+    "fault_model": {
+      "ber": [
+        0.0,
+        1e-06,
+        1e-05
+      ],
+      "ber_meaning": "fraction_of_bad_bits_in_kv_cache_at_tinj",
+      "checksum": "from_clean_kv",
+      "gqa": "one_physical_fault_shared_by_q_heads",
+      "injection": "one_shot_at_tinj",
+      "intensity": "ber",
+      "keep_locations": false,
+      "new_kv_after_tinj": "clean",
+      "operation": "single_bit_xor_flip",
+      "persistence": "until_repair_overwrite_or_request_end",
+      "prefill": "clean",
+      "realizations": 5,
+      "realizations_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spatial": "uniform_over_all_valid_kv_bits",
+      "target": "current_valid_kv_cache",
+      "tinj_mode": "first_decode"
+    },
+    "master_seed": 17,
+    "model": {
+      "attn_implementation": "eager",
+      "dtype": "float16",
+      "local_files_only": true,
+      "name": "Qwen/Qwen3-8B",
+      "name_or_path": "/opt/data/data/CXY/PIM-ABFT-paper/data/models/Qwen3-8B",
+      "use_cache": true
+    },
+    "model_name": "ber_constrained_persistent_snapshot_bit_flip",
+    "output": {
+      "root": "artifacts/full"
+    },
+    "requests": {
+      "prompts": [
+        "Give a one-sentence summary of attention in transformers.",
+        "What is a KV cache and why does decode reuse it?"
+      ]
+    },
+    "runtime": {
+      "gpus": [
+        0,
+        1,
+        3
+      ],
+      "n_gpus": 3
+    },
+    "schemes": [
+      "unprotected",
+      "abft"
+    ],
+    "synthetic": {
+      "head_dim": 4,
+      "n_kv_heads": 2,
+      "n_layers": 2,
+      "n_prompt_tokens": 8,
+      "n_requests": 4
+    }
+  },
+  "injector_version": "snapshot_oneshot_persistent_v1",
+  "mode": "benchmark_eval",
+  "model_name": "ber_constrained_persistent_snapshot_bit_flip",
+  "realizations": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "schemes": [
+    "unprotected",
+    "abft"
+  ],
+  "started_at": "2026-09-11T16:19:39.938545+00:00",
+  "tinj_mode": "first_decode"
+}

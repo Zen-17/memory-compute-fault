@@ -1,0 +1,9 @@
+sample_id,subject,label_index,n_candidates,prompt_chars
+mmlu-abstract_algebra-35,abstract_algebra,1,4,959
+mmlu-anatomy-11,anatomy,3,4,1359
+mmlu-astronomy-88,astronomy,2,4,2364
+mmlu-business_ethics-7,business_ethics,0,4,2597
+mmlu-clinical_knowledge-111,clinical_knowledge,2,4,1339
+mmlu-college_biology-86,college_biology,1,4,1758
+mmlu-college_chemistry-24,college_chemistry,3,4,1502
+mmlu-college_computer_science-30,college_computer_science,2,4,3052

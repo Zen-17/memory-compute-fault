@@ -1,0 +1,3 @@
+sample_id,subject,label_index,n_candidates,prompt_chars
+mmlu-college_biology-86,college_biology,1,4,1758
+mmlu-college_chemistry-24,college_chemistry,3,4,1502

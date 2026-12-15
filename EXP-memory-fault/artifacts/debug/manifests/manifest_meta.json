@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "commonsense_qa": 4,
+    "hellaswag": 4,
+    "mmlu": 8
+  },
+  "created_at": "2026-09-11T14:41:13.803934+00:00",
+  "smoke": true
+}

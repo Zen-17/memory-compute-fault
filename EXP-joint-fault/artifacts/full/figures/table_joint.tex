@@ -1,0 +1,49 @@
+% Unprotected joint storage + compute BER. Paste into the paper.
+\begin{table}[t]
+\centering
+\caption{Unprotected Qwen3-8B accuracy under decode-time KV storage BER ($BER_S$)
+  and attention GEMV compute BER ($BER_C$). Joint trials reuse the matched storage
+  locations and compute bit-flip streams of the corresponding single-fault trials.
+  $I = D_{\mathrm{joint}}-D_S-D_C$ is reported only for joint cells; at $10^{-6}$
+  it is floor-limited and should not be read as a mechanistic interaction.
+  Wilson 95\% CI. $n{=}50$ per cell. Numerical failures are counted as incorrect.}
+\label{tab:joint-ber}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{llrrrr}
+\toprule
+Benchmark & Condition & Acc. (\%) & 95\% CI & Fail (\%) & $I$ \\
+\midrule
+CommonsenseQA & Clean & 74.0 & [60.4, 84.1] & 0 & --- \\
+ & Compute $10^{-7}$ & 74.0 & [60.4, 84.1] & 0 & --- \\
+ & Compute $10^{-6}$ & 70.0 & [56.2, 80.9] & 2 & --- \\
+ & Storage $10^{-7}$ & 72.0 & [58.3, 82.5] & 4 & --- \\
+ & Storage $10^{-6}$ & 26.0 & [15.9, 39.6] & 54 & --- \\
+ & Joint $10^{-7}$/$10^{-7}$ & 72.0 & [58.3, 82.5] & 4 & $0.00$ \\
+ & Joint $10^{-7}$/$10^{-6}$ & 68.0 & [54.2, 79.2] & 6 & $0.00$ \\
+ & Joint $10^{-6}$/$10^{-7}$ & 26.0 & [15.9, 39.6] & 54 & $0.00$ \\
+ & Joint $10^{-6}$/$10^{-6}$ & 26.0 & [15.9, 39.6] & 54 & $-0.04$ \\
+\midrule
+HellaSwag & Clean & 66.0 & [52.2, 77.6] & 0 & --- \\
+ & Compute $10^{-7}$ & 48.0 & [34.8, 61.5] & 18 & --- \\
+ & Compute $10^{-6}$ & 6.0 & [2.1, 16.2] & 74 & --- \\
+ & Storage $10^{-7}$ & 48.0 & [34.8, 61.5] & 16 & --- \\
+ & Storage $10^{-6}$ & 8.0 & [3.2, 18.8] & 76 & --- \\
+ & Joint $10^{-7}$/$10^{-7}$ & 32.0 & [20.8, 45.8] & 34 & $-0.02$ \\
+ & Joint $10^{-7}$/$10^{-6}$ & 4.0 & [1.1, 13.5] & 80 & $-0.16^{\dagger}$ \\
+ & Joint $10^{-6}$/$10^{-7}$ & 6.0 & [2.1, 16.2] & 80 & $-0.16^{\dagger}$ \\
+ & Joint $10^{-6}$/$10^{-6}$ & 4.0 & [1.1, 13.5] & 88 & $-0.56^{\dagger}$ \\
+\midrule
+MMLU & Clean & 78.0 & [64.8, 87.2] & 0 & --- \\
+ & Compute $10^{-7}$ & 78.0 & [64.8, 87.2] & 0 & --- \\
+ & Compute $10^{-6}$ & 64.0 & [50.1, 75.9] & 10 & --- \\
+ & Storage $10^{-7}$ & 32.0 & [20.8, 45.8] & 58 & --- \\
+ & Storage $10^{-6}$ & 2.0 & [0.4, 10.5] & 98 & --- \\
+ & Joint $10^{-7}$/$10^{-7}$ & 32.0 & [20.8, 45.8] & 58 & $0.00$ \\
+ & Joint $10^{-7}$/$10^{-6}$ & 18.0 & [9.8, 30.8] & 64 & $0.00$ \\
+ & Joint $10^{-6}$/$10^{-7}$ & 2.0 & [0.4, 10.5] & 98 & $0.00^{\dagger}$ \\
+ & Joint $10^{-6}$/$10^{-6}$ & 2.0 & [0.4, 10.5] & 98 & $-0.14^{\dagger}$ \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+{\raggedright\footnotesize $^{\dagger}$Floor-limited: at least one single-fault accuracy is already near chance, so $I<0$ does not imply a restorative interaction.\par}
+\end{table}

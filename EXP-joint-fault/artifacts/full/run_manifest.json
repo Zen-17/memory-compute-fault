@@ -1,0 +1,83 @@
+{
+  "config": {
+    "benchmarks": {
+      "commonsense_qa": {
+        "samples": 50,
+        "shots": 0,
+        "smoke_samples": 2,
+        "split": "validation"
+      },
+      "hellaswag": {
+        "samples": 50,
+        "shots": 0,
+        "smoke_samples": 2,
+        "split": "validation"
+      },
+      "mmlu": {
+        "samples_per_subject": 1,
+        "shots": 5,
+        "smoke_samples_per_subject": 1,
+        "split": "test"
+      }
+    },
+    "data": {
+      "hf_home": "/opt/data/data/CXY/PIM-ABFT-paper/data/hf-home",
+      "n_per_bench": 50,
+      "reuse_manifests": "/opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-memory-fault/artifacts/full/manifests",
+      "smoke_n_per_bench": 2
+    },
+    "experiment": "joint_storage_compute_unprotected",
+    "fault_model": {
+      "ber_compute": [
+        0.0,
+        1e-07,
+        1e-06
+      ],
+      "ber_storage": [
+        0.0,
+        1e-07,
+        1e-06
+      ],
+      "compute": "transient_decode_qk_pv",
+      "keep_locations": false,
+      "new_kv_after_tinj": "clean",
+      "prefill": "clean",
+      "protection": "none",
+      "realizations": 1,
+      "realizations_ids": [
+        1
+      ],
+      "storage": "one_shot_persistent_kv_snapshot",
+      "tinj_mode": "first_decode"
+    },
+    "manifest_seed": 17,
+    "master_seed": 17,
+    "model": {
+      "attn_implementation": "eager",
+      "dtype": "float16",
+      "local_files_only": true,
+      "name": "Qwen/Qwen3-8B",
+      "name_or_path": "/opt/data/data/CXY/PIM-ABFT-paper/data/models/Qwen3-8B",
+      "use_cache": true
+    },
+    "model_name": "unprotected_snapshot_plus_decode_compute_bit_flip",
+    "output": {
+      "root": "artifacts/full"
+    },
+    "runtime": {
+      "gpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "n_gpus": 4
+    },
+    "stage": "full"
+  },
+  "injector_version": "joint_storage_compute_v1",
+  "mode": "joint_unprotected_eval",
+  "model_name": "unprotected_snapshot_plus_decode_compute_bit_flip",
+  "started_at": "2026-09-16T09:20:54.621511+00:00",
+  "tinj_mode": "first_decode"
+}

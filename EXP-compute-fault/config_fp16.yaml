@@ -1,0 +1,57 @@
+experiment: compute_fp16_qk_pv_both
+model_name: unprotected_decode_compute_fp16_bit_flip
+master_seed: 17
+manifest_seed: 17
+stage: full
+
+model:
+  name: Qwen/Qwen3-8B
+  name_or_path: /opt/data/data/CXY/PIM-ABFT-paper/data/models/Qwen3-8B
+  dtype: float16
+  attn_implementation: eager
+  use_cache: true
+  local_files_only: true
+
+fault_model:
+  tinj_mode: first_decode
+  keep_locations: false
+  ber_storage: [0.0]
+  ber_compute: [0.0, 1.0e-7, 1.0e-6, 1.0e-5]
+  compute_paths: [qK, pV, both]
+  realizations: 1
+  realizations_ids: [1]
+  storage: none
+  compute: transient_decode_qk_pv
+  encoding: ieee754_binary16
+  prefill: clean
+  protection: none
+
+data:
+  hf_home: /opt/data/data/CXY/PIM-ABFT-paper/data/hf-home
+  n_per_bench: 50
+  smoke_n_per_bench: 2
+  reuse_manifests: /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-joint-fault/artifacts/full/manifests
+
+benchmarks:
+  commonsense_qa:
+    split: validation
+    shots: 0
+    samples: 50
+    smoke_samples: 2
+  hellaswag:
+    split: validation
+    shots: 0
+    samples: 50
+    smoke_samples: 2
+  mmlu:
+    split: test
+    shots: 5
+    samples_per_subject: 1
+    smoke_samples_per_subject: 1
+
+output:
+  root: /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-compute-fault/artifacts/fp16
+
+runtime:
+  gpus: [0, 1, 2, 3]
+  n_gpus: 4

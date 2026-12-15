@@ -1,0 +1,5 @@
+sample_id,subject,label_index,n_candidates,prompt_chars
+2f0931adc3d0d422d9ab6264395e89d8,playing baseball,3,5,143
+952cf4b2f7a434b2eeae9f4c7ed89c0a,rise,4,5,168
+eb0e0c4eaf19c1e9b4df3b4d3a11be3d,trash can,2,5,114
+064c3074a682893d49c3c5b4f1e89984,president,2,5,113

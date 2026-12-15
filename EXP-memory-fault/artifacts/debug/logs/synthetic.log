@@ -1,0 +1,1 @@
+2026-09-11 14:05:04,413 INFO synthetic summary {'n': 9, 'mean_ber_obs': 0.0007233796296296296, 'total_faults': 20, 'total_valid_bits': 27648, 'flips_sign': 0, 'flips_exponent': 9, 'flips_fraction': 11, 'tinj_histogram': {'1': 9}}

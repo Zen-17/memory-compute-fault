@@ -1,0 +1,5 @@
+benchmark,ber_s,ber_c,n,n_seeds,accuracy_mean,accuracy_std,acc_drop,drop_storage,drop_compute,interaction_I,retention_mean,numerical_failure_mean,harmful_sdc_mean,prediction_changed_mean,mean_qk_fault_bits,mean_pv_fault_bits,mean_storage_fault,clean_accuracy,ci95_lo,ci95_hi
+commonsense_qa,0.0,0.0,1,1,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.7934506856227626
+commonsense_qa,0.0,0.001,1,1,0.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,4715.0,14153.0,0.0,0.0,0.0,0.7934506856227626
+commonsense_qa,0.001,0.0,1,1,0.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,0.0,51061.0,0.0,0.0,0.7934506856227626
+commonsense_qa,0.001,0.001,1,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,4715.0,14153.0,51061.0,0.0,0.0,0.7934506856227626

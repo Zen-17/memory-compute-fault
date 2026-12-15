@@ -1,0 +1,53 @@
+experiment: joint_storage_compute_unprotected
+master_seed: 17
+manifest_seed: 17
+stage: debug
+
+model:
+  name: Qwen/Qwen3-8B
+  name_or_path: /opt/data/data/CXY/PIM-ABFT-paper/data/models/Qwen3-8B
+  dtype: float16
+  attn_implementation: eager
+  use_cache: true
+  local_files_only: true
+
+fault_model:
+  tinj_mode: first_decode
+  keep_locations: false
+  ber_storage: [0.0, 1.0e-3]
+  ber_compute: [0.0, 1.0e-3]
+  realizations: 1
+  realizations_ids: [1]
+  storage: one_shot_persistent_kv_snapshot
+  compute: transient_decode_qk_pv
+  prefill: clean
+  protection: none
+
+data:
+  hf_home: /opt/data/data/CXY/PIM-ABFT-paper/data/hf-home
+  n_per_bench: 2
+  smoke_n_per_bench: 2
+
+benchmarks:
+  commonsense_qa:
+    split: validation
+    shots: 0
+    samples: 2
+    smoke_samples: 2
+  hellaswag:
+    split: validation
+    shots: 0
+    samples: 2
+    smoke_samples: 2
+  mmlu:
+    split: test
+    shots: 5
+    samples_per_subject: 1
+    smoke_samples_per_subject: 1
+
+output:
+  root: artifacts/smoke
+
+runtime:
+  gpus: [0]
+  n_gpus: 1

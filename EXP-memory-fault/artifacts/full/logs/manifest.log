@@ -1,0 +1,6 @@
+2026-09-11 16:10:30,388 INFO Building manifest for commonsense_qa (smoke=False)
+2026-09-11 16:10:57,051 INFO   commonsense_qa: 1221 samples
+2026-09-11 16:10:57,052 INFO Building manifest for hellaswag (smoke=False)
+2026-09-11 16:11:00,662 INFO   hellaswag: 1000 samples
+2026-09-11 16:11:00,662 INFO Building manifest for mmlu (smoke=False)
+2026-09-11 16:16:31,246 INFO   mmlu: 1140 samples

@@ -1,0 +1,1011 @@
+=== EXP6 both-path compute GPU 0 n=50 2026-09-10T12:41:25+00:00 ===
+=== BERS=1e-8 1e-7 1e-6 1e-5 scheme=cot out=/opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench ===
+=== EXP6 Stage 0: both-path compute BER ===
+  [PASS] both qK seed = qK-only seed
+  [PASS] both pV seed = pV-only seed
+  [PASS] qK seed ≠ pV seed
+  [PASS] both qK stream = qK-only stream
+  [PASS] both pV stream = pV-only stream
+  [PASS] qK and pV streams differ
+  [PASS] both keeps two live generators
+  [PASS] BER=0 reports zero flips
+  [PASS] BER=0 leaves tensor
+=== 0 failed ===
+INFO 09-10 12:44:40 [__init__.py:239] Automatically detected platform cuda.
+resume=on: 0 trials in /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/shards/single/trials.jsonl
+vLLM 0.8.5.post1 | git 650eb026e4a4-dirty | model /opt/data/data/models/Qwen3-8B | 150 items | scheme cot | paths ['both'] | bers [1e-08, 1e-07, 1e-06, 1e-05] | max_tokens 128 | planned 750
+Loading vLLM engine...
+INFO 09-10 12:47:36 [config.py:717] This model supports multiple tasks: {'reward', 'generate', 'score', 'embed', 'classify'}. Defaulting to 'generate'.
+INFO 09-10 12:47:36 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=1024.
+WARNING 09-10 12:47:36 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 09-10 12:47:45 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='/opt/data/data/models/Qwen3-8B', speculative_config=None, tokenizer='/opt/data/data/models/Qwen3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=1536, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=42, served_model_name=/opt/data/data/models/Qwen3-8B, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=False, chunked_prefill_enabled=True, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}
+WARNING 09-10 12:47:55 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7f74d1bf6ad0>
+INFO 09-10 12:47:55 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 09-10 12:47:56 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 09-10 12:47:56 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 09-10 12:47:56 [gpu_model_runner.py:1329] Starting to load model /opt/data/data/models/Qwen3-8B...
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:09<00:36,  9.24s/it]
+Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:17<00:26,  8.88s/it]
+Loading safetensors checkpoint shards:  60% Completed | 3/5 [00:27<00:18,  9.13s/it]
+Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:37<00:09,  9.52s/it]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:40<00:00,  7.18s/it]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:40<00:00,  8.09s/it]
+
+INFO 09-10 12:48:37 [loader.py:458] Loading weights took 40.57 seconds
+INFO 09-10 12:48:37 [gpu_model_runner.py:1347] Model loading took 15.2683 GiB and 41.315057 seconds
+INFO 09-10 12:48:39 [kv_cache_utils.py:634] GPU KV cache size: 39,440 tokens
+INFO 09-10 12:48:39 [kv_cache_utils.py:637] Maximum concurrency for 1,536 tokens per request: 25.68x
+INFO 09-10 12:48:39 [core.py:159] init engine (profile, create kv cache, warmup model) took 2.06 seconds
+[CommonsenseQA] csqa:22015315e7ff79386877828b4fa27799 clean ber=clean gold=D pred=E ok=0 flips=0 (1.2s) [1 new, 749 left]
+[CommonsenseQA] csqa:22015315e7ff79386877828b4fa27799 both ber=1e-08 gold=D pred=E ok=0 flips=2 (1.6s) [2 new, 748 left]
+[CommonsenseQA] csqa:22015315e7ff79386877828b4fa27799 both ber=1e-07 gold=D pred=E ok=0 flips=13 (1.2s) [3 new, 747 left]
+[CommonsenseQA] csqa:22015315e7ff79386877828b4fa27799 both ber=1e-06 gold=D pred=None ok=0 flips=629 (5.9s) [4 new, 746 left]
+[CommonsenseQA] csqa:22015315e7ff79386877828b4fa27799 both ber=1e-05 gold=D pred=E ok=0 flips=6554 (9.2s) [5 new, 745 left]
+[CommonsenseQA] csqa:a328285c6212c899e335c45db3c49ffd clean ber=clean gold=D pred=D ok=1 flips=0 (0.9s) [6 new, 744 left]
+[CommonsenseQA] csqa:a328285c6212c899e335c45db3c49ffd both ber=1e-08 gold=D pred=D ok=1 flips=0 (1.1s) [7 new, 743 left]
+[CommonsenseQA] csqa:a328285c6212c899e335c45db3c49ffd both ber=1e-07 gold=D pred=D ok=1 flips=8 (0.9s) [8 new, 742 left]
+[CommonsenseQA] csqa:a328285c6212c899e335c45db3c49ffd both ber=1e-06 gold=D pred=None ok=0 flips=695 (6.0s) [9 new, 741 left]
+[CommonsenseQA] csqa:a328285c6212c899e335c45db3c49ffd both ber=1e-05 gold=D pred=None ok=0 flips=6553 (9.3s) [10 new, 740 left]
+[CommonsenseQA] csqa:17eafc807b198236faf06a66f4c05313 clean ber=clean gold=C pred=C ok=1 flips=0 (0.8s) [11 new, 739 left]
+[CommonsenseQA] csqa:17eafc807b198236faf06a66f4c05313 both ber=1e-08 gold=C pred=C ok=1 flips=0 (1.0s) [12 new, 738 left]
+[CommonsenseQA] csqa:17eafc807b198236faf06a66f4c05313 both ber=1e-07 gold=C pred=C ok=1 flips=9 (0.9s) [13 new, 737 left]
+[CommonsenseQA] csqa:17eafc807b198236faf06a66f4c05313 both ber=1e-06 gold=C pred=C ok=1 flips=59 (0.8s) [14 new, 736 left]
+[CommonsenseQA] csqa:17eafc807b198236faf06a66f4c05313 both ber=1e-05 gold=C pred=None ok=0 flips=6496 (9.0s) [15 new, 735 left]
+[CommonsenseQA] csqa:cfa980561efe82e7ae7080d4f081b463 clean ber=clean gold=D pred=D ok=1 flips=0 (0.8s) [16 new, 734 left]
+[CommonsenseQA] csqa:cfa980561efe82e7ae7080d4f081b463 both ber=1e-08 gold=D pred=D ok=1 flips=2 (0.9s) [17 new, 733 left]
+[CommonsenseQA] csqa:cfa980561efe82e7ae7080d4f081b463 both ber=1e-07 gold=D pred=None ok=0 flips=58 (5.3s) [18 new, 732 left]
+[CommonsenseQA] csqa:cfa980561efe82e7ae7080d4f081b463 both ber=1e-06 gold=D pred=D ok=1 flips=76 (0.9s) [19 new, 731 left]
+[CommonsenseQA] csqa:cfa980561efe82e7ae7080d4f081b463 both ber=1e-05 gold=D pred=None ok=0 flips=6625 (9.0s) [20 new, 730 left]
+[CommonsenseQA] csqa:70d3ebc00b165d9d08f9491a1dd85034 clean ber=clean gold=B pred=B ok=1 flips=0 (1.1s) [21 new, 729 left]
+[CommonsenseQA] csqa:70d3ebc00b165d9d08f9491a1dd85034 both ber=1e-08 gold=B pred=B ok=1 flips=2 (1.3s) [22 new, 728 left]
+[CommonsenseQA] csqa:70d3ebc00b165d9d08f9491a1dd85034 both ber=1e-07 gold=B pred=B ok=1 flips=13 (1.3s) [23 new, 727 left]
+[CommonsenseQA] csqa:70d3ebc00b165d9d08f9491a1dd85034 both ber=1e-06 gold=B pred=None ok=0 flips=689 (5.8s) [24 new, 726 left]
+[CommonsenseQA] csqa:70d3ebc00b165d9d08f9491a1dd85034 both ber=1e-05 gold=B pred=None ok=0 flips=6770 (9.1s) [25 new, 725 left]
+[CommonsenseQA] csqa:c2a8c6814ed3e207771cfc23b3b42cf1 clean ber=clean gold=B pred=B ok=1 flips=0 (0.7s) [26 new, 724 left]
+[CommonsenseQA] csqa:c2a8c6814ed3e207771cfc23b3b42cf1 both ber=1e-08 gold=B pred=B ok=1 flips=1 (0.8s) [27 new, 723 left]
+[CommonsenseQA] csqa:c2a8c6814ed3e207771cfc23b3b42cf1 both ber=1e-07 gold=B pred=B ok=1 flips=15 (1.4s) [28 new, 722 left]
+[CommonsenseQA] csqa:c2a8c6814ed3e207771cfc23b3b42cf1 both ber=1e-06 gold=B pred=B ok=1 flips=154 (1.7s) [29 new, 721 left]
+[CommonsenseQA] csqa:c2a8c6814ed3e207771cfc23b3b42cf1 both ber=1e-05 gold=B pred=None ok=0 flips=6574 (9.0s) [30 new, 720 left]
+[CommonsenseQA] csqa:db63bf66a8bfd16e5103cbdd350f5202 clean ber=clean gold=A pred=E ok=0 flips=0 (1.0s) [31 new, 719 left]
+[CommonsenseQA] csqa:db63bf66a8bfd16e5103cbdd350f5202 both ber=1e-08 gold=A pred=E ok=0 flips=2 (1.2s) [32 new, 718 left]
+[CommonsenseQA] csqa:db63bf66a8bfd16e5103cbdd350f5202 both ber=1e-07 gold=A pred=E ok=0 flips=11 (1.2s) [33 new, 717 left]
+[CommonsenseQA] csqa:db63bf66a8bfd16e5103cbdd350f5202 both ber=1e-06 gold=A pred=A ok=1 flips=198 (1.8s) [34 new, 716 left]
+[CommonsenseQA] csqa:db63bf66a8bfd16e5103cbdd350f5202 both ber=1e-05 gold=A pred=None ok=0 flips=6844 (9.1s) [35 new, 715 left]
+[CommonsenseQA] csqa:1b3d286458a7e7f069222de0376d06da clean ber=clean gold=C pred=C ok=1 flips=0 (0.6s) [36 new, 714 left]
+[CommonsenseQA] csqa:1b3d286458a7e7f069222de0376d06da both ber=1e-08 gold=C pred=C ok=1 flips=0 (0.8s) [37 new, 713 left]
+[CommonsenseQA] csqa:1b3d286458a7e7f069222de0376d06da both ber=1e-07 gold=C pred=C ok=1 flips=9 (0.7s) [38 new, 712 left]
+[CommonsenseQA] csqa:1b3d286458a7e7f069222de0376d06da both ber=1e-06 gold=C pred=None ok=0 flips=650 (5.9s) [39 new, 711 left]
+[CommonsenseQA] csqa:1b3d286458a7e7f069222de0376d06da both ber=1e-05 gold=C pred=None ok=0 flips=6512 (9.2s) [40 new, 710 left]
+[CommonsenseQA] csqa:64ab884bd870f6f68146636b4cce921c clean ber=clean gold=A pred=A ok=1 flips=0 (0.6s) [41 new, 709 left]
+[CommonsenseQA] csqa:64ab884bd870f6f68146636b4cce921c both ber=1e-08 gold=A pred=A ok=1 flips=0 (0.7s) [42 new, 708 left]
+[CommonsenseQA] csqa:64ab884bd870f6f68146636b4cce921c both ber=1e-07 gold=A pred=A ok=1 flips=10 (0.8s) [43 new, 707 left]
+[CommonsenseQA] csqa:64ab884bd870f6f68146636b4cce921c both ber=1e-06 gold=A pred=None ok=0 flips=612 (5.9s) [44 new, 706 left]
+[CommonsenseQA] csqa:64ab884bd870f6f68146636b4cce921c both ber=1e-05 gold=A pred=None ok=0 flips=6431 (9.2s) [45 new, 705 left]
+[CommonsenseQA] csqa:8b2af2d865b7dc500427786c846eacaf clean ber=clean gold=D pred=B ok=0 flips=0 (1.1s) [46 new, 704 left]
+[CommonsenseQA] csqa:8b2af2d865b7dc500427786c846eacaf both ber=1e-08 gold=D pred=B ok=0 flips=2 (1.3s) [47 new, 703 left]
+[CommonsenseQA] csqa:8b2af2d865b7dc500427786c846eacaf both ber=1e-07 gold=D pred=B ok=0 flips=16 (1.3s) [48 new, 702 left]
+[CommonsenseQA] csqa:8b2af2d865b7dc500427786c846eacaf both ber=1e-06 gold=D pred=D ok=1 flips=700 (6.0s) [49 new, 701 left]
+[CommonsenseQA] csqa:8b2af2d865b7dc500427786c846eacaf both ber=1e-05 gold=D pred=None ok=0 flips=6704 (9.3s) [50 new, 700 left]
+[CommonsenseQA] csqa:637c710ec9582fd9b9e8eaa3f3fe83bb clean ber=clean gold=B pred=B ok=1 flips=0 (0.8s) [51 new, 699 left]
+[CommonsenseQA] csqa:637c710ec9582fd9b9e8eaa3f3fe83bb both ber=1e-08 gold=B pred=B ok=1 flips=1 (0.9s) [52 new, 698 left]
+[CommonsenseQA] csqa:637c710ec9582fd9b9e8eaa3f3fe83bb both ber=1e-07 gold=B pred=B ok=1 flips=6 (0.6s) [53 new, 697 left]
+[CommonsenseQA] csqa:637c710ec9582fd9b9e8eaa3f3fe83bb both ber=1e-06 gold=B pred=B ok=1 flips=87 (0.9s) [54 new, 696 left]
+[CommonsenseQA] csqa:637c710ec9582fd9b9e8eaa3f3fe83bb both ber=1e-05 gold=B pred=None ok=0 flips=6555 (9.1s) [55 new, 695 left]
+[CommonsenseQA] csqa:896b25dc41f84357add1c798d4a96cd8 clean ber=clean gold=C pred=A ok=0 flips=0 (0.8s) [56 new, 694 left]
+[CommonsenseQA] csqa:896b25dc41f84357add1c798d4a96cd8 both ber=1e-08 gold=C pred=A ok=0 flips=0 (0.9s) [57 new, 693 left]
+[CommonsenseQA] csqa:896b25dc41f84357add1c798d4a96cd8 both ber=1e-07 gold=C pred=A ok=0 flips=77 (5.4s) [58 new, 692 left]
+[CommonsenseQA] csqa:896b25dc41f84357add1c798d4a96cd8 both ber=1e-06 gold=C pred=A ok=0 flips=64 (0.8s) [59 new, 691 left]
+[CommonsenseQA] csqa:896b25dc41f84357add1c798d4a96cd8 both ber=1e-05 gold=C pred=None ok=0 flips=6535 (9.1s) [60 new, 690 left]
+[CommonsenseQA] csqa:570be8c1edb8c638603dc5c8cae421cc clean ber=clean gold=C pred=C ok=1 flips=0 (0.5s) [61 new, 689 left]
+[CommonsenseQA] csqa:570be8c1edb8c638603dc5c8cae421cc both ber=1e-08 gold=C pred=C ok=1 flips=1 (0.6s) [62 new, 688 left]
+[CommonsenseQA] csqa:570be8c1edb8c638603dc5c8cae421cc both ber=1e-07 gold=C pred=None ok=0 flips=9 (0.8s) [63 new, 687 left]
+[CommonsenseQA] csqa:570be8c1edb8c638603dc5c8cae421cc both ber=1e-06 gold=C pred=None ok=0 flips=644 (5.9s) [64 new, 686 left]
+[CommonsenseQA] csqa:570be8c1edb8c638603dc5c8cae421cc both ber=1e-05 gold=C pred=None ok=0 flips=6731 (9.3s) [65 new, 685 left]
+[CommonsenseQA] csqa:6c84e79d0595efd99596faa07c4961d0 clean ber=clean gold=A pred=A ok=1 flips=0 (0.7s) [66 new, 684 left]
+[CommonsenseQA] csqa:6c84e79d0595efd99596faa07c4961d0 both ber=1e-08 gold=A pred=A ok=1 flips=1 (0.9s) [67 new, 683 left]
+[CommonsenseQA] csqa:6c84e79d0595efd99596faa07c4961d0 both ber=1e-07 gold=A pred=A ok=1 flips=9 (0.9s) [68 new, 682 left]
+[CommonsenseQA] csqa:6c84e79d0595efd99596faa07c4961d0 both ber=1e-06 gold=A pred=A ok=1 flips=98 (1.1s) [69 new, 681 left]
+[CommonsenseQA] csqa:6c84e79d0595efd99596faa07c4961d0 both ber=1e-05 gold=A pred=None ok=0 flips=6423 (9.2s) [70 new, 680 left]
+[CommonsenseQA] csqa:9f9ca9bb06d6afc31b19c365fb29a1c9 clean ber=clean gold=C pred=C ok=1 flips=0 (0.9s) [71 new, 679 left]
+[CommonsenseQA] csqa:9f9ca9bb06d6afc31b19c365fb29a1c9 both ber=1e-08 gold=C pred=C ok=1 flips=0 (1.1s) [72 new, 678 left]
+[CommonsenseQA] csqa:9f9ca9bb06d6afc31b19c365fb29a1c9 both ber=1e-07 gold=C pred=C ok=1 flips=10 (1.1s) [73 new, 677 left]
+[CommonsenseQA] csqa:9f9ca9bb06d6afc31b19c365fb29a1c9 both ber=1e-06 gold=C pred=None ok=0 flips=699 (6.0s) [74 new, 676 left]
+[CommonsenseQA] csqa:9f9ca9bb06d6afc31b19c365fb29a1c9 both ber=1e-05 gold=C pred=None ok=0 flips=6643 (9.2s) [75 new, 675 left]
+[CommonsenseQA] csqa:77ddc9134bb27f9962aa2ed5ec5a5ef9 clean ber=clean gold=B pred=B ok=1 flips=0 (0.7s) [76 new, 674 left]
+[CommonsenseQA] csqa:77ddc9134bb27f9962aa2ed5ec5a5ef9 both ber=1e-08 gold=B pred=B ok=1 flips=2 (0.8s) [77 new, 673 left]
+[CommonsenseQA] csqa:77ddc9134bb27f9962aa2ed5ec5a5ef9 both ber=1e-07 gold=B pred=B ok=1 flips=10 (0.9s) [78 new, 672 left]
+[CommonsenseQA] csqa:77ddc9134bb27f9962aa2ed5ec5a5ef9 both ber=1e-06 gold=B pred=B ok=1 flips=92 (0.8s) [79 new, 671 left]
+[CommonsenseQA] csqa:77ddc9134bb27f9962aa2ed5ec5a5ef9 both ber=1e-05 gold=B pred=None ok=0 flips=6734 (9.3s) [80 new, 670 left]
+[CommonsenseQA] csqa:2c9f4a98ce774cd734b6e384d95051a7 clean ber=clean gold=B pred=E ok=0 flips=0 (0.9s) [81 new, 669 left]
+[CommonsenseQA] csqa:2c9f4a98ce774cd734b6e384d95051a7 both ber=1e-08 gold=B pred=E ok=0 flips=1 (1.0s) [82 new, 668 left]
+[CommonsenseQA] csqa:2c9f4a98ce774cd734b6e384d95051a7 both ber=1e-07 gold=B pred=E ok=0 flips=11 (1.0s) [83 new, 667 left]
+[CommonsenseQA] csqa:2c9f4a98ce774cd734b6e384d95051a7 both ber=1e-06 gold=B pred=None ok=0 flips=715 (5.9s) [84 new, 666 left]
+[CommonsenseQA] csqa:2c9f4a98ce774cd734b6e384d95051a7 both ber=1e-05 gold=B pred=None ok=0 flips=6695 (9.2s) [85 new, 665 left]
+[CommonsenseQA] csqa:350292ae429060a00ff2cf64d71558e4 clean ber=clean gold=E pred=E ok=1 flips=0 (1.0s) [86 new, 664 left]
+[CommonsenseQA] csqa:350292ae429060a00ff2cf64d71558e4 both ber=1e-08 gold=E pred=E ok=1 flips=0 (1.1s) [87 new, 663 left]
+[CommonsenseQA] csqa:350292ae429060a00ff2cf64d71558e4 both ber=1e-07 gold=E pred=E ok=1 flips=13 (1.2s) [88 new, 662 left]
+[CommonsenseQA] csqa:350292ae429060a00ff2cf64d71558e4 both ber=1e-06 gold=E pred=None ok=0 flips=679 (6.0s) [89 new, 661 left]
+[CommonsenseQA] csqa:350292ae429060a00ff2cf64d71558e4 both ber=1e-05 gold=E pred=None ok=0 flips=6576 (9.2s) [90 new, 660 left]
+[CommonsenseQA] csqa:41bab71fea3fa04e5a4e10a2f86996df clean ber=clean gold=E pred=E ok=1 flips=0 (1.3s) [91 new, 659 left]
+[CommonsenseQA] csqa:41bab71fea3fa04e5a4e10a2f86996df both ber=1e-08 gold=E pred=E ok=1 flips=2 (1.6s) [92 new, 658 left]
+[CommonsenseQA] csqa:41bab71fea3fa04e5a4e10a2f86996df both ber=1e-07 gold=E pred=None ok=0 flips=83 (5.4s) [93 new, 657 left]
+[CommonsenseQA] csqa:41bab71fea3fa04e5a4e10a2f86996df both ber=1e-06 gold=E pred=None ok=0 flips=740 (6.0s) [94 new, 656 left]
+[CommonsenseQA] csqa:41bab71fea3fa04e5a4e10a2f86996df both ber=1e-05 gold=E pred=None ok=0 flips=7548 (9.5s) [95 new, 655 left]
+[CommonsenseQA] csqa:1f492f556fae64f72ce36b6caa242dd0 clean ber=clean gold=C pred=C ok=1 flips=0 (1.0s) [96 new, 654 left]
+[CommonsenseQA] csqa:1f492f556fae64f72ce36b6caa242dd0 both ber=1e-08 gold=C pred=C ok=1 flips=3 (1.8s) [97 new, 653 left]
+[CommonsenseQA] csqa:1f492f556fae64f72ce36b6caa242dd0 both ber=1e-07 gold=C pred=C ok=1 flips=10 (0.8s) [98 new, 652 left]
+[CommonsenseQA] csqa:1f492f556fae64f72ce36b6caa242dd0 both ber=1e-06 gold=C pred=C ok=1 flips=76 (1.0s) [99 new, 651 left]
+[CommonsenseQA] csqa:1f492f556fae64f72ce36b6caa242dd0 both ber=1e-05 gold=C pred=None ok=0 flips=6791 (9.2s) [100 new, 650 left]
+[CommonsenseQA] csqa:60848ce50295fc745756fbe960e78b88 clean ber=clean gold=A pred=D ok=0 flips=0 (0.7s) [101 new, 649 left]
+[CommonsenseQA] csqa:60848ce50295fc745756fbe960e78b88 both ber=1e-08 gold=A pred=D ok=0 flips=0 (0.8s) [102 new, 648 left]
+[CommonsenseQA] csqa:60848ce50295fc745756fbe960e78b88 both ber=1e-07 gold=A pred=None ok=0 flips=10 (0.9s) [103 new, 647 left]
+[CommonsenseQA] csqa:60848ce50295fc745756fbe960e78b88 both ber=1e-06 gold=A pred=None ok=0 flips=658 (5.9s) [104 new, 646 left]
+[CommonsenseQA] csqa:60848ce50295fc745756fbe960e78b88 both ber=1e-05 gold=A pred=None ok=0 flips=6609 (9.3s) [105 new, 645 left]
+[CommonsenseQA] csqa:a80ee7775e934c423012fe98e20ba28b clean ber=clean gold=E pred=E ok=1 flips=0 (1.0s) [106 new, 644 left]
+[CommonsenseQA] csqa:a80ee7775e934c423012fe98e20ba28b both ber=1e-08 gold=E pred=E ok=1 flips=2 (1.2s) [107 new, 643 left]
+[CommonsenseQA] csqa:a80ee7775e934c423012fe98e20ba28b both ber=1e-07 gold=E pred=E ok=1 flips=19 (1.2s) [108 new, 642 left]
+[CommonsenseQA] csqa:a80ee7775e934c423012fe98e20ba28b both ber=1e-06 gold=E pred=None ok=0 flips=701 (5.9s) [109 new, 641 left]
+[CommonsenseQA] csqa:a80ee7775e934c423012fe98e20ba28b both ber=1e-05 gold=E pred=None ok=0 flips=6934 (9.4s) [110 new, 640 left]
+[CommonsenseQA] csqa:e216381e9f0ddd1d248ee25fccca2b1f clean ber=clean gold=E pred=E ok=1 flips=0 (1.1s) [111 new, 639 left]
+[CommonsenseQA] csqa:e216381e9f0ddd1d248ee25fccca2b1f both ber=1e-08 gold=E pred=E ok=1 flips=3 (1.3s) [112 new, 638 left]
+[CommonsenseQA] csqa:e216381e9f0ddd1d248ee25fccca2b1f both ber=1e-07 gold=E pred=E ok=1 flips=15 (1.3s) [113 new, 637 left]
+[CommonsenseQA] csqa:e216381e9f0ddd1d248ee25fccca2b1f both ber=1e-06 gold=E pred=E ok=1 flips=45 (0.5s) [114 new, 636 left]
+[CommonsenseQA] csqa:e216381e9f0ddd1d248ee25fccca2b1f both ber=1e-05 gold=E pred=None ok=0 flips=6523 (9.2s) [115 new, 635 left]
+[CommonsenseQA] csqa:1520a8fd3116e7b856947c5e308d7ce5 clean ber=clean gold=C pred=C ok=1 flips=0 (0.6s) [116 new, 634 left]
+[CommonsenseQA] csqa:1520a8fd3116e7b856947c5e308d7ce5 both ber=1e-08 gold=C pred=C ok=1 flips=1 (0.8s) [117 new, 633 left]
+[CommonsenseQA] csqa:1520a8fd3116e7b856947c5e308d7ce5 both ber=1e-07 gold=C pred=C ok=1 flips=11 (0.7s) [118 new, 632 left]
+[CommonsenseQA] csqa:1520a8fd3116e7b856947c5e308d7ce5 both ber=1e-06 gold=C pred=C ok=1 flips=117 (1.2s) [119 new, 631 left]
+[CommonsenseQA] csqa:1520a8fd3116e7b856947c5e308d7ce5 both ber=1e-05 gold=C pred=None ok=0 flips=6805 (9.3s) [120 new, 630 left]
+[CommonsenseQA] csqa:4ccd43cdff044bc4c644dadff1ff1e0b clean ber=clean gold=C pred=E ok=0 flips=0 (0.7s) [121 new, 629 left]
+[CommonsenseQA] csqa:4ccd43cdff044bc4c644dadff1ff1e0b both ber=1e-08 gold=C pred=E ok=0 flips=1 (0.9s) [122 new, 628 left]
+[CommonsenseQA] csqa:4ccd43cdff044bc4c644dadff1ff1e0b both ber=1e-07 gold=C pred=E ok=0 flips=7 (0.9s) [123 new, 627 left]
+[CommonsenseQA] csqa:4ccd43cdff044bc4c644dadff1ff1e0b both ber=1e-06 gold=C pred=None ok=0 flips=609 (5.8s) [124 new, 626 left]
+[CommonsenseQA] csqa:4ccd43cdff044bc4c644dadff1ff1e0b both ber=1e-05 gold=C pred=None ok=0 flips=6721 (9.2s) [125 new, 625 left]
+[CommonsenseQA] csqa:c1aebf059c5102f4e773f7fe4afe13f0 clean ber=clean gold=D pred=D ok=1 flips=0 (1.1s) [126 new, 624 left]
+[CommonsenseQA] csqa:c1aebf059c5102f4e773f7fe4afe13f0 both ber=1e-08 gold=D pred=D ok=1 flips=1 (1.3s) [127 new, 623 left]
+[CommonsenseQA] csqa:c1aebf059c5102f4e773f7fe4afe13f0 both ber=1e-07 gold=D pred=D ok=1 flips=13 (1.3s) [128 new, 622 left]
+[CommonsenseQA] csqa:c1aebf059c5102f4e773f7fe4afe13f0 both ber=1e-06 gold=D pred=None ok=0 flips=671 (5.9s) [129 new, 621 left]
+[CommonsenseQA] csqa:c1aebf059c5102f4e773f7fe4afe13f0 both ber=1e-05 gold=D pred=None ok=0 flips=6666 (9.2s) [130 new, 620 left]
+[CommonsenseQA] csqa:72611791cdcb040f2d699827fb9cebc4 clean ber=clean gold=C pred=C ok=1 flips=0 (0.8s) [131 new, 619 left]
+[CommonsenseQA] csqa:72611791cdcb040f2d699827fb9cebc4 both ber=1e-08 gold=C pred=C ok=1 flips=1 (0.9s) [132 new, 618 left]
+[CommonsenseQA] csqa:72611791cdcb040f2d699827fb9cebc4 both ber=1e-07 gold=C pred=C ok=1 flips=11 (0.9s) [133 new, 617 left]
+[CommonsenseQA] csqa:72611791cdcb040f2d699827fb9cebc4 both ber=1e-06 gold=C pred=None ok=0 flips=665 (5.9s) [134 new, 616 left]
+[CommonsenseQA] csqa:72611791cdcb040f2d699827fb9cebc4 both ber=1e-05 gold=C pred=None ok=0 flips=6549 (9.2s) [135 new, 615 left]
+[CommonsenseQA] csqa:95d1d968ee66b6054cbb16b58a7c6455 clean ber=clean gold=C pred=C ok=1 flips=0 (1.6s) [136 new, 614 left]
+[CommonsenseQA] csqa:95d1d968ee66b6054cbb16b58a7c6455 both ber=1e-08 gold=C pred=C ok=1 flips=1 (1.6s) [137 new, 613 left]
+[CommonsenseQA] csqa:95d1d968ee66b6054cbb16b58a7c6455 both ber=1e-07 gold=C pred=C ok=1 flips=6 (1.0s) [138 new, 612 left]
+[CommonsenseQA] csqa:95d1d968ee66b6054cbb16b58a7c6455 both ber=1e-06 gold=C pred=None ok=0 flips=642 (5.9s) [139 new, 611 left]
+[CommonsenseQA] csqa:95d1d968ee66b6054cbb16b58a7c6455 both ber=1e-05 gold=C pred=None ok=0 flips=6715 (9.2s) [140 new, 610 left]
+[CommonsenseQA] csqa:56d0fc282a144565f2c852415c6fa92c clean ber=clean gold=C pred=E ok=0 flips=0 (0.8s) [141 new, 609 left]
+[CommonsenseQA] csqa:56d0fc282a144565f2c852415c6fa92c both ber=1e-08 gold=C pred=E ok=0 flips=0 (0.9s) [142 new, 608 left]
+[CommonsenseQA] csqa:56d0fc282a144565f2c852415c6fa92c both ber=1e-07 gold=C pred=E ok=0 flips=6 (0.9s) [143 new, 607 left]
+[CommonsenseQA] csqa:56d0fc282a144565f2c852415c6fa92c both ber=1e-06 gold=C pred=E ok=0 flips=76 (0.9s) [144 new, 606 left]
+[CommonsenseQA] csqa:56d0fc282a144565f2c852415c6fa92c both ber=1e-05 gold=C pred=None ok=0 flips=6662 (9.2s) [145 new, 605 left]
+[CommonsenseQA] csqa:611a4cc0e288b8a11afa923f48cb2ab4 clean ber=clean gold=E pred=D ok=0 flips=0 (0.7s) [146 new, 604 left]
+[CommonsenseQA] csqa:611a4cc0e288b8a11afa923f48cb2ab4 both ber=1e-08 gold=E pred=D ok=0 flips=0 (0.9s) [147 new, 603 left]
+[CommonsenseQA] csqa:611a4cc0e288b8a11afa923f48cb2ab4 both ber=1e-07 gold=E pred=D ok=0 flips=5 (0.9s) [148 new, 602 left]
+[CommonsenseQA] csqa:611a4cc0e288b8a11afa923f48cb2ab4 both ber=1e-06 gold=E pred=None ok=0 flips=641 (5.9s) [149 new, 601 left]
+[CommonsenseQA] csqa:611a4cc0e288b8a11afa923f48cb2ab4 both ber=1e-05 gold=E pred=None ok=0 flips=6535 (9.2s) [150 new, 600 left]
+[CommonsenseQA] csqa:4f1d8007b446b0e10f07fd63cbd31b6f clean ber=clean gold=B pred=B ok=1 flips=0 (0.9s) [151 new, 599 left]
+[CommonsenseQA] csqa:4f1d8007b446b0e10f07fd63cbd31b6f both ber=1e-08 gold=B pred=B ok=1 flips=2 (1.1s) [152 new, 598 left]
+[CommonsenseQA] csqa:4f1d8007b446b0e10f07fd63cbd31b6f both ber=1e-07 gold=B pred=B ok=1 flips=9 (1.1s) [153 new, 597 left]
+[CommonsenseQA] csqa:4f1d8007b446b0e10f07fd63cbd31b6f both ber=1e-06 gold=B pred=None ok=0 flips=677 (5.9s) [154 new, 596 left]
+[CommonsenseQA] csqa:4f1d8007b446b0e10f07fd63cbd31b6f both ber=1e-05 gold=B pred=None ok=0 flips=6833 (9.2s) [155 new, 595 left]
+[CommonsenseQA] csqa:a943522f7d407cef369d5d3f1bf48589 clean ber=clean gold=C pred=A ok=0 flips=0 (1.0s) [156 new, 594 left]
+[CommonsenseQA] csqa:a943522f7d407cef369d5d3f1bf48589 both ber=1e-08 gold=C pred=A ok=0 flips=2 (1.2s) [157 new, 593 left]
+[CommonsenseQA] csqa:a943522f7d407cef369d5d3f1bf48589 both ber=1e-07 gold=C pred=A ok=0 flips=69 (5.4s) [158 new, 592 left]
+[CommonsenseQA] csqa:a943522f7d407cef369d5d3f1bf48589 both ber=1e-06 gold=C pred=None ok=0 flips=735 (5.9s) [159 new, 591 left]
+[CommonsenseQA] csqa:a943522f7d407cef369d5d3f1bf48589 both ber=1e-05 gold=C pred=None ok=0 flips=6634 (9.2s) [160 new, 590 left]
+[CommonsenseQA] csqa:f7140f00ddd8d1c5d93b05ea32ad1fff clean ber=clean gold=D pred=D ok=1 flips=0 (0.9s) [161 new, 589 left]
+[CommonsenseQA] csqa:f7140f00ddd8d1c5d93b05ea32ad1fff both ber=1e-08 gold=D pred=D ok=1 flips=2 (1.0s) [162 new, 588 left]
+[CommonsenseQA] csqa:f7140f00ddd8d1c5d93b05ea32ad1fff both ber=1e-07 gold=D pred=D ok=1 flips=18 (1.2s) [163 new, 587 left]
+[CommonsenseQA] csqa:f7140f00ddd8d1c5d93b05ea32ad1fff both ber=1e-06 gold=D pred=D ok=1 flips=81 (0.9s) [164 new, 586 left]
+[CommonsenseQA] csqa:f7140f00ddd8d1c5d93b05ea32ad1fff both ber=1e-05 gold=D pred=None ok=0 flips=6871 (9.3s) [165 new, 585 left]
+[CommonsenseQA] csqa:2509fdd7d94afe9d0c021654ce0ba93f clean ber=clean gold=B pred=B ok=1 flips=0 (0.7s) [166 new, 584 left]
+[CommonsenseQA] csqa:2509fdd7d94afe9d0c021654ce0ba93f both ber=1e-08 gold=B pred=B ok=1 flips=1 (0.8s) [167 new, 583 left]
+[CommonsenseQA] csqa:2509fdd7d94afe9d0c021654ce0ba93f both ber=1e-07 gold=B pred=B ok=1 flips=12 (0.8s) [168 new, 582 left]
+[CommonsenseQA] csqa:2509fdd7d94afe9d0c021654ce0ba93f both ber=1e-06 gold=B pred=None ok=0 flips=634 (5.9s) [169 new, 581 left]
+[CommonsenseQA] csqa:2509fdd7d94afe9d0c021654ce0ba93f both ber=1e-05 gold=B pred=None ok=0 flips=6620 (9.2s) [170 new, 580 left]
+[CommonsenseQA] csqa:ac1abecdbbd7bcde6592ca645c2ecb1e clean ber=clean gold=A pred=E ok=0 flips=0 (0.6s) [171 new, 579 left]
+[CommonsenseQA] csqa:ac1abecdbbd7bcde6592ca645c2ecb1e both ber=1e-08 gold=A pred=E ok=0 flips=1 (0.7s) [172 new, 578 left]
+[CommonsenseQA] csqa:ac1abecdbbd7bcde6592ca645c2ecb1e both ber=1e-07 gold=A pred=E ok=0 flips=5 (0.7s) [173 new, 577 left]
+[CommonsenseQA] csqa:ac1abecdbbd7bcde6592ca645c2ecb1e both ber=1e-06 gold=A pred=E ok=0 flips=73 (0.7s) [174 new, 576 left]
+[CommonsenseQA] csqa:ac1abecdbbd7bcde6592ca645c2ecb1e both ber=1e-05 gold=A pred=None ok=0 flips=6754 (9.2s) [175 new, 575 left]
+[CommonsenseQA] csqa:8fd82cdc253835814153fe7222e9967c clean ber=clean gold=E pred=E ok=1 flips=0 (0.8s) [176 new, 574 left]
+[CommonsenseQA] csqa:8fd82cdc253835814153fe7222e9967c both ber=1e-08 gold=E pred=E ok=1 flips=2 (1.0s) [177 new, 573 left]
+[CommonsenseQA] csqa:8fd82cdc253835814153fe7222e9967c both ber=1e-07 gold=E pred=E ok=1 flips=7 (1.0s) [178 new, 572 left]
+[CommonsenseQA] csqa:8fd82cdc253835814153fe7222e9967c both ber=1e-06 gold=E pred=None ok=0 flips=117 (1.1s) [179 new, 571 left]
+[CommonsenseQA] csqa:8fd82cdc253835814153fe7222e9967c both ber=1e-05 gold=E pred=None ok=0 flips=6584 (9.1s) [180 new, 570 left]
+[CommonsenseQA] csqa:8f2976690c83be6b8fa3a1196dfd9722 clean ber=clean gold=E pred=E ok=1 flips=0 (0.6s) [181 new, 569 left]
+[CommonsenseQA] csqa:8f2976690c83be6b8fa3a1196dfd9722 both ber=1e-08 gold=E pred=E ok=1 flips=0 (0.7s) [182 new, 568 left]
+[CommonsenseQA] csqa:8f2976690c83be6b8fa3a1196dfd9722 both ber=1e-07 gold=E pred=E ok=1 flips=7 (0.7s) [183 new, 567 left]
+[CommonsenseQA] csqa:8f2976690c83be6b8fa3a1196dfd9722 both ber=1e-06 gold=E pred=None ok=0 flips=84 (0.9s) [184 new, 566 left]
+[CommonsenseQA] csqa:8f2976690c83be6b8fa3a1196dfd9722 both ber=1e-05 gold=E pred=None ok=0 flips=6926 (9.3s) [185 new, 565 left]
+[CommonsenseQA] csqa:d725f1c2e150a3221de31612123f3f46 clean ber=clean gold=A pred=A ok=1 flips=0 (0.6s) [186 new, 564 left]
+[CommonsenseQA] csqa:d725f1c2e150a3221de31612123f3f46 both ber=1e-08 gold=A pred=A ok=1 flips=0 (0.7s) [187 new, 563 left]
+[CommonsenseQA] csqa:d725f1c2e150a3221de31612123f3f46 both ber=1e-07 gold=A pred=A ok=1 flips=3 (0.7s) [188 new, 562 left]
+[CommonsenseQA] csqa:d725f1c2e150a3221de31612123f3f46 both ber=1e-06 gold=A pred=A ok=1 flips=73 (0.9s) [189 new, 561 left]
+[CommonsenseQA] csqa:d725f1c2e150a3221de31612123f3f46 both ber=1e-05 gold=A pred=None ok=0 flips=6693 (9.3s) [190 new, 560 left]
+[CommonsenseQA] csqa:efe488f67b53a4b6e69782c01c84f06c clean ber=clean gold=C pred=C ok=1 flips=0 (0.6s) [191 new, 559 left]
+[CommonsenseQA] csqa:efe488f67b53a4b6e69782c01c84f06c both ber=1e-08 gold=C pred=C ok=1 flips=0 (0.7s) [192 new, 558 left]
+[CommonsenseQA] csqa:efe488f67b53a4b6e69782c01c84f06c both ber=1e-07 gold=C pred=C ok=1 flips=8 (0.7s) [193 new, 557 left]
+[CommonsenseQA] csqa:efe488f67b53a4b6e69782c01c84f06c both ber=1e-06 gold=C pred=C ok=1 flips=36 (0.6s) [194 new, 556 left]
+[CommonsenseQA] csqa:efe488f67b53a4b6e69782c01c84f06c both ber=1e-05 gold=C pred=None ok=0 flips=6324 (9.1s) [195 new, 555 left]
+[CommonsenseQA] csqa:cc46d936bf69d69a3863b0cb85d75c17 clean ber=clean gold=D pred=D ok=1 flips=0 (1.0s) [196 new, 554 left]
+[CommonsenseQA] csqa:cc46d936bf69d69a3863b0cb85d75c17 both ber=1e-08 gold=D pred=D ok=1 flips=1 (1.2s) [197 new, 553 left]
+[CommonsenseQA] csqa:cc46d936bf69d69a3863b0cb85d75c17 both ber=1e-07 gold=D pred=D ok=1 flips=7 (1.0s) [198 new, 552 left]
+[CommonsenseQA] csqa:cc46d936bf69d69a3863b0cb85d75c17 both ber=1e-06 gold=D pred=D ok=1 flips=114 (1.2s) [199 new, 551 left]
+[CommonsenseQA] csqa:cc46d936bf69d69a3863b0cb85d75c17 both ber=1e-05 gold=D pred=None ok=0 flips=6584 (9.2s) [200 new, 550 left]
+[CommonsenseQA] csqa:0df042743128b57e874bd5d79b7aae7a clean ber=clean gold=B pred=B ok=1 flips=0 (0.9s) [201 new, 549 left]
+[CommonsenseQA] csqa:0df042743128b57e874bd5d79b7aae7a both ber=1e-08 gold=B pred=B ok=1 flips=1 (1.1s) [202 new, 548 left]
+[CommonsenseQA] csqa:0df042743128b57e874bd5d79b7aae7a both ber=1e-07 gold=B pred=B ok=1 flips=18 (1.4s) [203 new, 547 left]
+[CommonsenseQA] csqa:0df042743128b57e874bd5d79b7aae7a both ber=1e-06 gold=B pred=B ok=1 flips=169 (1.9s) [204 new, 546 left]
+[CommonsenseQA] csqa:0df042743128b57e874bd5d79b7aae7a both ber=1e-05 gold=B pred=None ok=0 flips=6496 (9.1s) [205 new, 545 left]
+[CommonsenseQA] csqa:bd780fea2d4dd262583446e64c0f314d clean ber=clean gold=C pred=C ok=1 flips=0 (1.0s) [206 new, 544 left]
+[CommonsenseQA] csqa:bd780fea2d4dd262583446e64c0f314d both ber=1e-08 gold=C pred=C ok=1 flips=1 (0.7s) [207 new, 543 left]
+[CommonsenseQA] csqa:bd780fea2d4dd262583446e64c0f314d both ber=1e-07 gold=C pred=C ok=1 flips=11 (1.2s) [208 new, 542 left]
+[CommonsenseQA] csqa:bd780fea2d4dd262583446e64c0f314d both ber=1e-06 gold=C pred=C ok=1 flips=84 (0.8s) [209 new, 541 left]
+[CommonsenseQA] csqa:bd780fea2d4dd262583446e64c0f314d both ber=1e-05 gold=C pred=None ok=0 flips=7211 (9.4s) [210 new, 540 left]
+[CommonsenseQA] csqa:8272f08792b873885f93d4c148e307e5 clean ber=clean gold=B pred=B ok=1 flips=0 (0.9s) [211 new, 539 left]
+[CommonsenseQA] csqa:8272f08792b873885f93d4c148e307e5 both ber=1e-08 gold=B pred=B ok=1 flips=0 (1.0s) [212 new, 538 left]
+[CommonsenseQA] csqa:8272f08792b873885f93d4c148e307e5 both ber=1e-07 gold=B pred=B ok=1 flips=3 (0.9s) [213 new, 537 left]
+[CommonsenseQA] csqa:8272f08792b873885f93d4c148e307e5 both ber=1e-06 gold=B pred=None ok=0 flips=607 (5.9s) [214 new, 536 left]
+[CommonsenseQA] csqa:8272f08792b873885f93d4c148e307e5 both ber=1e-05 gold=B pred=None ok=0 flips=6671 (9.2s) [215 new, 535 left]
+[CommonsenseQA] csqa:08f3c187908646997b9080c7e9ea7da4 clean ber=clean gold=D pred=D ok=1 flips=0 (0.6s) [216 new, 534 left]
+[CommonsenseQA] csqa:08f3c187908646997b9080c7e9ea7da4 both ber=1e-08 gold=D pred=D ok=1 flips=1 (0.8s) [217 new, 533 left]
+[CommonsenseQA] csqa:08f3c187908646997b9080c7e9ea7da4 both ber=1e-07 gold=D pred=D ok=1 flips=6 (0.6s) [218 new, 532 left]
+[CommonsenseQA] csqa:08f3c187908646997b9080c7e9ea7da4 both ber=1e-06 gold=D pred=D ok=1 flips=91 (0.9s) [219 new, 531 left]
+[CommonsenseQA] csqa:08f3c187908646997b9080c7e9ea7da4 both ber=1e-05 gold=D pred=None ok=0 flips=6579 (9.2s) [220 new, 530 left]
+[CommonsenseQA] csqa:0b5d0c3bafbe06dd5334c20cd8ea7fe2 clean ber=clean gold=D pred=D ok=1 flips=0 (0.8s) [221 new, 529 left]
+[CommonsenseQA] csqa:0b5d0c3bafbe06dd5334c20cd8ea7fe2 both ber=1e-08 gold=D pred=D ok=1 flips=2 (0.9s) [222 new, 528 left]
+[CommonsenseQA] csqa:0b5d0c3bafbe06dd5334c20cd8ea7fe2 both ber=1e-07 gold=D pred=D ok=1 flips=9 (0.7s) [223 new, 527 left]
+[CommonsenseQA] csqa:0b5d0c3bafbe06dd5334c20cd8ea7fe2 both ber=1e-06 gold=D pred=D ok=1 flips=70 (0.8s) [224 new, 526 left]
+[CommonsenseQA] csqa:0b5d0c3bafbe06dd5334c20cd8ea7fe2 both ber=1e-05 gold=D pred=None ok=0 flips=6637 (9.2s) [225 new, 525 left]
+[CommonsenseQA] csqa:e9d4c747018ff81b8c0aefb5abc3c539 clean ber=clean gold=A pred=B ok=0 flips=0 (0.9s) [226 new, 524 left]
+[CommonsenseQA] csqa:e9d4c747018ff81b8c0aefb5abc3c539 both ber=1e-08 gold=A pred=B ok=0 flips=0 (1.0s) [227 new, 523 left]
+[CommonsenseQA] csqa:e9d4c747018ff81b8c0aefb5abc3c539 both ber=1e-07 gold=A pred=B ok=0 flips=9 (1.0s) [228 new, 522 left]
+[CommonsenseQA] csqa:e9d4c747018ff81b8c0aefb5abc3c539 both ber=1e-06 gold=A pred=B ok=0 flips=127 (1.3s) [229 new, 521 left]
+[CommonsenseQA] csqa:e9d4c747018ff81b8c0aefb5abc3c539 both ber=1e-05 gold=A pred=None ok=0 flips=6610 (9.1s) [230 new, 520 left]
+[CommonsenseQA] csqa:43ab0ff711e60d51f943bbd2cdd6515a clean ber=clean gold=E pred=E ok=1 flips=0 (0.9s) [231 new, 519 left]
+[CommonsenseQA] csqa:43ab0ff711e60d51f943bbd2cdd6515a both ber=1e-08 gold=E pred=E ok=1 flips=1 (1.0s) [232 new, 518 left]
+[CommonsenseQA] csqa:43ab0ff711e60d51f943bbd2cdd6515a both ber=1e-07 gold=E pred=None ok=0 flips=10 (1.0s) [233 new, 517 left]
+[CommonsenseQA] csqa:43ab0ff711e60d51f943bbd2cdd6515a both ber=1e-06 gold=E pred=E ok=1 flips=124 (1.3s) [234 new, 516 left]
+[CommonsenseQA] csqa:43ab0ff711e60d51f943bbd2cdd6515a both ber=1e-05 gold=E pred=None ok=0 flips=6563 (9.0s) [235 new, 515 left]
+[CommonsenseQA] csqa:43ba9669564217f2f909f33acbedaf95 clean ber=clean gold=B pred=B ok=1 flips=0 (0.8s) [236 new, 514 left]
+[CommonsenseQA] csqa:43ba9669564217f2f909f33acbedaf95 both ber=1e-08 gold=B pred=B ok=1 flips=1 (1.0s) [237 new, 513 left]
+[CommonsenseQA] csqa:43ba9669564217f2f909f33acbedaf95 both ber=1e-07 gold=B pred=B ok=1 flips=10 (1.0s) [238 new, 512 left]
+[CommonsenseQA] csqa:43ba9669564217f2f909f33acbedaf95 both ber=1e-06 gold=B pred=None ok=0 flips=646 (5.9s) [239 new, 511 left]
+[CommonsenseQA] csqa:43ba9669564217f2f909f33acbedaf95 both ber=1e-05 gold=B pred=None ok=0 flips=6451 (9.0s) [240 new, 510 left]
+[CommonsenseQA] csqa:c592258c88295756833e9796e881057b clean ber=clean gold=C pred=C ok=1 flips=0 (0.8s) [241 new, 509 left]
+[CommonsenseQA] csqa:c592258c88295756833e9796e881057b both ber=1e-08 gold=C pred=C ok=1 flips=2 (0.9s) [242 new, 508 left]
+[CommonsenseQA] csqa:c592258c88295756833e9796e881057b both ber=1e-07 gold=C pred=C ok=1 flips=10 (0.9s) [243 new, 507 left]
+[CommonsenseQA] csqa:c592258c88295756833e9796e881057b both ber=1e-06 gold=C pred=None ok=0 flips=651 (5.9s) [244 new, 506 left]
+[CommonsenseQA] csqa:c592258c88295756833e9796e881057b both ber=1e-05 gold=C pred=None ok=0 flips=6521 (9.1s) [245 new, 505 left]
+[CommonsenseQA] csqa:129ec46cc2541b73198d774ee632c8d7 clean ber=clean gold=C pred=A ok=0 flips=0 (0.8s) [246 new, 504 left]
+[CommonsenseQA] csqa:129ec46cc2541b73198d774ee632c8d7 both ber=1e-08 gold=C pred=A ok=0 flips=0 (1.0s) [247 new, 503 left]
+[CommonsenseQA] csqa:129ec46cc2541b73198d774ee632c8d7 both ber=1e-07 gold=C pred=A ok=0 flips=12 (1.0s) [248 new, 502 left]
+[CommonsenseQA] csqa:129ec46cc2541b73198d774ee632c8d7 both ber=1e-06 gold=C pred=C ok=1 flips=125 (1.5s) [249 new, 501 left]
+[CommonsenseQA] csqa:129ec46cc2541b73198d774ee632c8d7 both ber=1e-05 gold=C pred=None ok=0 flips=6671 (9.3s) [250 new, 500 left]
+[HellaSwag] hs:wikihow~31158:18901 clean ber=clean gold=D pred=D ok=1 flips=0 (0.9s) [251 new, 499 left]
+[HellaSwag] hs:wikihow~31158:18901 both ber=1e-08 gold=D pred=D ok=1 flips=0 (1.1s) [252 new, 498 left]
+[HellaSwag] hs:wikihow~31158:18901 both ber=1e-07 gold=D pred=D ok=1 flips=21 (1.2s) [253 new, 497 left]
+[HellaSwag] hs:wikihow~31158:18901 both ber=1e-06 gold=D pred=None ok=0 flips=1086 (6.4s) [254 new, 496 left]
+[HellaSwag] hs:wikihow~31158:18901 both ber=1e-05 gold=D pred=None ok=0 flips=11289 (10.4s) [255 new, 495 left]
+[HellaSwag] hs:wikihow~18143:11004 clean ber=clean gold=A pred=A ok=1 flips=0 (2.1s) [256 new, 494 left]
+[HellaSwag] hs:wikihow~18143:11004 both ber=1e-08 gold=A pred=A ok=1 flips=4 (2.3s) [257 new, 493 left]
+[HellaSwag] hs:wikihow~18143:11004 both ber=1e-07 gold=A pred=None ok=0 flips=116 (5.8s) [258 new, 492 left]
+[HellaSwag] hs:wikihow~18143:11004 both ber=1e-06 gold=A pred=None ok=0 flips=1022 (6.3s) [259 new, 491 left]
+[HellaSwag] hs:wikihow~18143:11004 both ber=1e-05 gold=A pred=None ok=0 flips=10251 (10.2s) [260 new, 490 left]
+[HellaSwag] hs:activitynet~v_nrC41oAR-F0:4342 clean ber=clean gold=B pred=D ok=0 flips=0 (1.4s) [261 new, 489 left]
+[HellaSwag] hs:activitynet~v_nrC41oAR-F0:4342 both ber=1e-08 gold=B pred=D ok=0 flips=2 (1.7s) [262 new, 488 left]
+[HellaSwag] hs:activitynet~v_nrC41oAR-F0:4342 both ber=1e-07 gold=B pred=D ok=0 flips=15 (1.4s) [263 new, 487 left]
+[HellaSwag] hs:activitynet~v_nrC41oAR-F0:4342 both ber=1e-06 gold=B pred=None ok=0 flips=760 (6.1s) [264 new, 486 left]
+[HellaSwag] hs:activitynet~v_nrC41oAR-F0:4342 both ber=1e-05 gold=B pred=None ok=0 flips=7616 (9.6s) [265 new, 485 left]
+[HellaSwag] hs:activitynet~v_Fi_ja3Urdtg:11368 clean ber=clean gold=D pred=D ok=1 flips=0 (0.9s) [266 new, 484 left]
+[HellaSwag] hs:activitynet~v_Fi_ja3Urdtg:11368 both ber=1e-08 gold=D pred=D ok=1 flips=0 (1.0s) [267 new, 483 left]
+[HellaSwag] hs:activitynet~v_Fi_ja3Urdtg:11368 both ber=1e-07 gold=D pred=None ok=0 flips=88 (5.4s) [268 new, 482 left]
+[HellaSwag] hs:activitynet~v_Fi_ja3Urdtg:11368 both ber=1e-06 gold=D pred=None ok=0 flips=135 (1.4s) [269 new, 481 left]
+[HellaSwag] hs:activitynet~v_Fi_ja3Urdtg:11368 both ber=1e-05 gold=D pred=None ok=0 flips=7491 (9.5s) [270 new, 480 left]
+[HellaSwag] hs:wikihow~6954:4171 clean ber=clean gold=D pred=D ok=1 flips=0 (1.1s) [271 new, 479 left]
+[HellaSwag] hs:wikihow~6954:4171 both ber=1e-08 gold=D pred=D ok=1 flips=2 (1.4s) [272 new, 478 left]
+[HellaSwag] hs:wikihow~6954:4171 both ber=1e-07 gold=D pred=D ok=1 flips=27 (1.4s) [273 new, 477 left]
+[HellaSwag] hs:wikihow~6954:4171 both ber=1e-06 gold=D pred=None ok=0 flips=1128 (6.4s) [274 new, 476 left]
+[HellaSwag] hs:wikihow~6954:4171 both ber=1e-05 gold=D pred=None ok=0 flips=11577 (10.7s) [275 new, 475 left]
+[HellaSwag] hs:wikihow~12675:7683 clean ber=clean gold=B pred=B ok=1 flips=0 (1.0s) [276 new, 474 left]
+[HellaSwag] hs:wikihow~12675:7683 both ber=1e-08 gold=B pred=None ok=0 flips=11 (5.4s) [277 new, 473 left]
+[HellaSwag] hs:wikihow~12675:7683 both ber=1e-07 gold=B pred=None ok=0 flips=110 (5.6s) [278 new, 472 left]
+[HellaSwag] hs:wikihow~12675:7683 both ber=1e-06 gold=B pred=None ok=0 flips=1194 (6.5s) [279 new, 471 left]
+[HellaSwag] hs:wikihow~12675:7683 both ber=1e-05 gold=B pred=None ok=0 flips=11919 (10.7s) [280 new, 470 left]
+[HellaSwag] hs:wikihow~31673:19201 clean ber=clean gold=B pred=B ok=1 flips=0 (1.3s) [281 new, 469 left]
+[HellaSwag] hs:wikihow~31673:19201 both ber=1e-08 gold=B pred=B ok=1 flips=2 (1.5s) [282 new, 468 left]
+[HellaSwag] hs:wikihow~31673:19201 both ber=1e-07 gold=B pred=B ok=1 flips=15 (1.6s) [283 new, 467 left]
+[HellaSwag] hs:wikihow~31673:19201 both ber=1e-06 gold=B pred=None ok=0 flips=1162 (6.4s) [284 new, 466 left]
+[HellaSwag] hs:wikihow~31673:19201 both ber=1e-05 gold=B pred=None ok=0 flips=11637 (10.6s) [285 new, 465 left]
+[HellaSwag] hs:wikihow~56286:34183 clean ber=clean gold=D pred=D ok=1 flips=0 (1.6s) [286 new, 464 left]
+[HellaSwag] hs:wikihow~56286:34183 both ber=1e-08 gold=D pred=D ok=1 flips=3 (1.7s) [287 new, 463 left]
+[HellaSwag] hs:wikihow~56286:34183 both ber=1e-07 gold=D pred=D ok=1 flips=41 (2.3s) [288 new, 462 left]
+[HellaSwag] hs:wikihow~56286:34183 both ber=1e-06 gold=D pred=None ok=0 flips=1195 (6.4s) [289 new, 461 left]
+[HellaSwag] hs:wikihow~56286:34183 both ber=1e-05 gold=D pred=None ok=0 flips=12487 (10.6s) [290 new, 460 left]
+[HellaSwag] hs:wikihow~10672:6467 clean ber=clean gold=C pred=C ok=1 flips=0 (1.1s) [291 new, 459 left]
+[HellaSwag] hs:wikihow~10672:6467 both ber=1e-08 gold=C pred=C ok=1 flips=3 (1.3s) [292 new, 458 left]
+[HellaSwag] hs:wikihow~10672:6467 both ber=1e-07 gold=C pred=C ok=1 flips=21 (1.3s) [293 new, 457 left]
+[HellaSwag] hs:wikihow~10672:6467 both ber=1e-06 gold=C pred=None ok=0 flips=1137 (6.4s) [294 new, 456 left]
+[HellaSwag] hs:wikihow~10672:6467 both ber=1e-05 gold=C pred=None ok=0 flips=11746 (10.5s) [295 new, 455 left]
+[HellaSwag] hs:wikihow~74044:44985 clean ber=clean gold=C pred=C ok=1 flips=0 (1.7s) [296 new, 454 left]
+[HellaSwag] hs:wikihow~74044:44985 both ber=1e-08 gold=C pred=C ok=1 flips=2 (2.0s) [297 new, 453 left]
+[HellaSwag] hs:wikihow~74044:44985 both ber=1e-07 gold=C pred=C ok=1 flips=16 (1.2s) [298 new, 452 left]
+[HellaSwag] hs:wikihow~74044:44985 both ber=1e-06 gold=C pred=None ok=0 flips=1179 (6.4s) [299 new, 451 left]
+[HellaSwag] hs:wikihow~74044:44985 both ber=1e-05 gold=C pred=None ok=0 flips=11542 (10.5s) [300 new, 450 left]
+[HellaSwag] hs:wikihow~71467:43429 clean ber=clean gold=C pred=C ok=1 flips=0 (1.1s) [301 new, 449 left]
+[HellaSwag] hs:wikihow~71467:43429 both ber=1e-08 gold=C pred=C ok=1 flips=1 (1.3s) [302 new, 448 left]
+[HellaSwag] hs:wikihow~71467:43429 both ber=1e-07 gold=C pred=C ok=1 flips=23 (1.3s) [303 new, 447 left]
+[HellaSwag] hs:wikihow~71467:43429 both ber=1e-06 gold=C pred=None ok=0 flips=1197 (6.4s) [304 new, 446 left]
+[HellaSwag] hs:wikihow~71467:43429 both ber=1e-05 gold=C pred=None ok=0 flips=12132 (10.6s) [305 new, 445 left]
+[HellaSwag] hs:activitynet~v_3HBAcaU552I:402 clean ber=clean gold=B pred=B ok=1 flips=0 (0.8s) [306 new, 444 left]
+[HellaSwag] hs:activitynet~v_3HBAcaU552I:402 both ber=1e-08 gold=B pred=B ok=1 flips=0 (0.9s) [307 new, 443 left]
+[HellaSwag] hs:activitynet~v_3HBAcaU552I:402 both ber=1e-07 gold=B pred=B ok=1 flips=11 (0.9s) [308 new, 442 left]
+[HellaSwag] hs:activitynet~v_3HBAcaU552I:402 both ber=1e-06 gold=B pred=None ok=0 flips=735 (6.1s) [309 new, 441 left]
+[HellaSwag] hs:activitynet~v_3HBAcaU552I:402 both ber=1e-05 gold=B pred=None ok=0 flips=7411 (10.0s) [310 new, 440 left]
+[HellaSwag] hs:activitynet~v_99A2KqvfBLI:818 clean ber=clean gold=D pred=D ok=1 flips=0 (1.9s) [311 new, 439 left]
+[HellaSwag] hs:activitynet~v_99A2KqvfBLI:818 both ber=1e-08 gold=D pred=D ok=1 flips=4 (2.3s) [312 new, 438 left]
+[HellaSwag] hs:activitynet~v_99A2KqvfBLI:818 both ber=1e-07 gold=D pred=D ok=1 flips=31 (2.4s) [313 new, 437 left]
+[HellaSwag] hs:activitynet~v_99A2KqvfBLI:818 both ber=1e-06 gold=D pred=None ok=0 flips=734 (6.1s) [314 new, 436 left]
+[HellaSwag] hs:activitynet~v_99A2KqvfBLI:818 both ber=1e-05 gold=D pred=None ok=0 flips=7406 (9.6s) [315 new, 435 left]
+[HellaSwag] hs:wikihow~75653:45955 clean ber=clean gold=D pred=D ok=1 flips=0 (1.0s) [316 new, 434 left]
+[HellaSwag] hs:wikihow~75653:45955 both ber=1e-08 gold=D pred=D ok=1 flips=0 (1.2s) [317 new, 433 left]
+[HellaSwag] hs:wikihow~75653:45955 both ber=1e-07 gold=D pred=D ok=1 flips=15 (1.1s) [318 new, 432 left]
+[HellaSwag] hs:wikihow~75653:45955 both ber=1e-06 gold=D pred=None ok=0 flips=1047 (6.4s) [319 new, 431 left]
+[HellaSwag] hs:wikihow~75653:45955 both ber=1e-05 gold=D pred=None ok=0 flips=10234 (10.4s) [320 new, 430 left]
+[HellaSwag] hs:wikihow~69570:42297 clean ber=clean gold=D pred=D ok=1 flips=0 (1.2s) [321 new, 429 left]
+[HellaSwag] hs:wikihow~69570:42297 both ber=1e-08 gold=D pred=D ok=1 flips=2 (1.5s) [322 new, 428 left]
+[HellaSwag] hs:wikihow~69570:42297 both ber=1e-07 gold=D pred=D ok=1 flips=33 (1.6s) [323 new, 427 left]
+[HellaSwag] hs:wikihow~69570:42297 both ber=1e-06 gold=D pred=None ok=0 flips=1042 (6.3s) [324 new, 426 left]
+[HellaSwag] hs:wikihow~69570:42297 both ber=1e-05 gold=D pred=None ok=0 flips=10905 (10.4s) [325 new, 425 left]
+[HellaSwag] hs:activitynet~v_ZYwfvPJv4Rk:18991 clean ber=clean gold=A pred=A ok=1 flips=0 (1.3s) [326 new, 424 left]
+[HellaSwag] hs:activitynet~v_ZYwfvPJv4Rk:18991 both ber=1e-08 gold=A pred=A ok=1 flips=1 (1.6s) [327 new, 423 left]
+[HellaSwag] hs:activitynet~v_ZYwfvPJv4Rk:18991 both ber=1e-07 gold=A pred=A ok=1 flips=15 (1.5s) [328 new, 422 left]
+[HellaSwag] hs:activitynet~v_ZYwfvPJv4Rk:18991 both ber=1e-06 gold=A pred=None ok=0 flips=757 (6.0s) [329 new, 421 left]
+[HellaSwag] hs:activitynet~v_ZYwfvPJv4Rk:18991 both ber=1e-05 gold=A pred=None ok=0 flips=7461 (9.5s) [330 new, 420 left]
+[HellaSwag] hs:activitynet~v_xOmfJGR5fBw:30056 clean ber=clean gold=D pred=D ok=1 flips=0 (0.7s) [331 new, 419 left]
+[HellaSwag] hs:activitynet~v_xOmfJGR5fBw:30056 both ber=1e-08 gold=D pred=D ok=1 flips=0 (0.9s) [332 new, 418 left]
+[HellaSwag] hs:activitynet~v_xOmfJGR5fBw:30056 both ber=1e-07 gold=D pred=D ok=1 flips=11 (1.0s) [333 new, 417 left]
+[HellaSwag] hs:activitynet~v_xOmfJGR5fBw:30056 both ber=1e-06 gold=D pred=D ok=1 flips=88 (0.7s) [334 new, 416 left]
+[HellaSwag] hs:activitynet~v_xOmfJGR5fBw:30056 both ber=1e-05 gold=D pred=None ok=0 flips=7620 (9.5s) [335 new, 415 left]
+[HellaSwag] hs:activitynet~v_gHk4mjlJ5cg:13712 clean ber=clean gold=D pred=C ok=0 flips=0 (1.0s) [336 new, 414 left]
+[HellaSwag] hs:activitynet~v_gHk4mjlJ5cg:13712 both ber=1e-08 gold=D pred=C ok=0 flips=1 (1.2s) [337 new, 413 left]
+[HellaSwag] hs:activitynet~v_gHk4mjlJ5cg:13712 both ber=1e-07 gold=D pred=C ok=0 flips=16 (1.2s) [338 new, 412 left]
+[HellaSwag] hs:activitynet~v_gHk4mjlJ5cg:13712 both ber=1e-06 gold=D pred=C ok=0 flips=40 (0.5s) [339 new, 411 left]
+[HellaSwag] hs:activitynet~v_gHk4mjlJ5cg:13712 both ber=1e-05 gold=D pred=None ok=0 flips=7251 (9.5s) [340 new, 410 left]
+[HellaSwag] hs:wikihow~21437:12949 clean ber=clean gold=C pred=C ok=1 flips=0 (0.9s) [341 new, 409 left]
+[HellaSwag] hs:wikihow~21437:12949 both ber=1e-08 gold=C pred=C ok=1 flips=2 (1.1s) [342 new, 408 left]
+[HellaSwag] hs:wikihow~21437:12949 both ber=1e-07 gold=C pred=C ok=1 flips=28 (1.9s) [343 new, 407 left]
+[HellaSwag] hs:wikihow~21437:12949 both ber=1e-06 gold=C pred=C ok=1 flips=1158 (6.8s) [344 new, 406 left]
+[HellaSwag] hs:wikihow~21437:12949 both ber=1e-05 gold=C pred=None ok=0 flips=11402 (11.3s) [345 new, 405 left]
+[HellaSwag] hs:wikihow~28490:17237 clean ber=clean gold=C pred=C ok=1 flips=0 (1.2s) [346 new, 404 left]
+[HellaSwag] hs:wikihow~28490:17237 both ber=1e-08 gold=C pred=C ok=1 flips=0 (1.5s) [347 new, 403 left]
+[HellaSwag] hs:wikihow~28490:17237 both ber=1e-07 gold=C pred=C ok=1 flips=25 (1.5s) [348 new, 402 left]
+[HellaSwag] hs:wikihow~28490:17237 both ber=1e-06 gold=C pred=None ok=0 flips=1195 (6.8s) [349 new, 401 left]
+[HellaSwag] hs:wikihow~28490:17237 both ber=1e-05 gold=C pred=None ok=0 flips=11533 (11.2s) [350 new, 400 left]
+[HellaSwag] hs:activitynet~v_eVTMUEYhwDE:26889 clean ber=clean gold=A pred=A ok=1 flips=0 (1.2s) [351 new, 399 left]
+[HellaSwag] hs:activitynet~v_eVTMUEYhwDE:26889 both ber=1e-08 gold=A pred=A ok=1 flips=1 (1.5s) [352 new, 398 left]
+[HellaSwag] hs:activitynet~v_eVTMUEYhwDE:26889 both ber=1e-07 gold=A pred=A ok=1 flips=26 (1.5s) [353 new, 397 left]
+[HellaSwag] hs:activitynet~v_eVTMUEYhwDE:26889 both ber=1e-06 gold=A pred=None ok=0 flips=892 (6.5s) [354 new, 396 left]
+[HellaSwag] hs:activitynet~v_eVTMUEYhwDE:26889 both ber=1e-05 gold=A pred=None ok=0 flips=9120 (10.6s) [355 new, 395 left]
+[HellaSwag] hs:activitynet~v_AyicWbHhUWc:48178 clean ber=clean gold=D pred=C ok=0 flips=0 (1.1s) [356 new, 394 left]
+[HellaSwag] hs:activitynet~v_AyicWbHhUWc:48178 both ber=1e-08 gold=D pred=C ok=0 flips=0 (1.4s) [357 new, 393 left]
+[HellaSwag] hs:activitynet~v_AyicWbHhUWc:48178 both ber=1e-07 gold=D pred=None ok=0 flips=88 (5.7s) [358 new, 392 left]
+[HellaSwag] hs:activitynet~v_AyicWbHhUWc:48178 both ber=1e-06 gold=D pred=C ok=0 flips=181 (1.4s) [359 new, 391 left]
+[HellaSwag] hs:activitynet~v_AyicWbHhUWc:48178 both ber=1e-05 gold=D pred=None ok=0 flips=9642 (10.8s) [360 new, 390 left]
+[HellaSwag] hs:wikihow~37765:22850 clean ber=clean gold=D pred=A ok=0 flips=0 (1.3s) [361 new, 389 left]
+[HellaSwag] hs:wikihow~37765:22850 both ber=1e-08 gold=D pred=A ok=0 flips=5 (1.6s) [362 new, 388 left]
+[HellaSwag] hs:wikihow~37765:22850 both ber=1e-07 gold=D pred=A ok=0 flips=21 (1.6s) [363 new, 387 left]
+[HellaSwag] hs:wikihow~37765:22850 both ber=1e-06 gold=D pred=None ok=0 flips=1060 (6.5s) [364 new, 386 left]
+[HellaSwag] hs:wikihow~37765:22850 both ber=1e-05 gold=D pred=None ok=0 flips=10440 (10.8s) [365 new, 385 left]
+[HellaSwag] hs:wikihow~34802:21089 clean ber=clean gold=A pred=B ok=0 flips=0 (1.5s) [366 new, 384 left]
+[HellaSwag] hs:wikihow~34802:21089 both ber=1e-08 gold=A pred=B ok=0 flips=3 (1.7s) [367 new, 383 left]
+[HellaSwag] hs:wikihow~34802:21089 both ber=1e-07 gold=A pred=B ok=0 flips=28 (1.8s) [368 new, 382 left]
+[HellaSwag] hs:wikihow~34802:21089 both ber=1e-06 gold=A pred=None ok=0 flips=975 (6.5s) [369 new, 381 left]
+[HellaSwag] hs:wikihow~34802:21089 both ber=1e-05 gold=A pred=None ok=0 flips=9948 (11.0s) [370 new, 380 left]
+[HellaSwag] hs:wikihow~66506:40430 clean ber=clean gold=D pred=A ok=0 flips=0 (1.0s) [371 new, 379 left]
+[HellaSwag] hs:wikihow~66506:40430 both ber=1e-08 gold=D pred=A ok=0 flips=3 (1.3s) [372 new, 378 left]
+[HellaSwag] hs:wikihow~66506:40430 both ber=1e-07 gold=D pred=A ok=0 flips=12 (0.9s) [373 new, 377 left]
+[HellaSwag] hs:wikihow~66506:40430 both ber=1e-06 gold=D pred=None ok=0 flips=1195 (6.8s) [374 new, 376 left]
+[HellaSwag] hs:wikihow~66506:40430 both ber=1e-05 gold=D pred=None ok=0 flips=11473 (11.5s) [375 new, 375 left]
+[HellaSwag] hs:wikihow~27260:16449 clean ber=clean gold=D pred=D ok=1 flips=0 (2.1s) [376 new, 374 left]
+[HellaSwag] hs:wikihow~27260:16449 both ber=1e-08 gold=D pred=D ok=1 flips=2 (2.5s) [377 new, 373 left]
+[HellaSwag] hs:wikihow~27260:16449 both ber=1e-07 gold=D pred=D ok=1 flips=21 (1.5s) [378 new, 372 left]
+[HellaSwag] hs:wikihow~27260:16449 both ber=1e-06 gold=D pred=None ok=0 flips=1196 (6.9s) [379 new, 371 left]
+[HellaSwag] hs:wikihow~27260:16449 both ber=1e-05 gold=D pred=None ok=0 flips=11469 (11.0s) [380 new, 370 left]
+[HellaSwag] hs:activitynet~v_X7-1DRvX-LU:12860 clean ber=clean gold=C pred=D ok=0 flips=0 (1.2s) [381 new, 369 left]
+[HellaSwag] hs:activitynet~v_X7-1DRvX-LU:12860 both ber=1e-08 gold=C pred=D ok=0 flips=1 (1.4s) [382 new, 368 left]
+[HellaSwag] hs:activitynet~v_X7-1DRvX-LU:12860 both ber=1e-07 gold=C pred=D ok=0 flips=11 (1.4s) [383 new, 367 left]
+[HellaSwag] hs:activitynet~v_X7-1DRvX-LU:12860 both ber=1e-06 gold=C pred=None ok=0 flips=745 (6.3s) [384 new, 366 left]
+[HellaSwag] hs:activitynet~v_X7-1DRvX-LU:12860 both ber=1e-05 gold=C pred=None ok=0 flips=7313 (10.0s) [385 new, 365 left]
+[HellaSwag] hs:activitynet~v_GyBIC-DBoss:46112 clean ber=clean gold=A pred=D ok=0 flips=0 (1.0s) [386 new, 364 left]
+[HellaSwag] hs:activitynet~v_GyBIC-DBoss:46112 both ber=1e-08 gold=A pred=D ok=0 flips=1 (1.1s) [387 new, 363 left]
+[HellaSwag] hs:activitynet~v_GyBIC-DBoss:46112 both ber=1e-07 gold=A pred=D ok=0 flips=9 (1.2s) [388 new, 362 left]
+[HellaSwag] hs:activitynet~v_GyBIC-DBoss:46112 both ber=1e-06 gold=A pred=D ok=0 flips=120 (1.4s) [389 new, 361 left]
+[HellaSwag] hs:activitynet~v_GyBIC-DBoss:46112 both ber=1e-05 gold=A pred=None ok=0 flips=7287 (10.0s) [390 new, 360 left]
+[HellaSwag] hs:wikihow~40472:24544 clean ber=clean gold=C pred=A ok=0 flips=0 (1.3s) [391 new, 359 left]
+[HellaSwag] hs:wikihow~40472:24544 both ber=1e-08 gold=C pred=A ok=0 flips=5 (1.6s) [392 new, 358 left]
+[HellaSwag] hs:wikihow~40472:24544 both ber=1e-07 gold=C pred=A ok=0 flips=28 (1.6s) [393 new, 357 left]
+[HellaSwag] hs:wikihow~40472:24544 both ber=1e-06 gold=C pred=None ok=0 flips=1045 (6.6s) [394 new, 356 left]
+[HellaSwag] hs:wikihow~40472:24544 both ber=1e-05 gold=C pred=None ok=0 flips=10944 (11.0s) [395 new, 355 left]
+[HellaSwag] hs:activitynet~v_QE80ROTC_fI:12223 clean ber=clean gold=C pred=B ok=0 flips=0 (1.2s) [396 new, 354 left]
+[HellaSwag] hs:activitynet~v_QE80ROTC_fI:12223 both ber=1e-08 gold=C pred=B ok=0 flips=2 (1.3s) [397 new, 353 left]
+[HellaSwag] hs:activitynet~v_QE80ROTC_fI:12223 both ber=1e-07 gold=C pred=B ok=0 flips=15 (1.4s) [398 new, 352 left]
+[HellaSwag] hs:activitynet~v_QE80ROTC_fI:12223 both ber=1e-06 gold=C pred=None ok=0 flips=815 (6.4s) [399 new, 351 left]
+[HellaSwag] hs:activitynet~v_QE80ROTC_fI:12223 both ber=1e-05 gold=C pred=None ok=0 flips=8282 (10.6s) [400 new, 350 left]
+[HellaSwag] hs:wikihow~44482:26995 clean ber=clean gold=C pred=C ok=1 flips=0 (1.4s) [401 new, 349 left]
+[HellaSwag] hs:wikihow~44482:26995 both ber=1e-08 gold=C pred=C ok=1 flips=2 (1.7s) [402 new, 348 left]
+[HellaSwag] hs:wikihow~44482:26995 both ber=1e-07 gold=C pred=C ok=1 flips=23 (1.7s) [403 new, 347 left]
+[HellaSwag] hs:wikihow~44482:26995 both ber=1e-06 gold=C pred=None ok=0 flips=1065 (6.5s) [404 new, 346 left]
+[HellaSwag] hs:wikihow~44482:26995 both ber=1e-05 gold=C pred=None ok=0 flips=10969 (10.8s) [405 new, 345 left]
+[HellaSwag] hs:activitynet~v_oA_uJ9gLvUQ:37364 clean ber=clean gold=D pred=D ok=1 flips=0 (1.1s) [406 new, 344 left]
+[HellaSwag] hs:activitynet~v_oA_uJ9gLvUQ:37364 both ber=1e-08 gold=D pred=D ok=1 flips=3 (1.3s) [407 new, 343 left]
+[HellaSwag] hs:activitynet~v_oA_uJ9gLvUQ:37364 both ber=1e-07 gold=D pred=D ok=1 flips=14 (1.3s) [408 new, 342 left]
+[HellaSwag] hs:activitynet~v_oA_uJ9gLvUQ:37364 both ber=1e-06 gold=D pred=None ok=0 flips=803 (6.3s) [409 new, 341 left]
+[HellaSwag] hs:activitynet~v_oA_uJ9gLvUQ:37364 both ber=1e-05 gold=D pred=None ok=0 flips=8115 (10.2s) [410 new, 340 left]
+[HellaSwag] hs:wikihow~7098:4264 clean ber=clean gold=A pred=A ok=1 flips=0 (1.5s) [411 new, 339 left]
+[HellaSwag] hs:wikihow~7098:4264 both ber=1e-08 gold=A pred=A ok=1 flips=3 (1.7s) [412 new, 338 left]
+[HellaSwag] hs:wikihow~7098:4264 both ber=1e-07 gold=A pred=A ok=1 flips=36 (1.8s) [413 new, 337 left]
+[HellaSwag] hs:wikihow~7098:4264 both ber=1e-06 gold=A pred=A ok=1 flips=1126 (6.6s) [414 new, 336 left]
+[HellaSwag] hs:wikihow~7098:4264 both ber=1e-05 gold=A pred=None ok=0 flips=10774 (11.1s) [415 new, 335 left]
+[HellaSwag] hs:wikihow~68611:41682 clean ber=clean gold=B pred=B ok=1 flips=0 (1.5s) [416 new, 334 left]
+[HellaSwag] hs:wikihow~68611:41682 both ber=1e-08 gold=B pred=B ok=1 flips=0 (1.8s) [417 new, 333 left]
+[HellaSwag] hs:wikihow~68611:41682 both ber=1e-07 gold=B pred=B ok=1 flips=39 (1.9s) [418 new, 332 left]
+[HellaSwag] hs:wikihow~68611:41682 both ber=1e-06 gold=B pred=B ok=1 flips=106 (0.8s) [419 new, 331 left]
+[HellaSwag] hs:wikihow~68611:41682 both ber=1e-05 gold=B pred=None ok=0 flips=11454 (11.2s) [420 new, 330 left]
+[HellaSwag] hs:wikihow~32235:19536 clean ber=clean gold=C pred=D ok=0 flips=0 (1.6s) [421 new, 329 left]
+[HellaSwag] hs:wikihow~32235:19536 both ber=1e-08 gold=C pred=D ok=0 flips=3 (2.0s) [422 new, 328 left]
+[HellaSwag] hs:wikihow~32235:19536 both ber=1e-07 gold=C pred=None ok=0 flips=125 (5.9s) [423 new, 327 left]
+[HellaSwag] hs:wikihow~32235:19536 both ber=1e-06 gold=C pred=None ok=0 flips=1163 (6.7s) [424 new, 326 left]
+[HellaSwag] hs:wikihow~32235:19536 both ber=1e-05 gold=C pred=None ok=0 flips=11312 (11.1s) [425 new, 325 left]
+[HellaSwag] hs:wikihow~37912:22943 clean ber=clean gold=B pred=B ok=1 flips=0 (1.5s) [426 new, 324 left]
+[HellaSwag] hs:wikihow~37912:22943 both ber=1e-08 gold=B pred=B ok=1 flips=5 (1.8s) [427 new, 323 left]
+[HellaSwag] hs:wikihow~37912:22943 both ber=1e-07 gold=B pred=B ok=1 flips=35 (1.8s) [428 new, 322 left]
+[HellaSwag] hs:wikihow~37912:22943 both ber=1e-06 gold=B pred=None ok=0 flips=1144 (6.8s) [429 new, 321 left]
+[HellaSwag] hs:wikihow~37912:22943 both ber=1e-05 gold=B pred=None ok=0 flips=11513 (11.1s) [430 new, 320 left]
+[HellaSwag] hs:wikihow~28767:17419 clean ber=clean gold=D pred=D ok=1 flips=0 (1.2s) [431 new, 319 left]
+[HellaSwag] hs:wikihow~28767:17419 both ber=1e-08 gold=D pred=D ok=1 flips=1 (1.4s) [432 new, 318 left]
+[HellaSwag] hs:wikihow~28767:17419 both ber=1e-07 gold=D pred=D ok=1 flips=10 (1.1s) [433 new, 317 left]
+[HellaSwag] hs:wikihow~28767:17419 both ber=1e-06 gold=D pred=None ok=0 flips=992 (6.6s) [434 new, 316 left]
+[HellaSwag] hs:wikihow~28767:17419 both ber=1e-05 gold=D pred=None ok=0 flips=10182 (10.9s) [435 new, 315 left]
+[HellaSwag] hs:wikihow~26842:16214 clean ber=clean gold=B pred=B ok=1 flips=0 (1.3s) [436 new, 314 left]
+[HellaSwag] hs:wikihow~26842:16214 both ber=1e-08 gold=B pred=B ok=1 flips=2 (1.5s) [437 new, 313 left]
+[HellaSwag] hs:wikihow~26842:16214 both ber=1e-07 gold=B pred=B ok=1 flips=25 (1.5s) [438 new, 312 left]
+[HellaSwag] hs:wikihow~26842:16214 both ber=1e-06 gold=B pred=None ok=0 flips=1221 (6.8s) [439 new, 311 left]
+[HellaSwag] hs:wikihow~26842:16214 both ber=1e-05 gold=B pred=None ok=0 flips=12479 (11.3s) [440 new, 310 left]
+[HellaSwag] hs:activitynet~v_hRMSh7vUmGY:43946 clean ber=clean gold=B pred=B ok=1 flips=0 (1.0s) [441 new, 309 left]
+[HellaSwag] hs:activitynet~v_hRMSh7vUmGY:43946 both ber=1e-08 gold=B pred=B ok=1 flips=2 (1.2s) [442 new, 308 left]
+[HellaSwag] hs:activitynet~v_hRMSh7vUmGY:43946 both ber=1e-07 gold=B pred=B ok=1 flips=13 (1.2s) [443 new, 307 left]
+[HellaSwag] hs:activitynet~v_hRMSh7vUmGY:43946 both ber=1e-06 gold=B pred=None ok=0 flips=730 (6.4s) [444 new, 306 left]
+[HellaSwag] hs:activitynet~v_hRMSh7vUmGY:43946 both ber=1e-05 gold=B pred=None ok=0 flips=7460 (10.3s) [445 new, 305 left]
+[HellaSwag] hs:activitynet~v_eg3oZ4XCEKk:3547 clean ber=clean gold=A pred=A ok=1 flips=0 (1.4s) [446 new, 304 left]
+[HellaSwag] hs:activitynet~v_eg3oZ4XCEKk:3547 both ber=1e-08 gold=A pred=A ok=1 flips=3 (1.8s) [447 new, 303 left]
+[HellaSwag] hs:activitynet~v_eg3oZ4XCEKk:3547 both ber=1e-07 gold=A pred=None ok=0 flips=87 (5.8s) [448 new, 302 left]
+[HellaSwag] hs:activitynet~v_eg3oZ4XCEKk:3547 both ber=1e-06 gold=A pred=None ok=0 flips=869 (6.5s) [449 new, 301 left]
+[HellaSwag] hs:activitynet~v_eg3oZ4XCEKk:3547 both ber=1e-05 gold=A pred=None ok=0 flips=8897 (10.6s) [450 new, 300 left]
+[HellaSwag] hs:activitynet~v_dN9ZPc7NMVQ:13485 clean ber=clean gold=A pred=A ok=1 flips=0 (1.2s) [451 new, 299 left]
+[HellaSwag] hs:activitynet~v_dN9ZPc7NMVQ:13485 both ber=1e-08 gold=A pred=A ok=1 flips=3 (1.4s) [452 new, 298 left]
+[HellaSwag] hs:activitynet~v_dN9ZPc7NMVQ:13485 both ber=1e-07 gold=A pred=A ok=1 flips=14 (1.4s) [453 new, 297 left]
+[HellaSwag] hs:activitynet~v_dN9ZPc7NMVQ:13485 both ber=1e-06 gold=A pred=None ok=0 flips=804 (6.5s) [454 new, 296 left]
+[HellaSwag] hs:activitynet~v_dN9ZPc7NMVQ:13485 both ber=1e-05 gold=A pred=None ok=0 flips=8313 (10.4s) [455 new, 295 left]
+[HellaSwag] hs:wikihow~4521:2747 clean ber=clean gold=A pred=A ok=1 flips=0 (2.0s) [456 new, 294 left]
+[HellaSwag] hs:wikihow~4521:2747 both ber=1e-08 gold=A pred=A ok=1 flips=7 (2.2s) [457 new, 293 left]
+[HellaSwag] hs:wikihow~4521:2747 both ber=1e-07 gold=A pred=None ok=0 flips=153 (5.8s) [458 new, 292 left]
+[HellaSwag] hs:wikihow~4521:2747 both ber=1e-06 gold=A pred=None ok=0 flips=1357 (6.9s) [459 new, 291 left]
+[HellaSwag] hs:wikihow~4521:2747 both ber=1e-05 gold=A pred=None ok=0 flips=13129 (11.4s) [460 new, 290 left]
+[HellaSwag] hs:activitynet~v_lAN2pe1lW-o:47248 clean ber=clean gold=B pred=A ok=0 flips=0 (1.2s) [461 new, 289 left]
+[HellaSwag] hs:activitynet~v_lAN2pe1lW-o:47248 both ber=1e-08 gold=B pred=A ok=0 flips=2 (1.5s) [462 new, 288 left]
+[HellaSwag] hs:activitynet~v_lAN2pe1lW-o:47248 both ber=1e-07 gold=B pred=A ok=0 flips=17 (1.4s) [463 new, 287 left]
+[HellaSwag] hs:activitynet~v_lAN2pe1lW-o:47248 both ber=1e-06 gold=B pred=None ok=0 flips=688 (6.4s) [464 new, 286 left]
+[HellaSwag] hs:activitynet~v_lAN2pe1lW-o:47248 both ber=1e-05 gold=B pred=None ok=0 flips=7364 (10.0s) [465 new, 285 left]
+[HellaSwag] hs:wikihow~23865:14432 clean ber=clean gold=C pred=C ok=1 flips=0 (1.3s) [466 new, 284 left]
+[HellaSwag] hs:wikihow~23865:14432 both ber=1e-08 gold=C pred=C ok=1 flips=2 (1.6s) [467 new, 283 left]
+[HellaSwag] hs:wikihow~23865:14432 both ber=1e-07 gold=C pred=C ok=1 flips=28 (1.6s) [468 new, 282 left]
+[HellaSwag] hs:wikihow~23865:14432 both ber=1e-06 gold=C pred=C ok=1 flips=1049 (6.6s) [469 new, 281 left]
+[HellaSwag] hs:wikihow~23865:14432 both ber=1e-05 gold=C pred=None ok=0 flips=10820 (11.0s) [470 new, 280 left]
+[HellaSwag] hs:wikihow~47076:28589 clean ber=clean gold=C pred=A ok=0 flips=0 (1.0s) [471 new, 279 left]
+[HellaSwag] hs:wikihow~47076:28589 both ber=1e-08 gold=C pred=A ok=0 flips=1 (1.2s) [472 new, 278 left]
+[HellaSwag] hs:wikihow~47076:28589 both ber=1e-07 gold=C pred=A ok=0 flips=15 (1.2s) [473 new, 277 left]
+[HellaSwag] hs:wikihow~47076:28589 both ber=1e-06 gold=C pred=None ok=0 flips=1009 (6.6s) [474 new, 276 left]
+[HellaSwag] hs:wikihow~47076:28589 both ber=1e-05 gold=C pred=None ok=0 flips=10782 (10.8s) [475 new, 275 left]
+[HellaSwag] hs:wikihow~33815:20487 clean ber=clean gold=A pred=A ok=1 flips=0 (0.9s) [476 new, 274 left]
+[HellaSwag] hs:wikihow~33815:20487 both ber=1e-08 gold=A pred=A ok=1 flips=6 (1.1s) [477 new, 273 left]
+[HellaSwag] hs:wikihow~33815:20487 both ber=1e-07 gold=A pred=A ok=1 flips=14 (1.2s) [478 new, 272 left]
+[HellaSwag] hs:wikihow~33815:20487 both ber=1e-06 gold=A pred=None ok=0 flips=1146 (6.6s) [479 new, 271 left]
+[HellaSwag] hs:wikihow~33815:20487 both ber=1e-05 gold=A pred=None ok=0 flips=11713 (11.2s) [480 new, 270 left]
+[HellaSwag] hs:activitynet~v_ndJqptBTxAY:7310 clean ber=clean gold=A pred=B ok=0 flips=0 (1.1s) [481 new, 269 left]
+[HellaSwag] hs:activitynet~v_ndJqptBTxAY:7310 both ber=1e-08 gold=A pred=B ok=0 flips=1 (1.3s) [482 new, 268 left]
+[HellaSwag] hs:activitynet~v_ndJqptBTxAY:7310 both ber=1e-07 gold=A pred=B ok=0 flips=16 (1.3s) [483 new, 267 left]
+[HellaSwag] hs:activitynet~v_ndJqptBTxAY:7310 both ber=1e-06 gold=A pred=None ok=0 flips=752 (6.3s) [484 new, 266 left]
+[HellaSwag] hs:activitynet~v_ndJqptBTxAY:7310 both ber=1e-05 gold=A pred=None ok=0 flips=7488 (10.1s) [485 new, 265 left]
+[HellaSwag] hs:wikihow~40508:24564 clean ber=clean gold=D pred=D ok=1 flips=0 (1.3s) [486 new, 264 left]
+[HellaSwag] hs:wikihow~40508:24564 both ber=1e-08 gold=D pred=D ok=1 flips=1 (1.5s) [487 new, 263 left]
+[HellaSwag] hs:wikihow~40508:24564 both ber=1e-07 gold=D pred=D ok=1 flips=10 (1.0s) [488 new, 262 left]
+[HellaSwag] hs:wikihow~40508:24564 both ber=1e-06 gold=D pred=None ok=0 flips=1240 (6.7s) [489 new, 261 left]
+[HellaSwag] hs:wikihow~40508:24564 both ber=1e-05 gold=D pred=None ok=0 flips=11821 (11.1s) [490 new, 260 left]
+[HellaSwag] hs:wikihow~33566:20330 clean ber=clean gold=A pred=A ok=1 flips=0 (1.2s) [491 new, 259 left]
+[HellaSwag] hs:wikihow~33566:20330 both ber=1e-08 gold=A pred=A ok=1 flips=1 (1.5s) [492 new, 258 left]
+[HellaSwag] hs:wikihow~33566:20330 both ber=1e-07 gold=A pred=None ok=0 flips=111 (5.8s) [493 new, 257 left]
+[HellaSwag] hs:wikihow~33566:20330 both ber=1e-06 gold=A pred=None ok=0 flips=1041 (6.7s) [494 new, 256 left]
+[HellaSwag] hs:wikihow~33566:20330 both ber=1e-05 gold=A pred=None ok=0 flips=10695 (11.1s) [495 new, 255 left]
+[HellaSwag] hs:wikihow~42237:25618 clean ber=clean gold=A pred=A ok=1 flips=0 (0.8s) [496 new, 254 left]
+[HellaSwag] hs:wikihow~42237:25618 both ber=1e-08 gold=A pred=A ok=1 flips=3 (1.0s) [497 new, 253 left]
+[HellaSwag] hs:wikihow~42237:25618 both ber=1e-07 gold=A pred=None ok=0 flips=116 (5.7s) [498 new, 252 left]
+[HellaSwag] hs:wikihow~42237:25618 both ber=1e-06 gold=A pred=None ok=0 flips=1116 (6.6s) [499 new, 251 left]
+[HellaSwag] hs:wikihow~42237:25618 both ber=1e-05 gold=A pred=None ok=0 flips=10735 (11.0s) [500 new, 250 left]
+[MMLU] mmlu:abstract_algebra:52 clean ber=clean gold=A pred=D ok=0 flips=0 (2.2s) [501 new, 249 left]
+[MMLU] mmlu:abstract_algebra:52 both ber=1e-08 gold=A pred=D ok=0 flips=2 (2.6s) [502 new, 248 left]
+[MMLU] mmlu:abstract_algebra:52 both ber=1e-07 gold=A pred=D ok=0 flips=33 (2.6s) [503 new, 247 left]
+[MMLU] mmlu:abstract_algebra:52 both ber=1e-06 gold=A pred=None ok=0 flips=649 (6.2s) [504 new, 246 left]
+[MMLU] mmlu:abstract_algebra:52 both ber=1e-05 gold=A pred=None ok=0 flips=6808 (9.8s) [505 new, 245 left]
+[MMLU] mmlu:anatomy:1 clean ber=clean gold=B pred=B ok=1 flips=0 (1.3s) [506 new, 244 left]
+[MMLU] mmlu:anatomy:1 both ber=1e-08 gold=B pred=B ok=1 flips=0 (1.6s) [507 new, 243 left]
+[MMLU] mmlu:anatomy:1 both ber=1e-07 gold=B pred=B ok=1 flips=16 (1.6s) [508 new, 242 left]
+[MMLU] mmlu:anatomy:1 both ber=1e-06 gold=B pred=B ok=1 flips=284 (2.5s) [509 new, 241 left]
+[MMLU] mmlu:anatomy:1 both ber=1e-05 gold=B pred=None ok=0 flips=7582 (10.0s) [510 new, 240 left]
+[MMLU] mmlu:astronomy:52 clean ber=clean gold=D pred=D ok=1 flips=0 (1.2s) [511 new, 239 left]
+[MMLU] mmlu:astronomy:52 both ber=1e-08 gold=D pred=D ok=1 flips=2 (1.4s) [512 new, 238 left]
+[MMLU] mmlu:astronomy:52 both ber=1e-07 gold=D pred=D ok=1 flips=8 (0.9s) [513 new, 237 left]
+[MMLU] mmlu:astronomy:52 both ber=1e-06 gold=D pred=None ok=0 flips=787 (6.2s) [514 new, 236 left]
+[MMLU] mmlu:astronomy:52 both ber=1e-05 gold=D pred=None ok=0 flips=7423 (10.1s) [515 new, 235 left]
+[MMLU] mmlu:business_ethics:32 clean ber=clean gold=D pred=B ok=0 flips=0 (1.4s) [516 new, 234 left]
+[MMLU] mmlu:business_ethics:32 both ber=1e-08 gold=D pred=B ok=0 flips=0 (1.6s) [517 new, 233 left]
+[MMLU] mmlu:business_ethics:32 both ber=1e-07 gold=D pred=B ok=0 flips=14 (1.6s) [518 new, 232 left]
+[MMLU] mmlu:business_ethics:32 both ber=1e-06 gold=D pred=None ok=0 flips=660 (6.2s) [519 new, 231 left]
+[MMLU] mmlu:business_ethics:32 both ber=1e-05 gold=D pred=None ok=0 flips=6711 (9.9s) [520 new, 230 left]
+[MMLU] mmlu:clinical_knowledge:43 clean ber=clean gold=B pred=B ok=1 flips=0 (0.9s) [521 new, 229 left]
+[MMLU] mmlu:clinical_knowledge:43 both ber=1e-08 gold=B pred=B ok=1 flips=2 (1.0s) [522 new, 228 left]
+[MMLU] mmlu:clinical_knowledge:43 both ber=1e-07 gold=B pred=B ok=1 flips=10 (1.1s) [523 new, 227 left]
+[MMLU] mmlu:clinical_knowledge:43 both ber=1e-06 gold=B pred=None ok=0 flips=687 (6.2s) [524 new, 226 left]
+[MMLU] mmlu:clinical_knowledge:43 both ber=1e-05 gold=B pred=None ok=0 flips=6590 (9.8s) [525 new, 225 left]
+[MMLU] mmlu:college_biology:92 clean ber=clean gold=B pred=B ok=1 flips=0 (1.0s) [526 new, 224 left]
+[MMLU] mmlu:college_biology:92 both ber=1e-08 gold=B pred=B ok=1 flips=0 (1.2s) [527 new, 223 left]
+[MMLU] mmlu:college_biology:92 both ber=1e-07 gold=B pred=B ok=1 flips=17 (1.2s) [528 new, 222 left]
+[MMLU] mmlu:college_biology:92 both ber=1e-06 gold=B pred=B ok=1 flips=91 (1.0s) [529 new, 221 left]
+[MMLU] mmlu:college_biology:92 both ber=1e-05 gold=B pred=None ok=0 flips=6566 (9.8s) [530 new, 220 left]
+[MMLU] mmlu:college_chemistry:85 clean ber=clean gold=D pred=C ok=0 flips=0 (4.6s) [531 new, 219 left]
+[MMLU] mmlu:college_chemistry:85 both ber=1e-08 gold=D pred=C ok=0 flips=10 (5.5s) [532 new, 218 left]
+[MMLU] mmlu:college_chemistry:85 both ber=1e-07 gold=D pred=C ok=0 flips=108 (5.6s) [533 new, 217 left]
+[MMLU] mmlu:college_chemistry:85 both ber=1e-06 gold=D pred=None ok=0 flips=1017 (6.6s) [534 new, 216 left]
+[MMLU] mmlu:college_chemistry:85 both ber=1e-05 gold=D pred=None ok=0 flips=10626 (11.0s) [535 new, 215 left]
+[MMLU] mmlu:college_computer_science:90 clean ber=clean gold=C pred=C ok=1 flips=0 (1.6s) [536 new, 214 left]
+[MMLU] mmlu:college_computer_science:90 both ber=1e-08 gold=C pred=C ok=1 flips=4 (1.9s) [537 new, 213 left]
+[MMLU] mmlu:college_computer_science:90 both ber=1e-07 gold=C pred=C ok=1 flips=26 (1.9s) [538 new, 212 left]
+[MMLU] mmlu:college_computer_science:90 both ber=1e-06 gold=C pred=None ok=0 flips=982 (6.5s) [539 new, 211 left]
+[MMLU] mmlu:college_computer_science:90 both ber=1e-05 gold=C pred=None ok=0 flips=10150 (10.9s) [540 new, 210 left]
+[MMLU] mmlu:college_mathematics:65 clean ber=clean gold=D pred=D ok=1 flips=0 (3.3s) [541 new, 209 left]
+[MMLU] mmlu:college_mathematics:65 both ber=1e-08 gold=D pred=D ok=1 flips=4 (3.2s) [542 new, 208 left]
+[MMLU] mmlu:college_mathematics:65 both ber=1e-07 gold=D pred=D ok=1 flips=25 (2.0s) [543 new, 207 left]
+[MMLU] mmlu:college_mathematics:65 both ber=1e-06 gold=D pred=None ok=0 flips=751 (6.3s) [544 new, 206 left]
+[MMLU] mmlu:college_mathematics:65 both ber=1e-05 gold=D pred=None ok=0 flips=7429 (10.1s) [545 new, 205 left]
+[MMLU] mmlu:college_medicine:135 clean ber=clean gold=A pred=A ok=1 flips=0 (0.8s) [546 new, 204 left]
+[MMLU] mmlu:college_medicine:135 both ber=1e-08 gold=A pred=A ok=1 flips=2 (1.0s) [547 new, 203 left]
+[MMLU] mmlu:college_medicine:135 both ber=1e-07 gold=A pred=A ok=1 flips=11 (1.0s) [548 new, 202 left]
+[MMLU] mmlu:college_medicine:135 both ber=1e-06 gold=A pred=None ok=0 flips=128 (1.4s) [549 new, 201 left]
+[MMLU] mmlu:college_medicine:135 both ber=1e-05 gold=A pred=None ok=0 flips=6523 (9.7s) [550 new, 200 left]
+[MMLU] mmlu:college_physics:6 clean ber=clean gold=D pred=D ok=1 flips=0 (1.4s) [551 new, 199 left]
+[MMLU] mmlu:college_physics:6 both ber=1e-08 gold=D pred=D ok=1 flips=1 (1.6s) [552 new, 198 left]
+[MMLU] mmlu:college_physics:6 both ber=1e-07 gold=D pred=D ok=1 flips=19 (2.0s) [553 new, 197 left]
+[MMLU] mmlu:college_physics:6 both ber=1e-06 gold=D pred=None ok=0 flips=726 (6.3s) [554 new, 196 left]
+[MMLU] mmlu:college_physics:6 both ber=1e-05 gold=D pred=None ok=0 flips=7794 (10.4s) [555 new, 195 left]
+[MMLU] mmlu:computer_security:96 clean ber=clean gold=A pred=A ok=1 flips=0 (1.0s) [556 new, 194 left]
+[MMLU] mmlu:computer_security:96 both ber=1e-08 gold=A pred=A ok=1 flips=1 (1.2s) [557 new, 193 left]
+[MMLU] mmlu:computer_security:96 both ber=1e-07 gold=A pred=A ok=1 flips=11 (1.2s) [558 new, 192 left]
+[MMLU] mmlu:computer_security:96 both ber=1e-06 gold=A pred=A ok=1 flips=150 (1.6s) [559 new, 191 left]
+[MMLU] mmlu:computer_security:96 both ber=1e-05 gold=A pred=None ok=0 flips=7159 (9.9s) [560 new, 190 left]
+[MMLU] mmlu:conceptual_physics:3 clean ber=clean gold=B pred=B ok=1 flips=0 (1.5s) [561 new, 189 left]
+[MMLU] mmlu:conceptual_physics:3 both ber=1e-08 gold=B pred=B ok=1 flips=4 (1.8s) [562 new, 188 left]
+[MMLU] mmlu:conceptual_physics:3 both ber=1e-07 gold=B pred=B ok=1 flips=9 (1.1s) [563 new, 187 left]
+[MMLU] mmlu:conceptual_physics:3 both ber=1e-06 gold=B pred=B ok=1 flips=135 (1.5s) [564 new, 186 left]
+[MMLU] mmlu:conceptual_physics:3 both ber=1e-05 gold=B pred=None ok=0 flips=6679 (9.7s) [565 new, 185 left]
+[MMLU] mmlu:econometrics:31 clean ber=clean gold=D pred=B ok=0 flips=0 (2.9s) [566 new, 184 left]
+[MMLU] mmlu:econometrics:31 both ber=1e-08 gold=D pred=B ok=0 flips=7 (2.9s) [567 new, 183 left]
+[MMLU] mmlu:econometrics:31 both ber=1e-07 gold=D pred=B ok=0 flips=63 (3.1s) [568 new, 182 left]
+[MMLU] mmlu:econometrics:31 both ber=1e-06 gold=D pred=None ok=0 flips=103 (0.8s) [569 new, 181 left]
+[MMLU] mmlu:econometrics:31 both ber=1e-05 gold=D pred=None ok=0 flips=10231 (10.8s) [570 new, 180 left]
+[MMLU] mmlu:electrical_engineering:4 clean ber=clean gold=C pred=C ok=1 flips=0 (0.8s) [571 new, 179 left]
+[MMLU] mmlu:electrical_engineering:4 both ber=1e-08 gold=C pred=C ok=1 flips=1 (0.9s) [572 new, 178 left]
+[MMLU] mmlu:electrical_engineering:4 both ber=1e-07 gold=C pred=C ok=1 flips=7 (0.8s) [573 new, 177 left]
+[MMLU] mmlu:electrical_engineering:4 both ber=1e-06 gold=C pred=C ok=1 flips=89 (0.9s) [574 new, 176 left]
+[MMLU] mmlu:electrical_engineering:4 both ber=1e-05 gold=C pred=None ok=0 flips=6643 (9.8s) [575 new, 175 left]
+[MMLU] mmlu:elementary_mathematics:139 clean ber=clean gold=C pred=C ok=1 flips=0 (0.9s) [576 new, 174 left]
+[MMLU] mmlu:elementary_mathematics:139 both ber=1e-08 gold=C pred=C ok=1 flips=2 (1.1s) [577 new, 173 left]
+[MMLU] mmlu:elementary_mathematics:139 both ber=1e-07 gold=C pred=C ok=1 flips=9 (1.1s) [578 new, 172 left]
+[MMLU] mmlu:elementary_mathematics:139 both ber=1e-06 gold=C pred=C ok=1 flips=88 (0.8s) [579 new, 171 left]
+[MMLU] mmlu:elementary_mathematics:139 both ber=1e-05 gold=C pred=None ok=0 flips=7167 (10.0s) [580 new, 170 left]
+[MMLU] mmlu:formal_logic:30 clean ber=clean gold=B pred=B ok=1 flips=0 (1.3s) [581 new, 169 left]
+[MMLU] mmlu:formal_logic:30 both ber=1e-08 gold=B pred=B ok=1 flips=2 (1.5s) [582 new, 168 left]
+[MMLU] mmlu:formal_logic:30 both ber=1e-07 gold=B pred=B ok=1 flips=27 (1.5s) [583 new, 167 left]
+[MMLU] mmlu:formal_logic:30 both ber=1e-06 gold=B pred=None ok=0 flips=882 (6.4s) [584 new, 166 left]
+[MMLU] mmlu:formal_logic:30 both ber=1e-05 gold=B pred=None ok=0 flips=8940 (10.4s) [585 new, 165 left]
+[MMLU] mmlu:global_facts:20 clean ber=clean gold=A pred=A ok=1 flips=0 (1.4s) [586 new, 164 left]
+[MMLU] mmlu:global_facts:20 both ber=1e-08 gold=A pred=A ok=1 flips=1 (1.7s) [587 new, 163 left]
+[MMLU] mmlu:global_facts:20 both ber=1e-07 gold=A pred=A ok=1 flips=19 (1.7s) [588 new, 162 left]
+[MMLU] mmlu:global_facts:20 both ber=1e-06 gold=A pred=None ok=0 flips=681 (6.2s) [589 new, 161 left]
+[MMLU] mmlu:global_facts:20 both ber=1e-05 gold=A pred=None ok=0 flips=6697 (9.7s) [590 new, 160 left]
+[MMLU] mmlu:high_school_biology:138 clean ber=clean gold=C pred=C ok=1 flips=0 (0.9s) [591 new, 159 left]
+[MMLU] mmlu:high_school_biology:138 both ber=1e-08 gold=C pred=C ok=1 flips=1 (1.1s) [592 new, 158 left]
+[MMLU] mmlu:high_school_biology:138 both ber=1e-07 gold=C pred=C ok=1 flips=15 (1.3s) [593 new, 157 left]
+[MMLU] mmlu:high_school_biology:138 both ber=1e-06 gold=C pred=C ok=1 flips=142 (1.6s) [594 new, 156 left]
+[MMLU] mmlu:high_school_biology:138 both ber=1e-05 gold=C pred=None ok=0 flips=6704 (9.8s) [595 new, 155 left]
+[MMLU] mmlu:high_school_chemistry:6 clean ber=clean gold=C pred=C ok=1 flips=0 (0.9s) [596 new, 154 left]
+[MMLU] mmlu:high_school_chemistry:6 both ber=1e-08 gold=C pred=C ok=1 flips=1 (1.1s) [597 new, 153 left]
+[MMLU] mmlu:high_school_chemistry:6 both ber=1e-07 gold=C pred=C ok=1 flips=10 (1.2s) [598 new, 152 left]
+[MMLU] mmlu:high_school_chemistry:6 both ber=1e-06 gold=C pred=C ok=1 flips=90 (1.2s) [599 new, 151 left]
+[MMLU] mmlu:high_school_chemistry:6 both ber=1e-05 gold=C pred=None ok=0 flips=6604 (9.7s) [600 new, 150 left]
+[MMLU] mmlu:high_school_computer_science:14 clean ber=clean gold=C pred=C ok=1 flips=0 (1.3s) [601 new, 149 left]
+[MMLU] mmlu:high_school_computer_science:14 both ber=1e-08 gold=C pred=C ok=1 flips=3 (1.0s) [602 new, 148 left]
+[MMLU] mmlu:high_school_computer_science:14 both ber=1e-07 gold=C pred=C ok=1 flips=25 (1.5s) [603 new, 147 left]
+[MMLU] mmlu:high_school_computer_science:14 both ber=1e-06 gold=C pred=C ok=1 flips=265 (2.6s) [604 new, 146 left]
+[MMLU] mmlu:high_school_computer_science:14 both ber=1e-05 gold=C pred=None ok=0 flips=7535 (10.1s) [605 new, 145 left]
+[MMLU] mmlu:high_school_european_history:24 clean ber=clean gold=D pred=D ok=1 flips=0 (1.4s) [606 new, 144 left]
+[MMLU] mmlu:high_school_european_history:24 both ber=1e-08 gold=D pred=D ok=1 flips=2 (1.8s) [607 new, 143 left]
+[MMLU] mmlu:high_school_european_history:24 both ber=1e-07 gold=D pred=None ok=0 flips=144 (5.8s) [608 new, 142 left]
+[MMLU] mmlu:high_school_european_history:24 both ber=1e-06 gold=D pred=None ok=0 flips=1357 (6.8s) [609 new, 141 left]
+[MMLU] mmlu:high_school_european_history:24 both ber=1e-05 gold=D pred=None ok=0 flips=13256 (11.5s) [610 new, 140 left]
+[MMLU] mmlu:high_school_geography:146 clean ber=clean gold=C pred=C ok=1 flips=0 (1.1s) [611 new, 139 left]
+[MMLU] mmlu:high_school_geography:146 both ber=1e-08 gold=C pred=C ok=1 flips=1 (1.3s) [612 new, 138 left]
+[MMLU] mmlu:high_school_geography:146 both ber=1e-07 gold=C pred=None ok=0 flips=64 (5.6s) [613 new, 137 left]
+[MMLU] mmlu:high_school_geography:146 both ber=1e-06 gold=C pred=None ok=0 flips=723 (6.2s) [614 new, 136 left]
+[MMLU] mmlu:high_school_geography:146 both ber=1e-05 gold=C pred=None ok=0 flips=7087 (9.9s) [615 new, 135 left]
+[MMLU] mmlu:high_school_government_and_politics:79 clean ber=clean gold=A pred=A ok=1 flips=0 (1.4s) [616 new, 134 left]
+[MMLU] mmlu:high_school_government_and_politics:79 both ber=1e-08 gold=A pred=A ok=1 flips=2 (1.7s) [617 new, 133 left]
+[MMLU] mmlu:high_school_government_and_politics:79 both ber=1e-07 gold=A pred=A ok=1 flips=24 (1.8s) [618 new, 132 left]
+[MMLU] mmlu:high_school_government_and_politics:79 both ber=1e-06 gold=A pred=A ok=1 flips=128 (1.4s) [619 new, 131 left]
+[MMLU] mmlu:high_school_government_and_politics:79 both ber=1e-05 gold=A pred=None ok=0 flips=6638 (9.6s) [620 new, 130 left]
+[MMLU] mmlu:high_school_macroeconomics:284 clean ber=clean gold=C pred=B ok=0 flips=0 (0.9s) [621 new, 129 left]
+[MMLU] mmlu:high_school_macroeconomics:284 both ber=1e-08 gold=C pred=B ok=0 flips=1 (1.1s) [622 new, 128 left]
+[MMLU] mmlu:high_school_macroeconomics:284 both ber=1e-07 gold=C pred=B ok=0 flips=11 (1.1s) [623 new, 127 left]
+[MMLU] mmlu:high_school_macroeconomics:284 both ber=1e-06 gold=C pred=None ok=0 flips=787 (6.2s) [624 new, 126 left]
+[MMLU] mmlu:high_school_macroeconomics:284 both ber=1e-05 gold=C pred=None ok=0 flips=7648 (10.1s) [625 new, 125 left]
+[MMLU] mmlu:high_school_mathematics:125 clean ber=clean gold=D pred=D ok=1 flips=0 (3.2s) [626 new, 124 left]
+[MMLU] mmlu:high_school_mathematics:125 both ber=1e-08 gold=D pred=D ok=1 flips=2 (3.9s) [627 new, 123 left]
+[MMLU] mmlu:high_school_mathematics:125 both ber=1e-07 gold=D pred=D ok=1 flips=65 (4.4s) [628 new, 122 left]
+[MMLU] mmlu:high_school_mathematics:125 both ber=1e-06 gold=D pred=None ok=0 flips=639 (6.1s) [629 new, 121 left]
+[MMLU] mmlu:high_school_mathematics:125 both ber=1e-05 gold=D pred=None ok=0 flips=6623 (9.7s) [630 new, 120 left]
+[MMLU] mmlu:high_school_microeconomics:212 clean ber=clean gold=D pred=D ok=1 flips=0 (1.1s) [631 new, 119 left]
+[MMLU] mmlu:high_school_microeconomics:212 both ber=1e-08 gold=D pred=D ok=1 flips=1 (1.3s) [632 new, 118 left]
+[MMLU] mmlu:high_school_microeconomics:212 both ber=1e-07 gold=D pred=D ok=1 flips=15 (1.3s) [633 new, 117 left]
+[MMLU] mmlu:high_school_microeconomics:212 both ber=1e-06 gold=D pred=None ok=0 flips=698 (6.1s) [634 new, 116 left]
+[MMLU] mmlu:high_school_microeconomics:212 both ber=1e-05 gold=D pred=None ok=0 flips=7286 (9.9s) [635 new, 115 left]
+[MMLU] mmlu:high_school_physics:130 clean ber=clean gold=D pred=D ok=1 flips=0 (1.1s) [636 new, 114 left]
+[MMLU] mmlu:high_school_physics:130 both ber=1e-08 gold=D pred=D ok=1 flips=3 (1.4s) [637 new, 113 left]
+[MMLU] mmlu:high_school_physics:130 both ber=1e-07 gold=D pred=D ok=1 flips=19 (2.0s) [638 new, 112 left]
+[MMLU] mmlu:high_school_physics:130 both ber=1e-06 gold=D pred=D ok=1 flips=184 (1.8s) [639 new, 111 left]
+[MMLU] mmlu:high_school_physics:130 both ber=1e-05 gold=D pred=None ok=0 flips=7808 (10.1s) [640 new, 110 left]
+[MMLU] mmlu:high_school_psychology:71 clean ber=clean gold=D pred=D ok=1 flips=0 (0.9s) [641 new, 109 left]
+[MMLU] mmlu:high_school_psychology:71 both ber=1e-08 gold=D pred=D ok=1 flips=0 (1.1s) [642 new, 108 left]
+[MMLU] mmlu:high_school_psychology:71 both ber=1e-07 gold=D pred=D ok=1 flips=10 (1.1s) [643 new, 107 left]
+[MMLU] mmlu:high_school_psychology:71 both ber=1e-06 gold=D pred=None ok=0 flips=679 (6.1s) [644 new, 106 left]
+[MMLU] mmlu:high_school_psychology:71 both ber=1e-05 gold=D pred=None ok=0 flips=6805 (9.7s) [645 new, 105 left]
+[MMLU] mmlu:high_school_statistics:75 clean ber=clean gold=B pred=B ok=1 flips=0 (0.8s) [646 new, 104 left]
+[MMLU] mmlu:high_school_statistics:75 both ber=1e-08 gold=B pred=B ok=1 flips=0 (1.0s) [647 new, 103 left]
+[MMLU] mmlu:high_school_statistics:75 both ber=1e-07 gold=B pred=B ok=1 flips=10 (1.0s) [648 new, 102 left]
+[MMLU] mmlu:high_school_statistics:75 both ber=1e-06 gold=B pred=None ok=0 flips=821 (6.3s) [649 new, 101 left]
+[MMLU] mmlu:high_school_statistics:75 both ber=1e-05 gold=B pred=None ok=0 flips=8332 (10.3s) [650 new, 100 left]
+[MMLU] mmlu:high_school_us_history:137 clean ber=clean gold=C pred=C ok=1 flips=0 (1.0s) [651 new, 99 left]
+[MMLU] mmlu:high_school_us_history:137 both ber=1e-08 gold=C pred=C ok=1 flips=3 (1.1s) [652 new, 98 left]
+[MMLU] mmlu:high_school_us_history:137 both ber=1e-07 gold=C pred=None ok=0 flips=33 (1.3s) [653 new, 97 left]
+[MMLU] mmlu:high_school_us_history:137 both ber=1e-06 gold=C pred=C ok=1 flips=269 (1.7s) [654 new, 96 left]
+[MMLU] mmlu:high_school_us_history:137 both ber=1e-05 gold=C pred=None ok=0 flips=12656 (11.3s) [655 new, 95 left]
+[MMLU] mmlu:high_school_world_history:13 clean ber=clean gold=A pred=A ok=1 flips=0 (1.5s) [656 new, 94 left]
+[MMLU] mmlu:high_school_world_history:13 both ber=1e-08 gold=A pred=A ok=1 flips=3 (1.8s) [657 new, 93 left]
+[MMLU] mmlu:high_school_world_history:13 both ber=1e-07 gold=A pred=A ok=1 flips=36 (1.9s) [658 new, 92 left]
+[MMLU] mmlu:high_school_world_history:13 both ber=1e-06 gold=A pred=None ok=0 flips=1048 (6.7s) [659 new, 91 left]
+[MMLU] mmlu:high_school_world_history:13 both ber=1e-05 gold=A pred=None ok=0 flips=10514 (11.0s) [660 new, 90 left]
+[MMLU] mmlu:human_aging:63 clean ber=clean gold=B pred=B ok=1 flips=0 (1.2s) [661 new, 89 left]
+[MMLU] mmlu:human_aging:63 both ber=1e-08 gold=B pred=B ok=1 flips=1 (1.5s) [662 new, 88 left]
+[MMLU] mmlu:human_aging:63 both ber=1e-07 gold=B pred=B ok=1 flips=23 (1.5s) [663 new, 87 left]
+[MMLU] mmlu:human_aging:63 both ber=1e-06 gold=B pred=None ok=0 flips=651 (6.3s) [664 new, 86 left]
+[MMLU] mmlu:human_aging:63 both ber=1e-05 gold=B pred=None ok=0 flips=6808 (10.1s) [665 new, 85 left]
+[MMLU] mmlu:human_sexuality:80 clean ber=clean gold=D pred=D ok=1 flips=0 (1.0s) [666 new, 84 left]
+[MMLU] mmlu:human_sexuality:80 both ber=1e-08 gold=D pred=D ok=1 flips=0 (1.2s) [667 new, 83 left]
+[MMLU] mmlu:human_sexuality:80 both ber=1e-07 gold=D pred=D ok=1 flips=16 (1.2s) [668 new, 82 left]
+[MMLU] mmlu:human_sexuality:80 both ber=1e-06 gold=D pred=D ok=1 flips=77 (1.3s) [669 new, 81 left]
+[MMLU] mmlu:human_sexuality:80 both ber=1e-05 gold=D pred=None ok=0 flips=6389 (10.1s) [670 new, 80 left]
+[MMLU] mmlu:international_law:111 clean ber=clean gold=B pred=C ok=0 flips=0 (1.6s) [671 new, 79 left]
+[MMLU] mmlu:international_law:111 both ber=1e-08 gold=B pred=C ok=0 flips=5 (1.9s) [672 new, 78 left]
+[MMLU] mmlu:international_law:111 both ber=1e-07 gold=B pred=None ok=0 flips=76 (6.1s) [673 new, 77 left]
+[MMLU] mmlu:international_law:111 both ber=1e-06 gold=B pred=C ok=0 flips=729 (6.8s) [674 new, 76 left]
+[MMLU] mmlu:international_law:111 both ber=1e-05 gold=B pred=None ok=0 flips=7295 (10.2s) [675 new, 75 left]
+[MMLU] mmlu:jurisprudence:32 clean ber=clean gold=A pred=A ok=1 flips=0 (0.8s) [676 new, 74 left]
+[MMLU] mmlu:jurisprudence:32 both ber=1e-08 gold=A pred=A ok=1 flips=2 (1.0s) [677 new, 73 left]
+[MMLU] mmlu:jurisprudence:32 both ber=1e-07 gold=A pred=None ok=0 flips=72 (5.8s) [678 new, 72 left]
+[MMLU] mmlu:jurisprudence:32 both ber=1e-06 gold=A pred=None ok=0 flips=706 (6.4s) [679 new, 71 left]
+[MMLU] mmlu:jurisprudence:32 both ber=1e-05 gold=A pred=None ok=0 flips=7294 (10.1s) [680 new, 70 left]
+[MMLU] mmlu:logical_fallacies:103 clean ber=clean gold=D pred=D ok=1 flips=0 (1.2s) [681 new, 69 left]
+[MMLU] mmlu:logical_fallacies:103 both ber=1e-08 gold=D pred=D ok=1 flips=1 (1.4s) [682 new, 68 left]
+[MMLU] mmlu:logical_fallacies:103 both ber=1e-07 gold=D pred=D ok=1 flips=18 (1.4s) [683 new, 67 left]
+[MMLU] mmlu:logical_fallacies:103 both ber=1e-06 gold=D pred=D ok=1 flips=152 (1.6s) [684 new, 66 left]
+[MMLU] mmlu:logical_fallacies:103 both ber=1e-05 gold=D pred=None ok=0 flips=7039 (10.0s) [685 new, 65 left]
+[MMLU] mmlu:machine_learning:51 clean ber=clean gold=A pred=D ok=0 flips=0 (2.2s) [686 new, 64 left]
+[MMLU] mmlu:machine_learning:51 both ber=1e-08 gold=A pred=D ok=0 flips=2 (2.6s) [687 new, 63 left]
+[MMLU] mmlu:machine_learning:51 both ber=1e-07 gold=A pred=D ok=0 flips=20 (2.7s) [688 new, 62 left]
+[MMLU] mmlu:machine_learning:51 both ber=1e-06 gold=A pred=D ok=0 flips=335 (3.3s) [689 new, 61 left]
+[MMLU] mmlu:machine_learning:51 both ber=1e-05 gold=A pred=None ok=0 flips=7193 (10.0s) [690 new, 60 left]
+[MMLU] mmlu:management:46 clean ber=clean gold=B pred=B ok=1 flips=0 (0.9s) [691 new, 59 left]
+[MMLU] mmlu:management:46 both ber=1e-08 gold=B pred=B ok=1 flips=1 (1.0s) [692 new, 58 left]
+[MMLU] mmlu:management:46 both ber=1e-07 gold=B pred=B ok=1 flips=10 (1.1s) [693 new, 57 left]
+[MMLU] mmlu:management:46 both ber=1e-06 gold=B pred=None ok=0 flips=107 (1.3s) [694 new, 56 left]
+[MMLU] mmlu:management:46 both ber=1e-05 gold=B pred=None ok=0 flips=1547 (2.6s) [695 new, 55 left]
+[MMLU] mmlu:marketing:51 clean ber=clean gold=B pred=B ok=1 flips=0 (0.9s) [696 new, 54 left]
+[MMLU] mmlu:marketing:51 both ber=1e-08 gold=B pred=B ok=1 flips=1 (1.1s) [697 new, 53 left]
+[MMLU] mmlu:marketing:51 both ber=1e-07 gold=B pred=B ok=1 flips=15 (0.9s) [698 new, 52 left]
+[MMLU] mmlu:marketing:51 both ber=1e-06 gold=B pred=B ok=1 flips=89 (1.1s) [699 new, 51 left]
+[MMLU] mmlu:marketing:51 both ber=1e-05 gold=B pred=None ok=0 flips=6885 (9.8s) [700 new, 50 left]
+[MMLU] mmlu:medical_genetics:84 clean ber=clean gold=C pred=C ok=1 flips=0 (1.2s) [701 new, 49 left]
+[MMLU] mmlu:medical_genetics:84 both ber=1e-08 gold=C pred=C ok=1 flips=7 (1.4s) [702 new, 48 left]
+[MMLU] mmlu:medical_genetics:84 both ber=1e-07 gold=C pred=C ok=1 flips=16 (1.7s) [703 new, 47 left]
+[MMLU] mmlu:medical_genetics:84 both ber=1e-06 gold=C pred=None ok=0 flips=689 (6.4s) [704 new, 46 left]
+[MMLU] mmlu:medical_genetics:84 both ber=1e-05 gold=C pred=None ok=0 flips=7070 (9.9s) [705 new, 45 left]
+[MMLU] mmlu:miscellaneous:290 clean ber=clean gold=D pred=D ok=1 flips=0 (1.5s) [706 new, 44 left]
+[MMLU] mmlu:miscellaneous:290 both ber=1e-08 gold=D pred=D ok=1 flips=1 (1.8s) [707 new, 43 left]
+[MMLU] mmlu:miscellaneous:290 both ber=1e-07 gold=D pred=D ok=1 flips=7 (1.8s) [708 new, 42 left]
+[MMLU] mmlu:miscellaneous:290 both ber=1e-06 gold=D pred=D ok=1 flips=149 (1.8s) [709 new, 41 left]
+[MMLU] mmlu:miscellaneous:290 both ber=1e-05 gold=D pred=None ok=0 flips=6410 (9.6s) [710 new, 40 left]
+[MMLU] mmlu:moral_disputes:217 clean ber=clean gold=A pred=A ok=1 flips=0 (1.0s) [711 new, 39 left]
+[MMLU] mmlu:moral_disputes:217 both ber=1e-08 gold=A pred=A ok=1 flips=2 (1.2s) [712 new, 38 left]
+[MMLU] mmlu:moral_disputes:217 both ber=1e-07 gold=A pred=A ok=1 flips=13 (1.5s) [713 new, 37 left]
+[MMLU] mmlu:moral_disputes:217 both ber=1e-06 gold=A pred=None ok=0 flips=634 (6.2s) [714 new, 36 left]
+[MMLU] mmlu:moral_disputes:217 both ber=1e-05 gold=A pred=None ok=0 flips=6682 (9.7s) [715 new, 35 left]
+[MMLU] mmlu:moral_scenarios:245 clean ber=clean gold=B pred=B ok=1 flips=0 (1.6s) [716 new, 34 left]
+[MMLU] mmlu:moral_scenarios:245 both ber=1e-08 gold=B pred=B ok=1 flips=4 (1.9s) [717 new, 33 left]
+[MMLU] mmlu:moral_scenarios:245 both ber=1e-07 gold=B pred=None ok=0 flips=72 (5.7s) [718 new, 32 left]
+[MMLU] mmlu:moral_scenarios:245 both ber=1e-06 gold=B pred=None ok=0 flips=798 (6.5s) [719 new, 31 left]
+[MMLU] mmlu:moral_scenarios:245 both ber=1e-05 gold=B pred=None ok=0 flips=8174 (10.3s) [720 new, 30 left]
+[MMLU] mmlu:nutrition:223 clean ber=clean gold=B pred=B ok=1 flips=0 (1.3s) [721 new, 29 left]
+[MMLU] mmlu:nutrition:223 both ber=1e-08 gold=B pred=B ok=1 flips=3 (2.0s) [722 new, 28 left]
+[MMLU] mmlu:nutrition:223 both ber=1e-07 gold=B pred=B ok=1 flips=24 (1.9s) [723 new, 27 left]
+[MMLU] mmlu:nutrition:223 both ber=1e-06 gold=B pred=None ok=0 flips=800 (6.4s) [724 new, 26 left]
+[MMLU] mmlu:nutrition:223 both ber=1e-05 gold=B pred=None ok=0 flips=7614 (10.1s) [725 new, 25 left]
+[MMLU] mmlu:philosophy:62 clean ber=clean gold=A pred=A ok=1 flips=0 (0.7s) [726 new, 24 left]
+[MMLU] mmlu:philosophy:62 both ber=1e-08 gold=A pred=A ok=1 flips=0 (0.9s) [727 new, 23 left]
+[MMLU] mmlu:philosophy:62 both ber=1e-07 gold=A pred=A ok=1 flips=8 (0.9s) [728 new, 22 left]
+[MMLU] mmlu:philosophy:62 both ber=1e-06 gold=A pred=None ok=0 flips=674 (6.2s) [729 new, 21 left]
+[MMLU] mmlu:philosophy:62 both ber=1e-05 gold=A pred=None ok=0 flips=6687 (9.7s) [730 new, 20 left]
+[MMLU] mmlu:prehistory:15 clean ber=clean gold=D pred=D ok=1 flips=0 (1.1s) [731 new, 19 left]
+[MMLU] mmlu:prehistory:15 both ber=1e-08 gold=D pred=D ok=1 flips=0 (1.3s) [732 new, 18 left]
+[MMLU] mmlu:prehistory:15 both ber=1e-07 gold=D pred=D ok=1 flips=8 (1.0s) [733 new, 17 left]
+[MMLU] mmlu:prehistory:15 both ber=1e-06 gold=D pred=None ok=0 flips=715 (6.2s) [734 new, 16 left]
+[MMLU] mmlu:prehistory:15 both ber=1e-05 gold=D pred=None ok=0 flips=7215 (9.9s) [735 new, 15 left]
+[MMLU] mmlu:professional_accounting:64 clean ber=clean gold=B pred=A ok=0 flips=0 (3.4s) [736 new, 14 left]
+[MMLU] mmlu:professional_accounting:64 both ber=1e-08 gold=B pred=A ok=0 flips=4 (4.1s) [737 new, 13 left]
+[MMLU] mmlu:professional_accounting:64 both ber=1e-07 gold=B pred=A ok=0 flips=59 (4.4s) [738 new, 12 left]
+[MMLU] mmlu:professional_accounting:64 both ber=1e-06 gold=B pred=None ok=0 flips=917 (6.5s) [739 new, 11 left]
+[MMLU] mmlu:professional_accounting:64 both ber=1e-05 gold=B pred=None ok=0 flips=9393 (10.7s) [740 new, 10 left]
+[MMLU] mmlu:professional_law:1477 clean ber=clean gold=C pred=A ok=0 flips=0 (1.2s) [741 new, 9 left]
+[MMLU] mmlu:professional_law:1477 both ber=1e-08 gold=C pred=A ok=0 flips=2 (1.5s) [742 new, 8 left]
+[MMLU] mmlu:professional_law:1477 both ber=1e-07 gold=C pred=A ok=0 flips=18 (1.4s) [743 new, 7 left]
+[MMLU] mmlu:professional_law:1477 both ber=1e-06 gold=C pred=None ok=0 flips=1092 (6.8s) [744 new, 6 left]
+[MMLU] mmlu:professional_law:1477 both ber=1e-05 gold=C pred=None ok=0 flips=10223 (11.0s) [745 new, 5 left]
+[MMLU] mmlu:professional_medicine:142 clean ber=clean gold=D pred=C ok=0 flips=0 (1.8s) [746 new, 4 left]
+[MMLU] mmlu:professional_medicine:142 both ber=1e-08 gold=D pred=C ok=0 flips=2 (2.1s) [747 new, 3 left]
+[MMLU] mmlu:professional_medicine:142 both ber=1e-07 gold=D pred=A ok=0 flips=35 (3.0s) [748 new, 2 left]
+[MMLU] mmlu:professional_medicine:142 both ber=1e-06 gold=D pred=B ok=0 flips=69 (0.6s) [749 new, 1 left]
+[MMLU] mmlu:professional_medicine:142 both ber=1e-05 gold=D pred=None ok=0 flips=8585 (11.2s) [750 new, 0 left]
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/summary_bench.csv
+done 750 new trials -> /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/shards/single/trials.jsonl
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/summary_6.csv
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/summary_6.md
+[2026-09-10 13:36:14] INFO __init__.py:3595: maxp pruned
+[2026-09-10 13:36:14] INFO __init__.py:3595: cmap pruned
+[2026-09-10 13:36:14] INFO __init__.py:3579: kern dropped
+[2026-09-10 13:36:14] INFO __init__.py:3595: post pruned
+[2026-09-10 13:36:14] INFO __init__.py:3579: FFTM dropped
+[2026-09-10 13:36:14] INFO __init__.py:3595: GPOS pruned
+[2026-09-10 13:36:14] INFO __init__.py:3595: GSUB pruned
+[2026-09-10 13:36:14] INFO __init__.py:3595: glyf pruned
+[2026-09-10 13:36:14] INFO __init__.py:3635: Added gid0 to subset
+[2026-09-10 13:36:14] INFO __init__.py:3643: Added first four glyphs to subset
+[2026-09-10 13:36:14] INFO __init__.py:3661: Closing glyph list over 'GSUB': 9 glyphs before
+[2026-09-10 13:36:14] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'B', 'C', 'E', 'R', 'n', 'nonmarkingreturn', 'space']
+[2026-09-10 13:36:14] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 37, 38, 40, 53, 81]
+[2026-09-10 13:36:14] INFO __init__.py:3667: Closed glyph list over 'GSUB': 9 glyphs after
+[2026-09-10 13:36:14] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'B', 'C', 'E', 'R', 'n', 'nonmarkingreturn', 'space']
+[2026-09-10 13:36:14] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 37, 38, 40, 53, 81]
+[2026-09-10 13:36:14] INFO __init__.py:3708: Closing glyph list over 'glyf': 9 glyphs before
+[2026-09-10 13:36:14] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'B', 'C', 'E', 'R', 'n', 'nonmarkingreturn', 'space']
+[2026-09-10 13:36:14] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 37, 38, 40, 53, 81]
+[2026-09-10 13:36:14] INFO __init__.py:3714: Closed glyph list over 'glyf': 9 glyphs after
+[2026-09-10 13:36:14] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'B', 'C', 'E', 'R', 'n', 'nonmarkingreturn', 'space']
+[2026-09-10 13:36:14] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 37, 38, 40, 53, 81]
+[2026-09-10 13:36:14] INFO __init__.py:3767: Retaining 9 glyphs
+[2026-09-10 13:36:14] INFO __init__.py:3777: head subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: hhea subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: maxp subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: OS/2 subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3788: hmtx subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3788: cmap subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3777: fpgm subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: prep subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: cvt  subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: loca subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3788: post subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3777: gasp subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3788: GDEF subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3788: GPOS subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3788: GSUB subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3777: name subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3788: glyf subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3847: head pruned
+[2026-09-10 13:36:14] INFO __init__.py:3814: OS/2 Unicode ranges pruned: [0]
+[2026-09-10 13:36:14] INFO __init__.py:3823: OS/2 CodePage ranges pruned: [0]
+[2026-09-10 13:36:14] INFO __init__.py:3847: glyf pruned
+[2026-09-10 13:36:14] INFO __init__.py:3847: GDEF pruned
+[2026-09-10 13:36:14] INFO __init__.py:3847: GPOS pruned
+[2026-09-10 13:36:14] INFO __init__.py:3847: GSUB pruned
+[2026-09-10 13:36:14] INFO __init__.py:3847: name pruned
+[2026-09-10 13:36:14] INFO __init__.py:3595: maxp pruned
+[2026-09-10 13:36:14] INFO __init__.py:3595: cmap pruned
+[2026-09-10 13:36:14] INFO __init__.py:3579: kern dropped
+[2026-09-10 13:36:14] INFO __init__.py:3595: post pruned
+[2026-09-10 13:36:14] INFO __init__.py:3579: FFTM dropped
+[2026-09-10 13:36:14] INFO __init__.py:3595: GPOS pruned
+[2026-09-10 13:36:14] INFO __init__.py:3595: GSUB pruned
+[2026-09-10 13:36:14] INFO __init__.py:3595: glyf pruned
+[2026-09-10 13:36:14] INFO __init__.py:3635: Added gid0 to subset
+[2026-09-10 13:36:14] INFO __init__.py:3643: Added first four glyphs to subset
+[2026-09-10 13:36:14] INFO __init__.py:3647: Closing glyph list over 'MATH': 58 glyphs before
+[2026-09-10 13:36:14] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'B', 'C', 'D', 'E', 'G', 'H', 'K', 'L', 'M', 'Q', 'R', 'S', 'U', 'V', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'seven', 'six', 'space', 't', 'two', 'u', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:14] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 32, 36, 37, 38, 39, 40, 42, 43, 46, 47, 48, 52, 53, 54, 56, 57, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228]
+[2026-09-10 13:36:14] INFO __init__.py:3653: Closed glyph list over 'MATH': 64 glyphs after
+[2026-09-10 13:36:14] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'B', 'C', 'D', 'E', 'G', 'H', 'K', 'L', 'M', 'Q', 'R', 'S', 'U', 'V', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'seven', 'six', 'space', 't', 'two', 'u', 'uni239B', 'uni239C', 'uni239D', 'uni239E', 'uni239F', 'uni23A0', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:14] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 32, 36, 37, 38, 39, 40, 42, 43, 46, 47, 48, 52, 53, 54, 56, 57, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228, 3506, 3507, 3508, 3509, 3510, 3511]
+[2026-09-10 13:36:14] INFO __init__.py:3661: Closing glyph list over 'GSUB': 64 glyphs before
+[2026-09-10 13:36:14] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'B', 'C', 'D', 'E', 'G', 'H', 'K', 'L', 'M', 'Q', 'R', 'S', 'U', 'V', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'seven', 'six', 'space', 't', 'two', 'u', 'uni239B', 'uni239C', 'uni239D', 'uni239E', 'uni239F', 'uni23A0', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:14] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 32, 36, 37, 38, 39, 40, 42, 43, 46, 47, 48, 52, 53, 54, 56, 57, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228, 3506, 3507, 3508, 3509, 3510, 3511]
+[2026-09-10 13:36:14] INFO __init__.py:3667: Closed glyph list over 'GSUB': 64 glyphs after
+[2026-09-10 13:36:14] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'B', 'C', 'D', 'E', 'G', 'H', 'K', 'L', 'M', 'Q', 'R', 'S', 'U', 'V', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'seven', 'six', 'space', 't', 'two', 'u', 'uni239B', 'uni239C', 'uni239D', 'uni239E', 'uni239F', 'uni23A0', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:14] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 32, 36, 37, 38, 39, 40, 42, 43, 46, 47, 48, 52, 53, 54, 56, 57, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228, 3506, 3507, 3508, 3509, 3510, 3511]
+[2026-09-10 13:36:14] INFO __init__.py:3708: Closing glyph list over 'glyf': 64 glyphs before
+[2026-09-10 13:36:14] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'B', 'C', 'D', 'E', 'G', 'H', 'K', 'L', 'M', 'Q', 'R', 'S', 'U', 'V', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'seven', 'six', 'space', 't', 'two', 'u', 'uni239B', 'uni239C', 'uni239D', 'uni239E', 'uni239F', 'uni23A0', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:14] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 32, 36, 37, 38, 39, 40, 42, 43, 46, 47, 48, 52, 53, 54, 56, 57, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228, 3506, 3507, 3508, 3509, 3510, 3511]
+[2026-09-10 13:36:14] INFO __init__.py:3714: Closed glyph list over 'glyf': 64 glyphs after
+[2026-09-10 13:36:14] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'B', 'C', 'D', 'E', 'G', 'H', 'K', 'L', 'M', 'Q', 'R', 'S', 'U', 'V', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'seven', 'six', 'space', 't', 'two', 'u', 'uni239B', 'uni239C', 'uni239D', 'uni239E', 'uni239F', 'uni23A0', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:14] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 32, 36, 37, 38, 39, 40, 42, 43, 46, 47, 48, 52, 53, 54, 56, 57, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228, 3506, 3507, 3508, 3509, 3510, 3511]
+[2026-09-10 13:36:14] INFO __init__.py:3767: Retaining 64 glyphs
+[2026-09-10 13:36:14] INFO __init__.py:3777: head subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: hhea subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: maxp subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: OS/2 subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3788: hmtx subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3788: cmap subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3777: fpgm subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: prep subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: cvt  subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3777: loca subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3788: post subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3777: gasp subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3788: MATH subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3788: GDEF subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3788: GPOS subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3788: GSUB subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3777: name subsetting not needed
+[2026-09-10 13:36:14] INFO __init__.py:3788: glyf subsetted
+[2026-09-10 13:36:14] INFO __init__.py:3847: head pruned
+[2026-09-10 13:36:14] INFO __init__.py:3814: OS/2 Unicode ranges pruned: [0, 38]
+[2026-09-10 13:36:14] INFO __init__.py:3823: OS/2 CodePage ranges pruned: [0]
+[2026-09-10 13:36:14] INFO __init__.py:3847: glyf pruned
+[2026-09-10 13:36:14] INFO __init__.py:3847: GDEF pruned
+[2026-09-10 13:36:14] INFO __init__.py:3847: GPOS pruned
+[2026-09-10 13:36:14] INFO __init__.py:3847: GSUB pruned
+[2026-09-10 13:36:14] INFO __init__.py:3847: name pruned
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/figures/fig_bench_both.png
+[2026-09-10 13:36:15] INFO __init__.py:3595: maxp pruned
+[2026-09-10 13:36:15] INFO __init__.py:3595: cmap pruned
+[2026-09-10 13:36:15] INFO __init__.py:3579: kern dropped
+[2026-09-10 13:36:15] INFO __init__.py:3595: post pruned
+[2026-09-10 13:36:15] INFO __init__.py:3579: FFTM dropped
+[2026-09-10 13:36:15] INFO __init__.py:3595: GPOS pruned
+[2026-09-10 13:36:15] INFO __init__.py:3595: GSUB pruned
+[2026-09-10 13:36:15] INFO __init__.py:3595: glyf pruned
+[2026-09-10 13:36:15] INFO __init__.py:3635: Added gid0 to subset
+[2026-09-10 13:36:15] INFO __init__.py:3643: Added first four glyphs to subset
+[2026-09-10 13:36:15] INFO __init__.py:3661: Closing glyph list over 'GSUB': 9 glyphs before
+[2026-09-10 13:36:15] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'B', 'C', 'E', 'R', 'n', 'nonmarkingreturn', 'space']
+[2026-09-10 13:36:15] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 37, 38, 40, 53, 81]
+[2026-09-10 13:36:15] INFO __init__.py:3667: Closed glyph list over 'GSUB': 9 glyphs after
+[2026-09-10 13:36:15] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'B', 'C', 'E', 'R', 'n', 'nonmarkingreturn', 'space']
+[2026-09-10 13:36:15] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 37, 38, 40, 53, 81]
+[2026-09-10 13:36:15] INFO __init__.py:3708: Closing glyph list over 'glyf': 9 glyphs before
+[2026-09-10 13:36:15] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'B', 'C', 'E', 'R', 'n', 'nonmarkingreturn', 'space']
+[2026-09-10 13:36:15] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 37, 38, 40, 53, 81]
+[2026-09-10 13:36:15] INFO __init__.py:3714: Closed glyph list over 'glyf': 9 glyphs after
+[2026-09-10 13:36:15] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'B', 'C', 'E', 'R', 'n', 'nonmarkingreturn', 'space']
+[2026-09-10 13:36:15] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 37, 38, 40, 53, 81]
+[2026-09-10 13:36:15] INFO __init__.py:3767: Retaining 9 glyphs
+[2026-09-10 13:36:15] INFO __init__.py:3777: head subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: hhea subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: maxp subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: OS/2 subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3788: hmtx subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3788: cmap subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3777: fpgm subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: prep subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: cvt  subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: loca subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3788: post subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3777: gasp subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3788: GDEF subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3788: GPOS subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3788: GSUB subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3777: name subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3788: glyf subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3847: head pruned
+[2026-09-10 13:36:15] INFO __init__.py:3814: OS/2 Unicode ranges pruned: [0]
+[2026-09-10 13:36:15] INFO __init__.py:3823: OS/2 CodePage ranges pruned: [0]
+[2026-09-10 13:36:15] INFO __init__.py:3847: glyf pruned
+[2026-09-10 13:36:15] INFO __init__.py:3847: GDEF pruned
+[2026-09-10 13:36:15] INFO __init__.py:3847: GPOS pruned
+[2026-09-10 13:36:15] INFO __init__.py:3847: GSUB pruned
+[2026-09-10 13:36:15] INFO __init__.py:3847: name pruned
+[2026-09-10 13:36:15] INFO __init__.py:3595: maxp pruned
+[2026-09-10 13:36:15] INFO __init__.py:3595: cmap pruned
+[2026-09-10 13:36:15] INFO __init__.py:3579: kern dropped
+[2026-09-10 13:36:15] INFO __init__.py:3595: post pruned
+[2026-09-10 13:36:15] INFO __init__.py:3579: FFTM dropped
+[2026-09-10 13:36:15] INFO __init__.py:3595: GPOS pruned
+[2026-09-10 13:36:15] INFO __init__.py:3595: GSUB pruned
+[2026-09-10 13:36:15] INFO __init__.py:3595: glyf pruned
+[2026-09-10 13:36:15] INFO __init__.py:3635: Added gid0 to subset
+[2026-09-10 13:36:15] INFO __init__.py:3643: Added first four glyphs to subset
+[2026-09-10 13:36:15] INFO __init__.py:3647: Closing glyph list over 'MATH': 60 glyphs before
+[2026-09-10 13:36:15] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'C', 'D', 'E', 'H', 'K', 'L', 'M', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'X', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'semicolon', 'seven', 'six', 'space', 't', 'two', 'u', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:15] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 30, 32, 36, 38, 39, 40, 43, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 59, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228]
+[2026-09-10 13:36:15] INFO __init__.py:3653: Closed glyph list over 'MATH': 66 glyphs after
+[2026-09-10 13:36:15] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'C', 'D', 'E', 'H', 'K', 'L', 'M', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'X', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'semicolon', 'seven', 'six', 'space', 't', 'two', 'u', 'uni239B', 'uni239C', 'uni239D', 'uni239E', 'uni239F', 'uni23A0', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:15] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 30, 32, 36, 38, 39, 40, 43, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 59, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228, 3506, 3507, 3508, 3509, 3510, 3511]
+[2026-09-10 13:36:15] INFO __init__.py:3661: Closing glyph list over 'GSUB': 66 glyphs before
+[2026-09-10 13:36:15] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'C', 'D', 'E', 'H', 'K', 'L', 'M', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'X', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'semicolon', 'seven', 'six', 'space', 't', 'two', 'u', 'uni239B', 'uni239C', 'uni239D', 'uni239E', 'uni239F', 'uni23A0', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:15] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 30, 32, 36, 38, 39, 40, 43, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 59, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228, 3506, 3507, 3508, 3509, 3510, 3511]
+[2026-09-10 13:36:15] INFO __init__.py:3667: Closed glyph list over 'GSUB': 66 glyphs after
+[2026-09-10 13:36:15] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'C', 'D', 'E', 'H', 'K', 'L', 'M', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'X', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'semicolon', 'seven', 'six', 'space', 't', 'two', 'u', 'uni239B', 'uni239C', 'uni239D', 'uni239E', 'uni239F', 'uni23A0', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:15] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 30, 32, 36, 38, 39, 40, 43, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 59, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228, 3506, 3507, 3508, 3509, 3510, 3511]
+[2026-09-10 13:36:15] INFO __init__.py:3708: Closing glyph list over 'glyf': 66 glyphs before
+[2026-09-10 13:36:15] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'C', 'D', 'E', 'H', 'K', 'L', 'M', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'X', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'semicolon', 'seven', 'six', 'space', 't', 'two', 'u', 'uni239B', 'uni239C', 'uni239D', 'uni239E', 'uni239F', 'uni23A0', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:15] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 30, 32, 36, 38, 39, 40, 43, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 59, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228, 3506, 3507, 3508, 3509, 3510, 3511]
+[2026-09-10 13:36:15] INFO __init__.py:3714: Closed glyph list over 'glyf': 66 glyphs after
+[2026-09-10 13:36:15] INFO __init__.py:460: Glyph names: ['.notdef', '.null', 'A', 'C', 'D', 'E', 'H', 'K', 'L', 'M', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'X', 'a', 'b', 'c', 'colon', 'd', 'e', 'eight', 'equal', 'five', 'four', 'g', 'h', 'hyphen', 'i', 'k', 'l', 'm', 'minus', 'n', 'nonmarkingreturn', 'o', 'one', 'p', 'parenleft', 'parenright', 'percent', 'period', 'plus', 'q', 'r', 's', 'semicolon', 'seven', 'six', 'space', 't', 'two', 'u', 'uni239B', 'uni239C', 'uni239D', 'uni239E', 'uni239F', 'uni23A0', 'v', 'w', 'y', 'zero']
+[2026-09-10 13:36:15] INFO __init__.py:463: Glyph IDs:   [0, 1, 2, 3, 8, 11, 12, 14, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 30, 32, 36, 38, 39, 40, 43, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 59, 68, 69, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 3228, 3506, 3507, 3508, 3509, 3510, 3511]
+[2026-09-10 13:36:15] INFO __init__.py:3767: Retaining 66 glyphs
+[2026-09-10 13:36:15] INFO __init__.py:3777: head subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: hhea subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: maxp subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: OS/2 subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3788: hmtx subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3788: cmap subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3777: fpgm subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: prep subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: cvt  subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3777: loca subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3788: post subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3777: gasp subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3788: MATH subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3788: GDEF subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3788: GPOS subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3788: GSUB subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3777: name subsetting not needed
+[2026-09-10 13:36:15] INFO __init__.py:3788: glyf subsetted
+[2026-09-10 13:36:15] INFO __init__.py:3847: head pruned
+[2026-09-10 13:36:15] INFO __init__.py:3814: OS/2 Unicode ranges pruned: [0, 38]
+[2026-09-10 13:36:15] INFO __init__.py:3823: OS/2 CodePage ranges pruned: [0]
+[2026-09-10 13:36:15] INFO __init__.py:3847: glyf pruned
+[2026-09-10 13:36:15] INFO __init__.py:3847: GDEF pruned
+[2026-09-10 13:36:15] INFO __init__.py:3847: GPOS pruned
+[2026-09-10 13:36:15] INFO __init__.py:3847: GSUB pruned
+[2026-09-10 13:36:16] INFO __init__.py:3847: name pruned
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/figures/fig_bench_qk_pv_both.png
+[rank0]:[W910 13:36:17.614129956 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+=== finished 2026-09-10T13:36:18+00:00 rc=0 ===
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/summary_bench.csv
+Aggregated 750 trials -> /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/summary_6.csv
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/summary_6.md
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/figures/fig_bench_both.png
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/figures/fig_bench_qk_pv_both.png
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/figures/fig_bench_both.png
+wrote /opt/data/data/kv-cache-fault-injection/experiments/EXP6/results_bench/figures/fig_bench_qk_pv_both.png

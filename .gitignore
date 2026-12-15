@@ -1,0 +1,3 @@
+# Raw traces are published as a GitHub Release asset.
+# Restore with: tar -xzf memory-compute-fault-raw.tar.gz
+**/raw/

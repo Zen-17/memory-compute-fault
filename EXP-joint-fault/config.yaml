@@ -1,0 +1,56 @@
+experiment: joint_storage_compute_unprotected
+model_name: unprotected_snapshot_plus_decode_compute_bit_flip
+master_seed: 17
+manifest_seed: 17
+stage: full
+
+model:
+  name: Qwen/Qwen3-8B
+  name_or_path: /opt/data/data/CXY/PIM-ABFT-paper/data/models/Qwen3-8B
+  dtype: float16
+  attn_implementation: eager
+  use_cache: true
+  local_files_only: true
+
+fault_model:
+  tinj_mode: first_decode
+  keep_locations: false
+  ber_storage: [0.0, 1.0e-7, 1.0e-6]
+  ber_compute: [0.0, 1.0e-7, 1.0e-6]
+  realizations: 1
+  realizations_ids: [1]
+  storage: one_shot_persistent_kv_snapshot
+  compute: transient_decode_qk_pv
+  prefill: clean
+  new_kv_after_tinj: clean
+  protection: none
+
+data:
+  hf_home: /opt/data/data/CXY/PIM-ABFT-paper/data/hf-home
+  n_per_bench: 50
+  smoke_n_per_bench: 2
+  reuse_manifests: /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-memory-fault/artifacts/full/manifests
+
+benchmarks:
+  commonsense_qa:
+    split: validation
+    shots: 0
+    samples: 50
+    smoke_samples: 2
+  hellaswag:
+    split: validation
+    shots: 0
+    samples: 50
+    smoke_samples: 2
+  mmlu:
+    split: test
+    shots: 5
+    samples_per_subject: 1
+    smoke_samples_per_subject: 1
+
+output:
+  root: artifacts/full
+
+runtime:
+  gpus: [0, 1, 2, 3]
+  n_gpus: 4

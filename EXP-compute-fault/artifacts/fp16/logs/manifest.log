@@ -1,0 +1,6 @@
+2026-09-21 12:01:16,646 INFO reusing commonsense_qa manifest (50) from /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-joint-fault/artifacts/full/manifests
+2026-09-21 12:01:16,647 INFO   commonsense_qa: 50 samples
+2026-09-21 12:01:16,671 INFO reusing hellaswag manifest (50) from /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-joint-fault/artifacts/full/manifests
+2026-09-21 12:01:16,671 INFO   hellaswag: 50 samples
+2026-09-21 12:01:16,689 INFO reusing mmlu manifest (50) from /opt/data/data/CXY/PIM-ABFT-paper/src/exp-fault-injection/memory-compute-fault/EXP-joint-fault/artifacts/full/manifests
+2026-09-21 12:01:16,690 INFO   mmlu: 50 samples

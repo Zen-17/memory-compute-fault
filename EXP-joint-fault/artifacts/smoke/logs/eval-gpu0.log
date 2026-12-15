@@ -1,0 +1,8 @@
+2026-09-16 09:03:45,397 INFO commonsense_qa shard gpu=0: 1 / 2 cells=4
+2026-09-16 09:03:48,684 INFO commonsense_qa 467a3b464b08b3ffc9922e2a726554f6 S=0 C=0 F0 pred=4 correct=False qk=0 pv=0 store=0
+2026-09-16 09:03:49,659 INFO commonsense_qa 467a3b464b08b3ffc9922e2a726554f6 S=0 C=0.001 F1 pred=None correct=False qk=4715 pv=14153 store=0
+2026-09-16 09:03:50,356 INFO commonsense_qa 467a3b464b08b3ffc9922e2a726554f6 S=0.001 C=0 F1 pred=None correct=False qk=0 pv=0 store=51061
+2026-09-16 09:03:51,230 INFO commonsense_qa 467a3b464b08b3ffc9922e2a726554f6 S=0.001 C=0.001 F1 pred=None correct=False qk=4715 pv=14153 store=51061
+2026-09-16 09:06:38,390 INFO commonsense_qa shard gpu=0: 1 / 2 cells=4
+2026-09-16 09:07:03,652 INFO commonsense_qa shard gpu=0: 1 / 2 cells=4
+2026-09-16 09:07:48,963 INFO commonsense_qa shard gpu=0: 1 / 2 cells=4
