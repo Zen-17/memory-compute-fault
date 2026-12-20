@@ -27,13 +27,9 @@ LOG = logging.getLogger("joint_fault")
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
-    import yaml
+    from src.runmeta import load_config_file
 
-    with path.open("r", encoding="utf-8") as f:
-        data = yaml.safe_load(f)
-    if not isinstance(data, dict):
-        raise ValueError("config must be a mapping")
-    return data
+    return load_config_file(path)
 
 
 def dump_json(path: Path, obj: Any) -> None:
@@ -42,9 +38,18 @@ def dump_json(path: Path, obj: Any) -> None:
 
 
 def append_jsonl(path: Path, obj: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(obj, default=str) + "\n")
+    from src.runmeta import append_jsonl as _append_jsonl_safe
+
+    _append_jsonl_safe(path, obj)
+
+
+def resolve_manifest_dir(cfg: dict[str, Any], root: Path) -> Path:
+    raw = cfg.get("data", {}).get("reuse_manifests") or cfg.get("data", {}).get("canonical_manifests")
+    if raw:
+        from src.runmeta import resolve_path
+
+        return resolve_path(PACKAGE_ROOT, str(raw))
+    return (root / "manifests").resolve()
 
 
 def setup_logging(log_path: Path) -> None:
@@ -111,31 +116,34 @@ def shard_samples(samples, gpu_id: int, n_gpus: int):
     return out
 
 
-def completed_keys(path: Path) -> set[tuple]:
+def completed_keys(raw_dir: Path) -> set[tuple]:
+    """Union of completed keys over every eval-*.jsonl shard in raw_dir."""
+    from src.runmeta import iter_jsonl
+
     keys: set[tuple] = set()
-    if not path.exists():
+    raw_dir = Path(raw_dir)
+    if not raw_dir.is_dir():
         return keys
-    with path.open("r", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            obj = json.loads(line)
-            ber_s = float(obj.get("ber_s", 0.0))
-            ber_c = float(obj.get("ber_c", 0.0))
-            compute_path = str(obj.get("path") or "both")
-            if ber_s == 0.0 and ber_c == 0.0:
-                compute_path = "clean"
-            keys.add(
-                (
-                    str(obj.get("benchmark", "")),
-                    str(obj.get("sample_id", "")),
-                    ber_s,
-                    ber_c,
-                    compute_path,
-                    int(obj.get("realization_id", 0)),
+    for path in sorted(raw_dir.glob("eval-*.jsonl")):
+        for obj in iter_jsonl(path, strict=False):
+            try:
+                ber_s = float(obj.get("ber_s", 0.0))
+                ber_c = float(obj.get("ber_c", 0.0))
+                compute_path = str(obj.get("path") or "both")
+                if ber_s == 0.0 and ber_c == 0.0:
+                    compute_path = "clean"
+                keys.add(
+                    (
+                        str(obj.get("benchmark", "")),
+                        str(obj.get("sample_id", "")),
+                        ber_s,
+                        ber_c,
+                        compute_path,
+                        int(obj.get("realization_id", 0)),
+                    )
                 )
-            )
+            except (TypeError, ValueError):
+                continue
     return keys
 
 
@@ -189,12 +197,20 @@ def cmd_make_manifest(cfg: dict[str, Any], smoke: bool) -> None:
 
     root = resolve_output_root(cfg)
     setup_logging(root / "logs" / "manifest.log")
+    reuse = cfg.get("data", {}).get("reuse_manifests")
+    if reuse and not smoke:
+        from src.runmeta import verify_manifest_dir
+
+        canon = resolve_manifest_dir(cfg, root)
+        if (canon / "manifest_meta.json").is_file():
+            meta = verify_manifest_dir(canon)
+            LOG.info("using canonical manifest (read-only): %s counts=%s", canon, meta.get("counts"))
+            return
     benches = list(cfg.get("benchmarks", {}).keys()) or ["commonsense_qa", "hellaswag", "mmlu"]
     n_per = int(cfg.get("data", {}).get("n_per_bench", 50))
     if smoke:
         n_per = int(cfg.get("data", {}).get("smoke_n_per_bench", 2))
-    reuse = cfg.get("data", {}).get("reuse_manifests")
-    reuse_path = Path(reuse) if reuse else MEM_ROOT / "artifacts" / "full" / "manifests"
+    reuse_path = resolve_manifest_dir(cfg, root) if reuse else MEM_ROOT / "artifacts" / "full" / "manifests"
     built = {}
     for name in benches:
         samples = None
@@ -270,6 +286,29 @@ def cmd_eval(cfg: dict[str, Any], args: argparse.Namespace) -> None:
     smoke = bool(args.smoke or cfg.get("stage") == "debug")
     device = f"cuda:{device_id}" if torch.cuda.is_available() else "cpu"
 
+    from src.runmeta import ensure_run_manifest, verify_manifest_dir
+
+    manifest_dir = resolve_manifest_dir(cfg, root)
+    manifest_meta = (
+        verify_manifest_dir(manifest_dir)
+        if (manifest_dir / "manifest_meta.json").is_file()
+        else None
+    )
+    if cfg.get("data", {}).get("reuse_manifests") and manifest_meta is None:
+        raise FileNotFoundError(
+            f"canonical manifest directory missing/not verified: {manifest_dir}. "
+            "Build it first with EXP-memory-fault: python -m src.canonical --config configs/manifest_fp16.yaml"
+        )
+    ensure_run_manifest(
+        root,
+        experiment=str(cfg.get("experiment", "joint_fault")),
+        cfg=cfg,
+        manifest_meta=manifest_meta,
+        package_root=PACKAGE_ROOT,
+        injector_version=INJECTOR_VERSION,
+        extra={"mode": "joint_unprotected_eval", "run_tag": cfg.get("run_tag")},
+    )
+
     model, tokenizer = _load_model(cfg, device)
     space = qwen3_8b_space()
     gqa = qwen3_8b_gqa()
@@ -285,28 +324,18 @@ def cmd_eval(cfg: dict[str, Any], args: argparse.Namespace) -> None:
         benches = ["commonsense_qa", "hellaswag", "mmlu"]
     limit = int(args.limit) if getattr(args, "limit", 0) else 0
 
-    dump_json(
-        root / "run_manifest.json",
-        {
-            "mode": "joint_unprotected_eval",
-            "model_name": MODEL_NAME,
-            "injector_version": INJECTOR_VERSION,
-            "config": cfg,
-            "tinj_mode": tinj_mode,
-            "started_at": datetime.now(timezone.utc).isoformat(),
-        },
-    )
-
     raw_dir = root / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     out = raw_dir / f"eval-gpu{gpu_id}.jsonl"
     rec_path = raw_dir / f"fault_records-gpu{gpu_id}.jsonl"
-    done = completed_keys(out)
+    done = completed_keys(raw_dir)
     cells = list(iter_cells(cfg, args))
 
     for bench in benches:
-        samples = load_prepared(root / "manifests", bench)
+        samples = load_prepared(manifest_dir, bench)
         if samples is None:
+            if cfg.get("data", {}).get("reuse_manifests"):
+                raise FileNotFoundError(f"canonical manifest missing for {bench} under {manifest_dir}")
             LOG.info("manifest missing for %s; building", bench)
             samples = build_benchmark(bench, cfg, smoke=smoke)
             samples = _with_index(
@@ -375,9 +404,25 @@ def cmd_eval(cfg: dict[str, Any], args: argparse.Namespace) -> None:
 def cmd_aggregate(cfg: dict[str, Any]) -> None:
     root = resolve_output_root(cfg)
     setup_logging(root / "logs" / "aggregate.log")
+
+    from src.runmeta import load_manifest_ids, verify_manifest_dir, verify_run_manifest
+
+    manifest_dir = resolve_manifest_dir(cfg, root)
+    manifest_meta = verify_manifest_dir(manifest_dir)
+    verify_run_manifest(
+        root,
+        experiment=str(cfg.get("experiment", "joint_fault")),
+        cfg=cfg,
+        manifest_meta=manifest_meta,
+        injector_version=INJECTOR_VERSION,
+    )
+    manifest_ids = load_manifest_ids(manifest_dir)
     rows = load_eval_rows(root / "raw")
     if not rows:
         raise FileNotFoundError(f"no eval jsonl under {root / 'raw'}")
+    from .stats import validate_rows_for_config
+
+    validate_rows_for_config(rows, manifest_ids=manifest_ids, cfg=cfg)
     table = summarize_grid(rows)
     dump_json(root / "aggregated" / "summary_joint.json", table)
     csv_path, md_path = write_summary(table, root / "aggregated")

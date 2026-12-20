@@ -177,19 +177,24 @@ def build_hellaswag(cfg: dict[str, Any], *, smoke: bool) -> list[PreparedSample]
     split = str(spec.get("split", "validation"))
     ds = _load_hf("Rowan/hellaswag", None, split, _cache_dir(cfg))
     samples: list[PreparedSample] = []
-    for row in ds:
+    for row_index, row in enumerate(ds):
         endings = [str(x) for x in row["endings"]]
         label = int(row["label"])
-        sid = str(row.get("ind", len(samples)))
+        # HellaSwag's ``ind`` is not unique in the dataset (e.g. 37716 and
+        # 43845 each map to two distinct questions).  Append the row index so
+        # sample_id is globally unique and no distinct question is dropped by
+        # resume/dedup logic keyed on sample_id.
+        sid = str(row.get("ind", row_index))
         samples.append(
             PreparedSample(
                 benchmark="hellaswag",
-                sample_id=f"hellaswag-{sid}",
+                sample_id=f"hellaswag-{sid}-{row_index}",
                 subject=str(row.get("activity_label", "")),
                 prompt=hellaswag_context(str(row["ctx"]), str(row.get("ctx_b", "") or "")),
                 candidates=endings,
                 label_index=label,
                 random_guess=0.25,
+                extra={"ind": sid, "row_index": row_index},
             )
         )
     n = spec.get("samples", 1000)
@@ -283,9 +288,21 @@ def sample_from_dict(obj: dict[str, Any]) -> PreparedSample:
     )
 
 
+def validate_unique_sample_ids(samples: list[PreparedSample], name: str) -> None:
+    seen: set[str] = set()
+    for s in samples:
+        sid = str(s.sample_id)
+        if not sid:
+            raise ValueError(f"empty sample_id in {name}")
+        if sid in seen:
+            raise ValueError(f"duplicate sample_id in {name}: {sid}")
+        seen.add(sid)
+
+
 def save_manifests(built: dict[str, list[PreparedSample]], folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for name, samples in built.items():
+        validate_unique_sample_ids(samples, name)
         path = folder / f"{name}_samples.jsonl"
         with path.open("w", encoding="utf-8") as f:
             for s in samples:

@@ -29,13 +29,14 @@ def wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, floa
 
 
 def load_eval_rows(raw_dir: Path) -> list[dict[str, Any]]:
+    from src.runmeta import iter_jsonl
+
     rows: list[dict[str, Any]] = []
+    raw_dir = Path(raw_dir)
+    if not raw_dir.is_dir():
+        return rows
     for path in sorted(raw_dir.glob("eval-*.jsonl")):
-        with path.open("r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if line:
-                    rows.append(json.loads(line))
+        rows.extend(iter_jsonl(path, strict=False))
     return rows
 
 
@@ -77,6 +78,35 @@ def attach_clean_baseline(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def _mean(xs: list[float]) -> float:
     return (sum(xs) / len(xs)) if xs else 0.0
+
+
+def grid_config(cfg: dict[str, Any]) -> dict[str, Any]:
+    fm = cfg.get("fault_model", {})
+    return {
+        "ber_s_list": [float(x) for x in fm.get("ber_storage", [0.0])],
+        "ber_c_list": [float(x) for x in fm.get("ber_compute", [0.0])],
+        "paths": [str(p) for p in (fm.get("compute_paths") or ["both"])] or ["both"],
+        "seeds": [int(x) for x in fm.get("realizations_ids", [1])],
+    }
+
+
+def validate_rows_for_config(
+    rows: list[dict[str, Any]],
+    *,
+    manifest_ids: dict[str, list[str]],
+    cfg: dict[str, Any],
+) -> dict[str, Any]:
+    from src.validation import validate_grid_rows
+
+    g = grid_config(cfg)
+    return validate_grid_rows(
+        rows,
+        manifest_ids=manifest_ids,
+        ber_s_list=g["ber_s_list"],
+        ber_c_list=g["ber_c_list"],
+        paths=g["paths"],
+        seeds=g["seeds"],
+    )
 
 
 def summarize_grid(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -143,8 +173,13 @@ def summarize_grid(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             clean_acc[bench] = _mean([float(x["accuracy"]) for x in part])
 
     table: list[dict[str, Any]] = []
+    unknown = sorted({k[0] for k in by_cell} - set(BENCH_ORDER))
+    if unknown:
+        raise ValueError(f"unexpected benchmark(s) in eval rows: {unknown}")
     for bench in BENCH_ORDER:
         acc_c = clean_acc.get(bench)
+        if acc_c is None and any(k[0] == bench for k in by_cell):
+            raise ValueError(f"missing clean cell (BER_S=0, BER_C=0) for benchmark {bench}")
         cells = [(k[1], k[2], v) for k, v in by_cell.items() if k[0] == bench]
         cells.sort()
         drops: dict[tuple[float, float], float] = {}
@@ -155,8 +190,22 @@ def summarize_grid(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         for ber_s, ber_c, part in cells:
             acc = _mean([float(x["accuracy"]) for x in part])
             drop = drops[(ber_s, ber_c)]
-            d_s = drops.get((ber_s, 0.0), 0.0) if ber_s != 0.0 else 0.0
-            d_c = drops.get((0.0, ber_c), 0.0) if ber_c != 0.0 else 0.0
+            if ber_s != 0.0:
+                if (ber_s, 0.0) not in drops:
+                    raise ValueError(
+                        f"missing storage-only marginal cell (BER_S={ber_s}, BER_C=0) for {bench}"
+                    )
+                d_s = drops[(ber_s, 0.0)]
+            else:
+                d_s = 0.0
+            if ber_c != 0.0:
+                if (0.0, ber_c) not in drops:
+                    raise ValueError(
+                        f"missing compute-only marginal cell (BER_S=0, BER_C={ber_c}) for {bench}"
+                    )
+                d_c = drops[(0.0, ber_c)]
+            else:
+                d_c = 0.0
             interaction = ""
             if ber_s != 0.0 and ber_c != 0.0:
                 interaction = drop - d_s - d_c

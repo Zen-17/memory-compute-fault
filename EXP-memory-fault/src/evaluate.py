@@ -106,11 +106,25 @@ def score_sample(
     gqa: GQAMap | None = None,
     fault_record: FaultRecord | None = None,
     keep_locations: bool = False,
+    # Optional compute-fault state hook (joint / compute-only experiments).
+    # Memory-only callers leave it as None and get bit-identical behaviour.
+    compute_state: Any | None = None,
+    compute_path: str = "both",
+    ber_c: float = 0.0,
 ) -> EvalResult:
     if space is None:
         space = space_from_config(model.config)
     if gqa is None:
         gqa = qwen3_8b_gqa()
+
+    if compute_state is not None:
+        compute_state.bind_trial(
+            sample_id=sample.sample_id,
+            realization_id=int(realization_id),
+            ber_c=float(ber_c),
+            master_seed=int(master_seed),
+            path=str(compute_path),
+        )
 
     device = next(model.parameters()).device
     prompt_ids = tokenizer.encode(sample.prompt, add_special_tokens=False)
@@ -142,12 +156,20 @@ def score_sample(
     pred: int | None = None
 
     try:
+        if compute_state is not None:
+            compute_state.active = False
         cache, logits = prefill(model, ids)
         session.on_prefill(cache)
         last_token = int(prompt_ids[-1])
         if session.injection_time.tinj == 1:
             if session.maybe_inject(1, cache):
+                if compute_state is not None:
+                    compute_state.active = True
+                    compute_state.candidate_id = "shared"
+                    compute_state.decode_step = 1
                 logits = logits_by_reading_cache(model, last_token, cache)
+        if compute_state is not None:
+            compute_state.active = True
 
         shared_cache = clone_cache(cache)
         shared_logits = logits
@@ -163,22 +185,35 @@ def score_sample(
             logits_c = shared_logits
             last = last_token
             child = _child_session(session, cache_c)
+            if compute_state is not None:
+                compute_state.candidate_id = str(cid)
             ll = 0.0
             finite = True
             attn_len = get_seq_length(cache_c)
+            n_tok = len(cont)
             for t, tok in enumerate(cont, start=1):
+                if compute_state is not None:
+                    compute_state.decode_step = int(t)
                 if (not child.injector.injected) and child.maybe_inject(t, cache_c):
+                    if compute_state is not None:
+                        compute_state.candidate_id = "shared"
                     logits_c = logits_by_reading_cache(model, last, cache_c)
+                    if compute_state is not None:
+                        compute_state.candidate_id = str(cid)
                     if session.fault_record is None:
                         session.fault_record = child.fault_record
                         session.event = child.event
                 nll, ok = token_nll(logits_c, int(tok))
                 finite = finite and ok
                 ll += nll
-                attn_len += 1
-                cache_c, logits_c = decode_step(model, int(tok), cache_c, attn_len=attn_len)
-                child.after_write(cache_c)
-                last = int(tok)
+                if t < n_tok:
+                    # The forward after the last scored token produces logits
+                    # that are never used; skip it so compute faults are not
+                    # counted (nor injected) on a discarded step.
+                    attn_len += 1
+                    cache_c, logits_c = decode_step(model, int(tok), cache_c, attn_len=attn_len)
+                    child.after_write(cache_c)
+                    last = int(tok)
             if not finite:
                 numerical_failure = True
             denom = max(1, len(text.encode("utf-8"))) if use_norm else max(1, len(cont))
@@ -201,6 +236,9 @@ def score_sample(
         numerical_failure = True
         failure_type = f"{type(exc).__name__}: {exc}"
         pred = None
+    finally:
+        if compute_state is not None:
+            compute_state.active = False
 
     record = session.fault_record
     correct = (not numerical_failure) and pred is not None and int(pred) == int(sample.label_index)
@@ -239,8 +277,34 @@ def score_sample(
             for s in scores
         ],
     }
+    if compute_state is not None:
+        path_label = (
+            "clean"
+            if (float(ber) == 0.0 and float(ber_c) == 0.0)
+            else str(getattr(compute_state, "path", compute_path))
+        )
+        row.update(
+            {
+                "dtype": "float16",
+                "ber_s": float(ber),
+                "ber_c": float(ber_c),
+                "path": path_label,
+                "qk_fault_bits": int(compute_state.qk_fault_bits),
+                "pv_fault_bits": int(compute_state.pv_fault_bits),
+                "compute_flips_sign": int(compute_state.compute_flips_sign),
+                "compute_flips_exponent": int(compute_state.compute_flips_exponent),
+                "compute_flips_fraction": int(compute_state.compute_flips_fraction),
+                "prefill_calls": int(compute_state.prefill_calls),
+                "decode_calls": int(compute_state.decode_calls),
+            }
+        )
     if record is not None:
         row.update(record_row(record))
+        if compute_state is not None:
+            row["ber"] = float(ber)
+            row["n_storage_fault"] = int(record.n_fault)
+    elif compute_state is not None:
+        row["n_storage_fault"] = 0
     return EvalResult(
         row=row,
         record=record,

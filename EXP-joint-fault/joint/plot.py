@@ -1,67 +1,57 @@
-"""Clean paper figures: grouped bars + a spaced 3x3 accuracy heatmap."""
+"""Paper figure for the unified FP16 storage x compute joint-BER experiment.
+
+Only the 3x3 accuracy heatmap is produced (the paper needs only this figure).
+Rows are completeness-checked against the frozen canonical manifest first.
+"""
 
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from .experiment import PACKAGE_ROOT, load_yaml, resolve_output_root
-from .stats import BENCH_LABEL, BENCH_ORDER, load_eval_rows, summarize_grid, write_summary
+from . import INJECTOR_VERSION
 
-BENCH_COLOR = {
-    "commonsense_qa": "#2B6FA3",
-    "hellaswag": "#E39B1A",
-    "mmlu": "#2E8F4A",
-}
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
+MEM_ROOT = REPO_ROOT / "EXP-memory-fault"
+for _p in (REPO_ROOT, MEM_ROOT):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+from src.runmeta import (  # noqa: E402
+    load_config_file,
+    load_manifest_ids,
+    resolve_path,
+    verify_manifest_dir,
+    verify_run_manifest,
+)
+from viz import style as vstyle  # noqa: E402
 
-def _apply_style() -> None:
-    import matplotlib as mpl
-
-    mpl.use("Agg")
-    mpl.rcParams.update(
-        {
-            "font.size": 10,
-            "axes.titlesize": 11,
-            "axes.labelsize": 10.5,
-            "legend.fontsize": 9.5,
-            "xtick.labelsize": 10,
-            "ytick.labelsize": 10,
-            "axes.linewidth": 0.8,
-            "figure.dpi": 140,
-            "pdf.fonttype": 42,
-            "ps.fonttype": 42,
-            "savefig.facecolor": "white",
-            "axes.facecolor": "white",
-        }
-    )
+from .stats import (  # noqa: E402
+    BENCH_LABEL,
+    BENCH_ORDER,
+    load_eval_rows,
+    summarize_grid,
+    validate_rows_for_config,
+)
 
 
-def _lighten(color: str, factor: float = 0.55) -> tuple[float, float, float]:
-    from matplotlib.colors import to_rgb
-
-    r, g, b = to_rgb(color)
-    return (r + (1.0 - r) * factor, g + (1.0 - g) * factor, b + (1.0 - b) * factor)
-
-
-def _ber_tick(ber: float) -> str:
-    if float(ber) == 0.0:
-        return "Clean"
-    return rf"$10^{{{int(round(np.log10(float(ber))))}}}$"
+def _output_root(cfg: dict[str, Any]) -> Path:
+    raw = cfg.get("output", {}).get("root")
+    if raw:
+        return resolve_path(PACKAGE_ROOT, raw)
+    return PACKAGE_ROOT / "artifacts" / "full"
 
 
-def _save(fig, out_dir: Path, name: str) -> list[Path]:
-    import matplotlib.pyplot as plt
-
-    out_dir.mkdir(parents=True, exist_ok=True)
-    paths = [out_dir / f"{name}.pdf", out_dir / f"{name}.png"]
-    fig.savefig(paths[0], bbox_inches="tight", pad_inches=0.08)
-    fig.savefig(paths[1], dpi=300, bbox_inches="tight", pad_inches=0.08)
-    plt.close(fig)
-    return paths
+def _manifest_dir(cfg: dict[str, Any], root: Path) -> Path:
+    raw = cfg.get("data", {}).get("reuse_manifests") or cfg.get("data", {}).get("canonical_manifests")
+    if raw:
+        return resolve_path(PACKAGE_ROOT, str(raw))
+    return (root / "manifests").resolve()
 
 
 def _lookup(table: list[dict[str, Any]], bench: str, ber_s: float, ber_c: float) -> dict[str, Any]:
@@ -75,96 +65,43 @@ def _lookup(table: list[dict[str, Any]], bench: str, ber_s: float, ber_c: float)
     raise KeyError(f"missing {bench} S={ber_s} C={ber_c}")
 
 
-def plot_marginals(table: list[dict[str, Any]], out_dir: Path) -> list[Path]:
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import Patch
+def _heatmap_text(face_rgba: tuple[float, ...]) -> str:
+    """Choose black/white text with the higher luminance contrast."""
 
-    benches = [b for b in BENCH_ORDER if any(r["benchmark"] == b for r in table)]
-    bers = sorted({float(r["ber_s"]) for r in table} | {float(r["ber_c"]) for r in table})
-    fig, axes = plt.subplots(1, len(benches), figsize=(9.6, 3.35), sharey=True)
-    fig.subplots_adjust(wspace=0.22, top=0.82, bottom=0.16, left=0.06, right=0.99)
-    if len(benches) == 1:
-        axes = [axes]
+    def _rel_lum(c: float) -> float:
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
-    x = np.arange(len(bers), dtype=float)
-    width = 0.24
-    for ax, bench in zip(axes, benches):
-        color = BENCH_COLOR[bench]
-        clean = 100.0 * float(_lookup(table, bench, 0.0, 0.0)["accuracy_mean"])
-        storage, compute, joint = [], [], []
-        for ber in bers:
-            if ber == 0.0:
-                storage.append(clean)
-                compute.append(clean)
-                joint.append(clean)
-                continue
-            storage.append(100.0 * float(_lookup(table, bench, ber, 0.0)["accuracy_mean"]))
-            compute.append(100.0 * float(_lookup(table, bench, 0.0, ber)["accuracy_mean"]))
-            joint.append(100.0 * float(_lookup(table, bench, ber, ber)["accuracy_mean"]))
-        ax.bar(x - width, storage, width=width, color=color, edgecolor="white", linewidth=0.4, zorder=3)
-        ax.bar(
-            x,
-            compute,
-            width=width,
-            color=_lighten(color, 0.48),
-            edgecolor="white",
-            linewidth=0.4,
-            zorder=3,
-        )
-        ax.bar(
-            x + width,
-            joint,
-            width=width,
-            facecolor="white",
-            edgecolor=color,
-            linewidth=1.05,
-            hatch="////",
-            zorder=3,
-        )
-        ax.set_xticks(x, [_ber_tick(b) for b in bers])
-        ax.set_ylim(0, 100)
-        ax.set_yticks([0, 20, 40, 60, 80, 100])
-        ax.set_title(BENCH_LABEL[bench], pad=8)
-        ax.set_xlabel(r"$BER$")
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
-        ax.set_axisbelow(True)
-        ax.yaxis.grid(True, color="#E6E6E6", linewidth=0.7, zorder=0)
-
-    axes[0].set_ylabel("Accuracy (%)")
-    fig.legend(
-        handles=[
-            Patch(facecolor="#555555", edgecolor="none", label="Storage-only"),
-            Patch(facecolor=_lighten("#555555", 0.48), edgecolor="none", label="Compute-only"),
-            Patch(facecolor="white", edgecolor="#555555", hatch="////", label="Joint (S = C)"),
-        ],
-        loc="upper center",
-        bbox_to_anchor=(0.5, 1.04),
-        ncol=3,
-        frameon=False,
-        handlelength=1.5,
-        columnspacing=1.6,
-        handletextpad=0.5,
-    )
-    return _save(fig, out_dir, "joint_marginal_accuracy")
+    r, g, b = (_rel_lum(float(x)) for x in face_rgba[:3])
+    bg = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    black = 0.0
+    white = 1.0
+    return "#111111" if abs(bg - black) >= abs(white - bg) else "#FFFFFF"
 
 
 def plot_heatmap(table: list[dict[str, Any]], out_dir: Path) -> list[Path]:
     import matplotlib.pyplot as plt
-    from matplotlib import patheffects as pe
     from matplotlib.colors import Normalize
 
+    vstyle.apply_style()
     benches = [b for b in BENCH_ORDER if any(r["benchmark"] == b for r in table)]
     ber_s = sorted({float(r["ber_s"]) for r in table})
     ber_c = sorted({float(r["ber_c"]) for r in table})
     n_s, n_c = len(ber_s), len(ber_c)
 
-    fig, axes = plt.subplots(1, len(benches), figsize=(12.2, 3.85), sharey=False)
-    fig.subplots_adjust(wspace=0.48, top=0.86, bottom=0.20, left=0.06, right=0.90)
+    clean_rows = [r for r in table if float(r["ber_s"]) == 0.0 and float(r["ber_c"]) == 0.0]
+    n_item = int(clean_rows[0]["n"]) if clean_rows else 0
+    n_items_all = {int(r["n"]) for r in table}
+    n_label = str(n_item) if len(n_items_all) == 1 else "/".join(
+        str(int(_lookup(table, b, 0.0, 0.0)["n"])) for b in benches
+    )
+    n_seeds = max((int(r["n_seeds"]) for r in table if float(r["ber_s"]) + float(r["ber_c"]) > 0.0), default=1)
+
+    fig, axes = plt.subplots(1, len(benches), figsize=(11.8, 3.65), sharey=False)
+    fig.subplots_adjust(left=0.055, right=0.895, top=0.84, bottom=0.24, wspace=0.42)
     if len(benches) == 1:
         axes = [axes]
 
-    cmap = plt.get_cmap("YlGnBu")
+    cmap = plt.get_cmap("cividis")
     norm = Normalize(vmin=0.0, vmax=100.0)
     last_mesh = None
     for ax, bench in zip(axes, benches):
@@ -179,154 +116,83 @@ def plot_heatmap(table: list[dict[str, Any]], out_dir: Path) -> list[Path]:
             cmap=cmap,
             norm=norm,
             edgecolors="white",
-            linewidths=1.6,
+            linewidths=1.4,
             shading="flat",
         )
-        ax.set_xticks(np.arange(n_c) + 0.5, [_ber_tick(x) for x in ber_c])
-        ax.set_yticks(np.arange(n_s) + 0.5, [_ber_tick(x) for x in ber_s])
+        ax.set_xticks(np.arange(n_c) + 0.5, [vstyle.ber_tick(x) for x in ber_c])
+        ax.set_yticks(np.arange(n_s) + 0.5, [vstyle.ber_tick(x) for x in ber_s])
         ax.set_aspect("equal")
         ax.set_xlim(0, n_c)
         ax.set_ylim(0, n_s)
         ax.set_xlabel(r"$BER_C$  (compute)")
         ax.set_ylabel(r"$BER_S$  (storage)")
-        ax.set_title(BENCH_LABEL[bench], pad=10)
-        ax.tick_params(length=0, labelleft=True)
+        ax.set_title(BENCH_LABEL[bench], pad=9)
+        ax.tick_params(length=0)
         for spine in ax.spines.values():
             spine.set_visible(False)
         for i in range(n_s):
             for j in range(n_c):
-                val = acc[i, j]
-                r, g, b, _ = cmap(norm(val))
-                luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
-                light_bg = luminance >= 0.45
-                face = "#1A1A1A" if light_bg else "#FFFFFF"
-                stroke = "#FFFFFF" if light_bg else "#1A1A1A"
+                val = float(acc[i, j])
+                face = cmap(norm(val))
                 ax.text(
                     j + 0.5,
                     i + 0.5,
                     f"{val:.0f}",
                     ha="center",
                     va="center",
-                    fontsize=12,
-                    fontweight="bold",
-                    color=face,
-                    path_effects=[
-                        pe.Stroke(linewidth=2.4, foreground=stroke),
-                        pe.Normal(),
-                    ],
+                    fontsize=11.0,
+                    fontweight="medium",
+                    color=_heatmap_text(face),
                 )
 
-    cax = fig.add_axes([0.925, 0.24, 0.016, 0.54])
+    cax = fig.add_axes([0.925, 0.25, 0.014, 0.52])
     cb = fig.colorbar(last_mesh, cax=cax)
     cb.set_label("Accuracy (%)")
     cb.set_ticks([0, 25, 50, 75, 100])
     cb.outline.set_visible(False)
-    fig.text(
-        0.48,
-        0.015,
-        r"$BER_S$: storage bit-error rate (KV cache);"
-        r"    $BER_C$: compute bit-error rate (decode attention $S{=}QK^{T}$, $O{=}PV$).",
-        ha="center",
-        va="bottom",
-        fontsize=8.5,
-        color="#333333",
-    )
-    return _save(fig, out_dir, "joint_accuracy_heatmap")
-
-
-def plot_3d_bars(table: list[dict[str, Any]], out_dir: Path) -> list[Path]:
-    import matplotlib.pyplot as plt
-    from matplotlib.colors import LightSource, Normalize
-
-    benches = [b for b in BENCH_ORDER if any(r["benchmark"] == b for r in table)]
-    ber_s = sorted({float(r["ber_s"]) for r in table})
-    ber_c = sorted({float(r["ber_c"]) for r in table})
-    n_s, n_c = len(ber_s), len(ber_c)
-
-    cmap = plt.get_cmap("YlGnBu")
-    norm = Normalize(vmin=0.0, vmax=100.0)
-    light = LightSource(azdeg=315, altdeg=48)
-    dx = dy = 0.68
-    inset = (1.0 - dx) / 2.0
-
-    fig = plt.figure(figsize=(13.6, 4.7))
-    axes = [fig.add_subplot(1, len(benches), i + 1, projection="3d") for i in range(len(benches))]
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.90, bottom=0.07, wspace=0.04)
-
-    for ax, bench in zip(axes, benches):
-        acc = np.zeros((n_s, n_c))
-        for i, s in enumerate(ber_s):
-            for j, c in enumerate(ber_c):
-                acc[i, j] = 100.0 * float(_lookup(table, bench, s, c)["accuracy_mean"])
-
-        # Camera at +x/+y, so Clean/Clean (0,0) sits in the far inner corner.
-        for i in range(n_s):
-            for j in range(n_c):
-                val = float(acc[i, j])
-                ax.bar3d(
-                    j + inset,
-                    i + inset,
-                    0.0,
-                    dx,
-                    dy,
-                    max(val, 0.8),
-                    color=cmap(norm(val)),
-                    edgecolor="#1A1A1A",
-                    linewidth=0.7,
-                    shade=True,
-                    lightsource=light,
-                    zsort="average",
-                )
-
-        ax.set_xticks(np.arange(n_c) + 0.5, [_ber_tick(x) for x in ber_c])
-        ax.set_yticks(np.arange(n_s) + 0.5, [_ber_tick(x) for x in ber_s])
-        ax.set_zlim(0, 100)
-        ax.set_zticks([0, 25, 50, 75, 100])
-        ax.set_xlabel(r"$BER_C$  (compute)", labelpad=12)
-        ax.set_ylabel(r"$BER_S$  (storage)", labelpad=12)
-        ax.set_zlabel("Accuracy (%)", labelpad=8)
-        ax.set_title(BENCH_LABEL[bench], pad=8)
-        ax.view_init(elev=26, azim=45)
-        ax.set_proj_type("ortho")
-        ax.set_box_aspect((1.0, 1.0, 0.82))
-        for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
-            axis.pane.set_facecolor("#F4F4F4")
-            axis.pane.set_edgecolor("#BDBDBD")
-            axis.pane.set_alpha(1.0)
-            axis._axinfo["grid"]["color"] = (0.62, 0.62, 0.62, 0.9)
-            axis._axinfo["grid"]["linewidth"] = 0.55
-        ax.tick_params(axis="both", which="major", pad=3, labelsize=8.5)
+    cb.ax.tick_params(length=2.0, width=0.6)
 
     fig.text(
-        0.50,
-        0.01,
-        r"$BER_S$: storage bit-error rate (KV cache);"
-        r"    $BER_C$: compute bit-error rate (decode attention $S{=}QK^{T}$, $O{=}PV$).",
+        0.5,
+        0.025,
+        (
+            "Qwen3-8B FP16, unprotected storage + compute faults. "
+            f"Each cell: mean accuracy over {n_seeds} realizations; $n$ = {n_label} items per benchmark. "
+            r"$BER_S$: KV snapshot storage; $BER_C$: decode compute ($S{=}QK^{T}$, $O{=}PV$). "
+            "Numerical failures counted as incorrect."
+        ),
         ha="center",
         va="bottom",
-        fontsize=8.5,
-        color="#333333",
+        fontsize=7.9,
+        color=vstyle.MUTED,
     )
-    return _save(fig, out_dir, "joint_accuracy_3d")
+    return vstyle.save_figure(fig, out_dir, "joint_accuracy_heatmap")
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", type=Path, default=PACKAGE_ROOT / "config.yaml")
+    parser.add_argument("--config", type=Path, default=PACKAGE_ROOT / "configs" / "run_fp16.yaml")
     args = parser.parse_args(argv)
-    _apply_style()
-    cfg = load_yaml(args.config)
-    root = resolve_output_root(cfg)
+
+    cfg = load_config_file(args.config)
+    root = _output_root(cfg)
+    manifest_dir = _manifest_dir(cfg, root)
+    manifest_meta = verify_manifest_dir(manifest_dir)
+    verify_run_manifest(
+        root,
+        experiment=str(cfg.get("experiment", "joint_fault")),
+        cfg=cfg,
+        manifest_meta=manifest_meta,
+        injector_version=INJECTOR_VERSION,
+    )
+    manifest_ids = load_manifest_ids(manifest_dir)
     rows = load_eval_rows(root / "raw")
     if not rows:
         raise FileNotFoundError(f"no eval rows under {root / 'raw'}")
+    validate_rows_for_config(rows, manifest_ids=manifest_ids, cfg=cfg)
     table = summarize_grid(rows)
     fig_dir = root / "figures"
-    write_summary(table, fig_dir)
-    paths = []
-    paths.extend(plot_marginals(table, fig_dir))
-    paths.extend(plot_heatmap(table, fig_dir))
-    paths.extend(plot_3d_bars(table, fig_dir))
+    paths = plot_heatmap(table, fig_dir)
     for path in paths:
         print(f"wrote {path}")
 

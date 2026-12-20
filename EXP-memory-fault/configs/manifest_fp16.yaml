@@ -1,0 +1,26 @@
+experiment: canonical_manifest_fp16
+run_tag: "${RUN_TAG:-20261217_result}"
+manifest_seed: 17
+
+data:
+  hf_home: "${PIM_HF_HOME:-/opt/data/data/CXY/PIM-ABFT-paper/data/hf-home}"
+  n_per_bench: 100
+  canonical_manifests: "../artifacts/${RUN_TAG:-20261217_result}/manifests"
+
+# Full pools used before the canonical 100-per-benchmark subsample:
+#   commonsense_qa: all 1221 validation items
+#   hellaswag:      1000 deterministic items (manifest_seed) out of the dataset
+#   mmlu:           57 subjects x 20 test items = 1140
+benchmarks:
+  commonsense_qa:
+    split: validation
+    shots: 0
+    samples: all
+  hellaswag:
+    split: validation
+    shots: 0
+    samples: 1000
+  mmlu:
+    split: test
+    shots: 5
+    samples_per_subject: 20

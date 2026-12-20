@@ -1,0 +1,53 @@
+experiment: compute_fp16_both_unprotected
+run_tag: "${RUN_TAG:-20261217_result}"
+stage: full
+master_seed: 17
+manifest_seed: 17
+
+model:
+  name: Qwen/Qwen3-8B
+  name_or_path: "${MODEL_DIR:-/opt/data/data/CXY/PIM-ABFT-paper/data/models/Qwen3-8B}"
+  dtype: float16
+  attn_implementation: eager
+  use_cache: true
+  local_files_only: true
+
+fault_model:
+  tinj_mode: first_decode
+  keep_locations: false
+  ber_storage: [0.0]
+  ber_compute: [0.0, 1.0e-7, 1.0e-6, 1.0e-5]
+  compute_paths: [both]
+  realizations: 5
+  realizations_ids: [1, 2, 3, 4, 5]
+  storage: none
+  compute: transient_decode_qk_pv
+  encoding: ieee754_binary16
+  prefill: clean
+  protection: none
+
+data:
+  hf_home: "${PIM_HF_HOME:-/opt/data/data/CXY/PIM-ABFT-paper/data/hf-home}"
+  reuse_manifests: "../artifacts/${RUN_TAG:-20261217_result}/manifests"
+  n_per_bench: 100
+
+benchmarks:
+  commonsense_qa:
+    split: validation
+    shots: 0
+    samples: 100
+  hellaswag:
+    split: validation
+    shots: 0
+    samples: 100
+  mmlu:
+    split: test
+    shots: 5
+    samples_per_subject: 1
+
+output:
+  root: "../artifacts/${RUN_TAG:-20261217_result}/EXP-compute-fault"
+
+runtime:
+  gpus: [0, 1, 2, 3]
+  n_gpus: 4

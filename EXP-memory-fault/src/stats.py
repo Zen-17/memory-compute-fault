@@ -54,15 +54,12 @@ def summarize_records(records: Iterable[FaultRecord]) -> dict[str, Any]:
 
 
 def load_eval_rows(raw_dir: Path) -> list[dict[str, Any]]:
+    from .runmeta import iter_jsonl
+
     rows: list[dict[str, Any]] = []
+    raw_dir = Path(raw_dir)
     for path in sorted(raw_dir.glob("eval-*.jsonl")) + sorted(raw_dir.glob("results-*.jsonl")):
-        if "fault_records" in path.name:
-            continue
-        with path.open("r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if line:
-                    rows.append(json.loads(line))
+        rows.extend(iter_jsonl(path, strict=False))
     return rows
 
 
